@@ -1,3 +1,15 @@
+// ============================================================================
+//  Title        : Post markup helpers
+//  File         : content/core.js
+//  Description  : Reads X post markup and evaluates column filters, shared by frame script and tests
+//  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+//  Version      : 0.1.7
+//  Created      : 2026-10-21
+//  Updated      : 2026-12-04
+//  License      : MIT (see LICENSE)
+//  Repository   : https://github.com/sergio-farfan/x-deck
+//  Runtime      : JavaScript
+// ============================================================================
 // XDeckCore: pure helpers to read X's post markup and evaluate column filters.
 // Shared by content/frame.js and tests/core.test.html. X's markup changes from
 // time to time; the selectors in SEL are the place to update when it does.

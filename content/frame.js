@@ -1,3 +1,15 @@
+// ============================================================================
+//  Title        : Column frame controller
+//  File         : content/frame.js
+//  Description  : Content script in each column frame: filters, clean mode, refresh and unread reporting
+//  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+//  Version      : 0.1.7
+//  Created      : 2026-10-21
+//  Updated      : 2026-12-04
+//  License      : MIT (see LICENSE)
+//  Repository   : https://github.com/sergio-farfan/x-deck
+//  Runtime      : JavaScript
+// ============================================================================
 // XDeck in-frame controller. Runs in every x.com frame at document_start
 // (except the deck shell itself, https://x.com/i/xdeck).
 //

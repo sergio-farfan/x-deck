@@ -1,3 +1,15 @@
+// ============================================================================
+//  Title        : Accent colour helpers
+//  File         : src/color.js
+//  Description  : WCAG luminance and contrast helpers that keep accent colours readable
+//  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+//  Version      : 0.1.7
+//  Created      : 2026-10-23
+//  Updated      : 2026-12-04
+//  License      : MIT (see LICENSE)
+//  Repository   : https://github.com/sergio-farfan/x-deck
+//  Runtime      : JavaScript
+// ============================================================================
 // Accent colour helpers (WCAG 2 relative luminance and contrast), so a light accent
 // such as yellow still gives readable button text and readable accent-coloured text.
 

@@ -1,3 +1,15 @@
+// ============================================================================
+//  Title        : Collections logic
+//  File         : src/collections-core.js
+//  Description  : Export formats, import parsing, merging and write operations for saved posts, without DOM
+//  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+//  Version      : 0.1.7
+//  Created      : 2026-10-23
+//  Updated      : 2026-12-04
+//  License      : MIT (see LICENSE)
+//  Repository   : https://github.com/sergio-farfan/x-deck
+//  Runtime      : JavaScript
+// ============================================================================
 // Collections logic without any DOM: export formats, import parsing and
 // validation, merging, and the write operations. The service worker applies
 // every write (background.js) through applyCollectionOp, one at a time, so the

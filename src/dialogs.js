@@ -1,3 +1,15 @@
+// ============================================================================
+//  Title        : Dialogs
+//  File         : src/dialogs.js
+//  Description  : Dialogs to add or edit columns, change settings and show help
+//  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+//  Version      : 0.1.7
+//  Created      : 2026-10-21
+//  Updated      : 2026-12-04
+//  License      : MIT (see LICENSE)
+//  Repository   : https://github.com/sergio-farfan/x-deck
+//  Runtime      : JavaScript
+// ============================================================================
 // Dialogs: add/edit column (source, display, filters), settings, help.
 
 import { h, icon, openDialog, clear, toast } from './dom.js';

@@ -1,3 +1,15 @@
+// ============================================================================
+//  Title        : Deck shell loader
+//  File         : content/deck-loader.js
+//  Description  : Turns the x.com deck page into the deck by defusing X's own scripts and loading modules
+//  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+//  Version      : 0.1.7
+//  Created      : 2026-10-21
+//  Updated      : 2026-12-04
+//  License      : MIT (see LICENSE)
+//  Repository   : https://github.com/sergio-farfan/x-deck
+//  Runtime      : JavaScript
+// ============================================================================
 // XDeck shell loader. Runs at document_start on https://x.com/i/xdeck (top
 // frame only) and turns that x.com page into the deck. The deck and its column
 // iframes are then all same-origin x.com pages: X's login cookies (including

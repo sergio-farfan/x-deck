@@ -1,3 +1,15 @@
+// ============================================================================
+//  Title        : Store asset builder
+//  File         : store/make-assets.mjs
+//  Description  : Generates the promotional images for the extension store listing
+//  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+//  Version      : 0.1.7
+//  Created      : 2026-10-21
+//  Updated      : 2026-12-04
+//  License      : MIT (see LICENSE)
+//  Repository   : https://github.com/sergio-farfan/x-deck
+//  Runtime      : JavaScript (ES module, Node.js)
+// ============================================================================
 // Generates Chrome Web Store images into store/out/:
 //   icon-128.png          store icon: 96x96 artwork + 16 px transparent padding
 //   promo-small-440x280.jpg, promo-marquee-1400x560.jpg   brand tiles (no alpha)

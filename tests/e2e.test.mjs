@@ -1,3 +1,15 @@
+// ============================================================================
+//  Title        : End-to-end tests
+//  File         : tests/e2e.test.mjs
+//  Description  : Loads the unpacked extension in Playwright Chromium and checks the deck against a stand-in
+//  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+//  Version      : 0.1.7
+//  Created      : 2026-10-21
+//  Updated      : 2026-12-04
+//  License      : MIT (see LICENSE)
+//  Repository   : https://github.com/sergio-farfan/x-deck
+//  Runtime      : JavaScript (ES module, Node.js)
+// ============================================================================
 // End-to-end test: loads the unpacked extension in Playwright's Chromium and
 // serves X-like pages at https://x.com/* from a local HTTPS server (x.com is
 // mapped to it with --host-resolver-rules, so responses go through Chrome's

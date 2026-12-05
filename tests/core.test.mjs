@@ -1,3 +1,15 @@
+// ============================================================================
+//  Title        : Parser and filter tests
+//  File         : tests/core.test.mjs
+//  Description  : Unit tests for post parsing and column filter evaluation
+//  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+//  Version      : 0.1.7
+//  Created      : 2026-10-21
+//  Updated      : 2026-12-04
+//  License      : MIT (see LICENSE)
+//  Repository   : https://github.com/sergio-farfan/x-deck
+//  Runtime      : JavaScript (ES module, Node.js)
+// ============================================================================
 // Unit tests for content/core.js against the X markup fixture.
 // Run: npm run test:core   (needs `npm install` and `npx playwright install chromium`)
 

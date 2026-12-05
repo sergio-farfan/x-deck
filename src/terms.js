@@ -1,3 +1,15 @@
+// ============================================================================
+//  Title        : Filter terms parser
+//  File         : src/terms.js
+//  Description  : Splits and validates keyword and regex terms used in column filters
+//  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+//  Version      : 0.1.7
+//  Created      : 2026-10-23
+//  Updated      : 2026-12-04
+//  License      : MIT (see LICENSE)
+//  Repository   : https://github.com/sergio-farfan/x-deck
+//  Runtime      : JavaScript
+// ============================================================================
 // Filter terms as typed in the column editor and in Settings (mute words).
 // The matching side lives in content/core.js; the three functions below are
 // copies of it so the editor can refuse an unsafe /regex/ before it is saved.

@@ -1,4 +1,16 @@
 #!/usr/bin/env python3
+# =============================================================================
+#  Title        : Icon generator
+#  File         : tools/make_icons.py
+#  Description  : Renders the toolbar icon PNGs without external dependencies
+#  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+#  Version      : 0.1.7
+#  Created      : 2026-10-21
+#  Updated      : 2026-12-04
+#  License      : MIT (see LICENSE)
+#  Repository   : https://github.com/sergio-farfan/x-deck
+#  Runtime      : Python 3
+# =============================================================================
 """Render the XDeck toolbar icons (icons/icon{16,32,48,128}.png) without
 external dependencies: a rounded accent square with three white column bars,
 drawn on a 32-unit grid and supersampled for anti-aliasing."""

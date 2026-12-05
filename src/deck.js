@@ -1,3 +1,15 @@
+// ============================================================================
+//  Title        : Deck page
+//  File         : src/deck.js
+//  Description  : Deck page logic: workspaces, columns, layouts, reading pane, shortcuts and alerts
+//  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+//  Version      : 0.1.7
+//  Created      : 2026-10-21
+//  Updated      : 2026-12-04
+//  License      : MIT (see LICENSE)
+//  Repository   : https://github.com/sergio-farfan/x-deck
+//  Runtime      : JavaScript
+// ============================================================================
 // XDeck deck page: workspaces, live x.com columns, layouts, reading pane,
 // composer, keyboard shortcuts, unread counters and keyword-alert relay.
 

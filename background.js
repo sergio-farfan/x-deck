@@ -1,3 +1,15 @@
+// ============================================================================
+//  Title        : Service worker
+//  File         : background.js
+//  Description  : Opens the deck tab, relaxes framing headers, relays alerts and adds context menus
+//  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+//  Version      : 0.1.7
+//  Created      : 2026-10-21
+//  Updated      : 2026-12-04
+//  License      : MIT (see LICENSE)
+//  Repository   : https://github.com/sergio-farfan/x-deck
+//  Runtime      : JavaScript
+// ============================================================================
 // XDeck service worker.
 // - Opens (or focuses) the deck tab at https://x.com/i/xdeck.
 // - Lets the deck's columns load: X sends X-Frame-Options: DENY to logged-in

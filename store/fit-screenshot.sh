@@ -1,4 +1,16 @@
 #!/bin/zsh
+# =============================================================================
+#  Title        : Screenshot fitter
+#  File         : store/fit-screenshot.sh
+#  Description  : Resizes screenshots to the sizes the extension store listing requires
+#  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+#  Version      : 0.1.7
+#  Created      : 2026-10-21
+#  Updated      : 2026-12-04
+#  License      : MIT (see LICENSE)
+#  Repository   : https://github.com/sergio-farfan/x-deck
+#  Runtime      : Bash
+# =============================================================================
 # Turn any screenshot (e.g. Cmd+Shift+4 of the XDeck tab) into a Chrome Web
 # Store screenshot: exactly 1280x800, JPEG, no alpha. The image is scaled to
 # cover 1280x800 and the overflow is cropped evenly from the edges.

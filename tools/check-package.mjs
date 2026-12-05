@@ -1,3 +1,15 @@
+// ============================================================================
+//  Title        : Package check
+//  File         : tools/check-package.mjs
+//  Description  : Checks that every file the manifest references exists and is tracked in git
+//  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+//  Version      : 0.1.7
+//  Created      : 2026-10-23
+//  Updated      : 2026-12-04
+//  License      : MIT (see LICENSE)
+//  Repository   : https://github.com/sergio-farfan/x-deck
+//  Runtime      : JavaScript (ES module, Node.js)
+// ============================================================================
 // Fails when a file the extension needs is missing from the checkout: files named in
 // manifest.json (content scripts, styles, service worker, icons, web-accessible
 // resources) and every relative import in the ES modules. Run in CI on a fresh clone,

@@ -1,3 +1,15 @@
+// ============================================================================
+//  Title        : Persistent state
+//  File         : src/store.js
+//  Description  : Reads and writes settings, workspaces and collections in chrome.storage.local
+//  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+//  Version      : 0.1.7
+//  Created      : 2026-10-21
+//  Updated      : 2026-12-04
+//  License      : MIT (see LICENSE)
+//  Repository   : https://github.com/sergio-farfan/x-deck
+//  Runtime      : JavaScript
+// ============================================================================
 // Persistent state in chrome.storage.local.
 // Keys: settings, workspaces, activeWorkspaceId, collections, inbox:<id>, colcfg.
 // colcfg = { <columnId>: { token, type, params, url, label, filters, refreshMode } } written by the

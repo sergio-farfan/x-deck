@@ -1,3 +1,15 @@
+// ============================================================================
+//  Title        : Collections tests
+//  File         : tests/collections.test.mjs
+//  Description  : Unit tests for collections import, export and merge logic
+//  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+//  Version      : 0.1.7
+//  Created      : 2026-10-21
+//  Updated      : 2026-12-04
+//  License      : MIT (see LICENSE)
+//  Repository   : https://github.com/sergio-farfan/x-deck
+//  Runtime      : JavaScript (ES module, Node.js)
+// ============================================================================
 // Unit tests for collections import (src/collections.js), no browser needed.
 // Run: npm run test:collections
 

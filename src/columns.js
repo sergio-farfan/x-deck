@@ -1,3 +1,15 @@
+// ============================================================================
+//  Title        : Column catalog
+//  File         : src/columns.js
+//  Description  : Column types, URL builders, search query builder and URL parsing
+//  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+//  Version      : 0.1.7
+//  Created      : 2026-10-21
+//  Updated      : 2026-12-04
+//  License      : MIT (see LICENSE)
+//  Repository   : https://github.com/sergio-farfan/x-deck
+//  Runtime      : JavaScript
+// ============================================================================
 // Column catalog: types, URL builders, search-query builder and URL parsing.
 // Search operators follow the community reference at
 // github.com/igorbrigadir/twitter-advanced-search (X publishes no full list).

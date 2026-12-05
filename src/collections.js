@@ -1,3 +1,15 @@
+// ============================================================================
+//  Title        : Collections drawer
+//  File         : src/collections.js
+//  Description  : Drawer UI for saved posts with tags, notes, search, export and import
+//  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+//  Version      : 0.1.7
+//  Created      : 2026-10-21
+//  Updated      : 2026-12-04
+//  License      : MIT (see LICENSE)
+//  Repository   : https://github.com/sergio-farfan/x-deck
+//  Runtime      : JavaScript
+// ============================================================================
 // Collections drawer: posts saved with the in-column bookmark-plus button.
 // Tags, notes, search, Markdown / CSV / JSON export, and JSON / CSV import.
 // The data logic (formats, validation, merging, write operations) lives in

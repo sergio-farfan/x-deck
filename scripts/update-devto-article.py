@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # XDeck
 # Create or update the dev.to article from dev-to-article.md.
-# Author: Sergio Farfan
+# Author: Sergio Farfan <sergio.farfan@gmail.com>
+# License: MIT (see LICENSE)
 """Publish dev-to-article.md to dev.to.
 
 Usage:

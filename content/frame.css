@@ -1,3 +1,15 @@
+/* ============================================================================
+ * Title        : Column frame styles
+ * File         : content/frame.css
+ * Description  : Compact column layout and clean-mode styles for x.com pages inside deck columns
+ * Author       : Sergio Farfan <sergio.farfan@gmail.com>
+ * Version      : 0.1.7
+ * Created      : 2026-10-21
+ * Updated      : 2026-12-04
+ * License      : MIT (see LICENSE)
+ * Repository   : https://github.com/sergio-farfan/x-deck
+ * Runtime      : CSS
+ * ============================================================================ */
 /* XDeck in-frame styles. Every rule is scoped to a class that content/frame.js
    adds to <html>, so normal x.com tabs are untouched unless clean mode is on.
    xdeck-frame  = page is a deck column / reading pane / composer

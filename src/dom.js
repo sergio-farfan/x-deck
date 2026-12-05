@@ -1,3 +1,15 @@
+// ============================================================================
+//  Title        : DOM helpers
+//  File         : src/dom.js
+//  Description  : Element builder without innerHTML, inline SVG icons, dialogs and toasts
+//  Author       : Sergio Farfan <sergio.farfan@gmail.com>
+//  Version      : 0.1.7
+//  Created      : 2026-10-21
+//  Updated      : 2026-12-04
+//  License      : MIT (see LICENSE)
+//  Repository   : https://github.com/sergio-farfan/x-deck
+//  Runtime      : JavaScript
+// ============================================================================
 // DOM helpers: element builder (no innerHTML), inline SVG icons, dialogs, toasts.
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
