@@ -3,12 +3,13 @@
 XDeck uses Chrome's native extension internationalization API; no runtime dependency,
 network request, extra permission, or build step is required.
 
-This initial foundation covers extension metadata, toolbar and context menus, the
-deck shell, rail, top bar, and some reading/composer controls. It is intentionally
-partial: dialogs, most column controls, collections, notifications and injected
-frame UI still contain English. X's own pages and detection/filter logic are not
-part of this translation layer. English is the default locale and Chrome supplies
-fallback strings for unsupported browser languages.
+Localization covers extension metadata, toolbar and context menus, the deck shell,
+rail, top bar, column headings, refresh timers, settings, and the add/edit column
+dialog (including filters and advanced search). It is still partial: most
+collections, notifications, help, workspace actions, and injected frame UI,
+plus some validation messages, remain English. X's own pages and detection/filter
+logic are not part of this translation layer. English is the default locale
+and Chrome supplies fallback strings for unsupported browser languages.
 
 ## Add or update a language
 

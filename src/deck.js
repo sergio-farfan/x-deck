@@ -346,16 +346,16 @@ class ColumnView {
     this.timerEl = h('span', { class: 'col-timer', hidden: true });
     this.subEl = h('div', { class: 'col-sub' }, this.subTextEl, this.timerEl);
     this.badgeEl = h('button', {
-      type: 'button', class: 'badge', hidden: true, title: 'Mark as read and scroll to top',
+      type: 'button', class: 'badge', hidden: true, title: chrome.i18n.getMessage('mark_read_top'),
       onclick: (e) => { e.stopPropagation(); this.setUnread(0); this.post({ type: 'top' }); },
     });
     this.backBtn = iconButton('back', chrome.i18n.getMessage('back'), (e) => { e.stopPropagation(); this.back(); }, { class: 'col-back' });
     this.backBtn.hidden = true;
     const actions = h('div', { class: 'col-actions' },
-      iconButton('arrowUp', 'Scroll to top', () => this.post({ type: 'top' })),
-      iconButton('refresh', 'Refresh', () => this.refresh()),
-      iconButton('sliders', 'Edit column and filters', () => editColumn(this.col.id)),
-      iconButton('more', 'More', (e) => columnMenu(this, e.currentTarget)));
+      iconButton('arrowUp', chrome.i18n.getMessage('scroll_top'), () => this.post({ type: 'top' })),
+      iconButton('refresh', chrome.i18n.getMessage('refresh'), () => this.refresh()),
+      iconButton('sliders', chrome.i18n.getMessage('edit_column_filters'), () => editColumn(this.col.id)),
+      iconButton('more', chrome.i18n.getMessage('more'), (e) => columnMenu(this, e.currentTarget)));
     this.head = h('header', { class: 'col-head', draggable: 'true' },
       this.backBtn, this.iconEl,
       h('div', { class: 'col-titles' }, this.titleEl, this.subEl),
@@ -404,19 +404,23 @@ class ColumnView {
     if (this.timerText === key) return;
     this.timerText = key;
     this.timerEl.hidden = !text;
-    this.timerEl.textContent = text ? ` \u00b7 ${text}` : '';
+    const shown = text === 'paused' ? chrome.i18n.getMessage('timer_paused')
+      : text === 'waiting' ? chrome.i18n.getMessage('timer_waiting')
+        : text === 'off page' ? chrome.i18n.getMessage('timer_offpage')
+          : text.startsWith('next ') ? chrome.i18n.getMessage('timer_next', [text.slice(5)]) : text;
+    this.timerEl.textContent = shown ? ` \u00b7 ${shown}` : '';
     this.timerEl.classList.toggle('hold', hold);
     const WHY = {
-      hover: 'the pointer is over this column',
-      scrolled: 'it is scrolled down',
-      typing: 'you are typing in it',
-      dialog: 'a dialog is open in it',
-      offpage: 'it is no longer on its start page (use Back)',
+      hover: chrome.i18n.getMessage('timer_reason_hover'),
+      scrolled: chrome.i18n.getMessage('timer_reason_scrolled'),
+      typing: chrome.i18n.getMessage('timer_reason_typing'),
+      dialog: chrome.i18n.getMessage('timer_reason_dialog'),
+      offpage: chrome.i18n.getMessage('timer_reason_offpage'),
     };
     this.timerEl.title = hold && text === 'waiting'
-      ? `Waiting: ${WHY[reason] || 'the column is busy'}. Retrying every 5 seconds.`
-      : hold && text === 'off page' ? 'Not refreshing: this column is no longer on its start page. Use Back or the refresh button.'
-        : text === 'paused' ? 'Auto refresh is paused (button in the top bar).' : 'Time until the next auto refresh.';
+      ? chrome.i18n.getMessage('timer_wait_reason', [WHY[reason] || chrome.i18n.getMessage('timer_reason_busy')])
+      : hold && text === 'off page' ? chrome.i18n.getMessage('timer_offpage_hint')
+        : text === 'paused' ? chrome.i18n.getMessage('timer_paused_hint') : chrome.i18n.getMessage('timer_hint');
   }
 
   tick(now, dt) {
@@ -470,7 +474,7 @@ class ColumnView {
       h('span', null, 'Try again, or open it in a normal tab.'),
       h('div', { class: 'btn-row' },
         h('button', { type: 'button', class: 'btn btn-sm', onclick: () => { this.resetPlaceholder(); this.loader.go(this.url); } }, 'Retry'),
-        h('a', { class: 'btn btn-sm', href: safeXUrl(url) || this.url, target: '_blank', rel: 'noopener' }, 'Open in new tab')));
+        h('a', { class: 'btn btn-sm', href: safeXUrl(url) || this.url, target: '_blank', rel: 'noopener' }, chrome.i18n.getMessage('open_tab'))));
     this.placeholder.hidden = false;
   }
 
@@ -730,7 +734,7 @@ const reader = {
       // A refused load never says hello; reset so the next open() loads again.
       onRefused: (url) => {
         this.loaded = false; this.ready = false; this.pending = null;
-        toast('X would not show that page here', 4000, { label: 'Open in new tab', onClick: () => window.open(url, '_blank', 'noopener') });
+        toast('X would not show that page here', 4000, { label: chrome.i18n.getMessage('open_tab'), onClick: () => window.open(url, '_blank', 'noopener') });
       },
     });
     this.openTab = h('a', { class: 'icon-btn', target: '_blank', rel: 'noopener', title: chrome.i18n.getMessage('open_new_tab'), 'aria-label': chrome.i18n.getMessage('open_new_tab'), href: 'https://x.com/' }, icon('external', 18));
@@ -820,7 +824,7 @@ const composer = {
   build() {
     this.iframe = h('iframe', { title: chrome.i18n.getMessage('new_post'), allow: IFRAME_ALLOW });
     this.loader = new FrameLoader(this.iframe, {
-      onRefused: () => toast('X would not open the composer here', 4000, { label: 'Open in new tab', onClick: () => window.open('https://x.com/compose/post', '_blank', 'noopener') }),
+      onRefused: () => toast('X would not open the composer here', 4000, { label: chrome.i18n.getMessage('open_tab'), onClick: () => window.open('https://x.com/compose/post', '_blank', 'noopener') }),
     });
     append($composer, [
       h('header', { class: 'pane-head' },
@@ -1150,19 +1154,19 @@ function columnMenu(view, anchor) {
   if (!found) return;
   const { ws, index } = found;
   popMenu(anchor, [
-    { label: 'Edit column and filters', icon: 'sliders', onClick: () => editColumn(view.col.id) },
-    { label: 'Back to column start', icon: 'home', onClick: () => view.reset() },
-    { label: 'Reload column', icon: 'refresh', onClick: () => view.hardReload() },
+    { label: chrome.i18n.getMessage('edit_column_filters'), icon: 'sliders', onClick: () => editColumn(view.col.id) },
+    { label: chrome.i18n.getMessage('back_column'), icon: 'home', onClick: () => view.reset() },
+    { label: chrome.i18n.getMessage('reload_column'), icon: 'refresh', onClick: () => view.hardReload() },
     '-',
-    { label: 'Move left', icon: 'chevronLeft', disabled: index === 0, onClick: () => moveColumn(view.col.id, -1) },
-    { label: 'Move right', icon: 'chevronRight', disabled: index === ws.columns.length - 1, onClick: () => moveColumn(view.col.id, 1) },
-    { label: 'Duplicate', icon: 'duplicate', onClick: () => duplicateColumn(view.col.id) },
-    { label: 'Move to workspace...', icon: 'columns', disabled: app.workspaces.length < 2, onClick: () => moveToWorkspace(view.col.id, anchor) },
+    { label: chrome.i18n.getMessage('move_left'), icon: 'chevronLeft', disabled: index === 0, onClick: () => moveColumn(view.col.id, -1) },
+    { label: chrome.i18n.getMessage('move_right'), icon: 'chevronRight', disabled: index === ws.columns.length - 1, onClick: () => moveColumn(view.col.id, 1) },
+    { label: chrome.i18n.getMessage('duplicate'), icon: 'duplicate', onClick: () => duplicateColumn(view.col.id) },
+    { label: chrome.i18n.getMessage('move_workspace'), icon: 'columns', disabled: app.workspaces.length < 2, onClick: () => moveToWorkspace(view.col.id, anchor) },
     '-',
-    { label: 'Open in new tab', icon: 'external', onClick: () => window.open(safeXUrl(view.href) || view.url, '_blank', 'noopener') },
-    { label: 'Copy link', icon: 'copy', onClick: () => copyText(safeXUrl(view.href) || view.url) },
+    { label: chrome.i18n.getMessage('open_tab'), icon: 'external', onClick: () => window.open(safeXUrl(view.href) || view.url, '_blank', 'noopener') },
+    { label: chrome.i18n.getMessage('copy_link'), icon: 'copy', onClick: () => copyText(safeXUrl(view.href) || view.url) },
     '-',
-    { label: 'Remove column', icon: 'trash', danger: true, onClick: () => removeColumn(view.col.id) },
+    { label: chrome.i18n.getMessage('remove_column'), icon: 'trash', danger: true, onClick: () => removeColumn(view.col.id) },
   ]);
 }
 
@@ -1298,9 +1302,9 @@ function workspaceMenu(ws, anchor) {
   popMenu(anchor, [
     { label: 'Rename', icon: 'pen', onClick: () => renameWorkspace(ws.id) },
     { label: 'Auto refresh...', icon: 'timer', onClick: () => refreshDialog(ws.id) },
-    { label: 'Duplicate', icon: 'duplicate', onClick: () => duplicateWorkspace(ws.id) },
-    { label: 'Move left', icon: 'chevronLeft', disabled: i === 0, onClick: () => moveWorkspace(ws.id, -1) },
-    { label: 'Move right', icon: 'chevronRight', disabled: i === app.workspaces.length - 1, onClick: () => moveWorkspace(ws.id, 1) },
+    { label: chrome.i18n.getMessage('duplicate'), icon: 'duplicate', onClick: () => duplicateWorkspace(ws.id) },
+    { label: chrome.i18n.getMessage('move_left'), icon: 'chevronLeft', disabled: i === 0, onClick: () => moveWorkspace(ws.id, -1) },
+    { label: chrome.i18n.getMessage('move_right'), icon: 'chevronRight', disabled: i === app.workspaces.length - 1, onClick: () => moveWorkspace(ws.id, 1) },
     '-',
     { label: 'Delete workspace', icon: 'trash', danger: true, disabled: app.workspaces.length < 2, onClick: () => deleteWorkspace(ws.id) },
   ]);
@@ -1444,7 +1448,7 @@ function settingsDialog() {
     },
     onImport: importWorkspaces,
     onReset: async () => {
-      if (!(await confirmDialog('Reset all settings and workspaces to the defaults? Collections are kept.', { okLabel: 'Reset', danger: true }))) return false;
+      if (!(await confirmDialog(chrome.i18n.getMessage('reset_confirm'), { okLabel: chrome.i18n.getMessage('reset'), danger: true }))) return false;
       await flushWorkspaces();
       await chrome.storage.local.remove(['settings', 'workspaces', 'activeWorkspaceId', BOOT_KEY]);
       location.reload();

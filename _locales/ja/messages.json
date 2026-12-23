@@ -160,5 +160,695 @@
   },
   "resize_hint": {
     "message": "ドラッグでサイズ変更"
+  },
+  "add_column": {
+    "message": "カラムを追加"
+  },
+  "edit_column": {
+    "message": "カラムを編集"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "done": {
+    "message": "完了"
+  },
+  "remove_column": {
+    "message": "カラムを削除"
+  },
+  "appearance": {
+    "message": "外観"
+  },
+  "deck_theme": {
+    "message": "デッキのテーマ"
+  },
+  "default_column_width": {
+    "message": "既定のカラム幅"
+  },
+  "theme_dark": {
+    "message": "ダーク（黒）"
+  },
+  "theme_dim": {
+    "message": "ダークブルー"
+  },
+  "theme_light": {
+    "message": "ライト"
+  },
+  "accent_color": {
+    "message": "アクセントカラー"
+  },
+  "blue": {
+    "message": "青"
+  },
+  "violet": {
+    "message": "すみれ色"
+  },
+  "purple": {
+    "message": "紫"
+  },
+  "pink": {
+    "message": "ピンク"
+  },
+  "orange": {
+    "message": "オレンジ"
+  },
+  "green": {
+    "message": "緑"
+  },
+  "yellow": {
+    "message": "黄色"
+  },
+  "column_display_hint": {
+    "message": "カラムはXの表示設定（設定 → アクセシビリティ、表示、言語 → 表示）に従います。Cmd/Ctrl + ＋・－ でデッキ全体を拡大・縮小できます。"
+  },
+  "default_refresh": {
+    "message": "新規カラムの自動更新間隔"
+  },
+  "pause_hover": {
+    "message": "カラムにカーソルを合わせている間は自動更新を停止"
+  },
+  "open_in_reader": {
+    "message": "クリックしたポストを閲覧ペインで開く (Alt+P)"
+  },
+  "show_unread": {
+    "message": "未読件数を表示"
+  },
+  "lazy_load": {
+    "message": "表示範囲に入ったカラムのみ読み込む（メモリ節約）"
+  },
+  "keep_alive": {
+    "message": "他のワークスペースもバックグラウンドで動作（メモリ使用量増加）"
+  },
+  "hide_promoted": {
+    "message": "広告ポストを非表示"
+  },
+  "hide_suggestions": {
+    "message": "「おすすめユーザー」や候補を非表示"
+  },
+  "hide_views": {
+    "message": "表示回数を非表示"
+  },
+  "hide_composer": {
+    "message": "ホームの投稿入力欄を非表示"
+  },
+  "hide_top_tabs": {
+    "message": "ホームの「おすすめ」「フォロー中」タブを非表示"
+  },
+  "hide_trends": {
+    "message": "トレンド欄を非表示"
+  },
+  "hide_premium": {
+    "message": "Premiumへの加入案内を非表示"
+  },
+  "hide_grok": {
+    "message": "Grokボタンを非表示"
+  },
+  "show_filtered": {
+    "message": "フィルタ対象のポストを理由付きで薄く表示（調整用）"
+  },
+  "clean_regular": {
+    "message": "通常のXタブにもClean X・ミュートワード・コレクションボタンを適用"
+  },
+  "global_mute": {
+    "message": "共通ミュートワード"
+  },
+  "mute_placeholder": {
+    "message": "全カラムで非表示。カンマまたは改行で区切ります。/正規表現/も使用可。"
+  },
+  "regex_hint": {
+    "message": "/正規表現/は短く単純にしてください。繰り返しや選択を含むグループの繰り返し、後方参照は禁止。繰り返し（* + {n,}）は最大2つです。危険なパターンは拒否されます。"
+  },
+  "data": {
+    "message": "データ"
+  },
+  "export_workspaces": {
+    "message": " ワークスペースをエクスポート"
+  },
+  "import_workspaces": {
+    "message": " ワークスペースをインポート"
+  },
+  "reset_defaults": {
+    "message": "初期設定に戻す"
+  },
+  "export_hint": {
+    "message": "ワークスペース、カラム、フィルタ、設定をJSONに保存します。コレクションはコレクションパネルから出力できます。"
+  },
+  "reset_confirm": {
+    "message": "すべての設定とワークスペースを初期状態に戻しますか？コレクションは保持されます。"
+  },
+  "reset": {
+    "message": "リセット"
+  },
+  "file_too_large": {
+    "message": "ファイルが1 MBを超えています。"
+  },
+  "invalid_json": {
+    "message": "ファイルが有効なJSONではありません。"
+  },
+  "width_narrow": {
+    "message": "狭い"
+  },
+  "width_medium": {
+    "message": "標準"
+  },
+  "width_wide": {
+    "message": "広い"
+  },
+  "width_extra": {
+    "message": "特大"
+  },
+  "refresh_off": {
+    "message": "オフ"
+  },
+  "refresh_minute": {
+    "message": "1分ごと"
+  },
+  "refresh_hour": {
+    "message": "1時間ごと"
+  },
+  "refresh_soft": {
+    "message": "新着ポストを取得（軽量）"
+  },
+  "refresh_reload": {
+    "message": "ページを再読み込み（高負荷）"
+  },
+  "home": {
+    "message": "ホーム"
+  },
+  "notifications": {
+    "message": "通知"
+  },
+  "search": {
+    "message": "検索"
+  },
+  "list": {
+    "message": "リスト"
+  },
+  "profile": {
+    "message": "プロフィール"
+  },
+  "bookmarks": {
+    "message": "ブックマーク"
+  },
+  "explore": {
+    "message": "話題を検索"
+  },
+  "messages": {
+    "message": "メッセージ"
+  },
+  "community": {
+    "message": "コミュニティ"
+  },
+  "likes": {
+    "message": "いいね"
+  },
+  "custom_url": {
+    "message": "カスタムURL"
+  },
+  "home_desc": {
+    "message": "フォロー中（時系列）またはおすすめ。"
+  },
+  "notifications_desc": {
+    "message": "すべて・認証済み・メンションのみ。"
+  },
+  "search_desc": {
+    "message": "キーワード・検索演算子・ニュース監視。"
+  },
+  "list_desc": {
+    "message": "URLまたはIDでXのリストを指定。"
+  },
+  "profile_desc": {
+    "message": "アカウントのポスト、返信、メディア。"
+  },
+  "bookmarks_desc": {
+    "message": "Xでブックマークしたポスト。"
+  },
+  "explore_desc": {
+    "message": "トレンド、ニュース、スポーツ、エンタメ。"
+  },
+  "messages_desc": {
+    "message": "ダイレクトメッセージ。"
+  },
+  "community_desc": {
+    "message": "URLまたはIDでコミュニティを指定。"
+  },
+  "likes_desc": {
+    "message": "自分がいいねしたポスト。"
+  },
+  "grok_desc": {
+    "message": "AIアシスタントのGrok。"
+  },
+  "custom_desc": {
+    "message": "任意のx.comページ。"
+  },
+  "following": {
+    "message": "フォロー中"
+  },
+  "for_you": {
+    "message": "おすすめ"
+  },
+  "following_chrono": {
+    "message": "フォロー中（時系列）"
+  },
+  "for_you_algo": {
+    "message": "おすすめ（アルゴリズム）"
+  },
+  "all": {
+    "message": "すべて"
+  },
+  "verified": {
+    "message": "認証済み"
+  },
+  "mentions": {
+    "message": "メンション"
+  },
+  "latest": {
+    "message": "最新"
+  },
+  "top": {
+    "message": "話題"
+  },
+  "media": {
+    "message": "メディア"
+  },
+  "people": {
+    "message": "ユーザー"
+  },
+  "trending": {
+    "message": "トレンド"
+  },
+  "news": {
+    "message": "ニュース"
+  },
+  "sports": {
+    "message": "スポーツ"
+  },
+  "entertainment": {
+    "message": "エンタメ"
+  },
+  "posts": {
+    "message": "ポスト"
+  },
+  "posts_replies": {
+    "message": "ポストと返信"
+  },
+  "timeline": {
+    "message": "タイムライン"
+  },
+  "timeline_hint": {
+    "message": "読み込み時に選択したタブに切り替えます。"
+  },
+  "show": {
+    "message": "表示対象"
+  },
+  "query": {
+    "message": "検索クエリ"
+  },
+  "results": {
+    "message": "検索結果"
+  },
+  "presets": {
+    "message": "プリセット"
+  },
+  "list_url": {
+    "message": "リストのURLまたはID"
+  },
+  "community_url": {
+    "message": "コミュニティのURLまたはID"
+  },
+  "account": {
+    "message": "アカウント"
+  },
+  "own_likes": {
+    "message": "Xで表示できるのは自分のいいねのみです。"
+  },
+  "tab": {
+    "message": "タブ"
+  },
+  "custom_hint": {
+    "message": "会話スレッド、スペース、トピック、ハッシュタグ検索など、任意のx.comページ。"
+  },
+  "no_options": {
+    "message": "このカラムに個別設定はありません。"
+  },
+  "automatic": {
+    "message": "自動"
+  },
+  "display": {
+    "message": "表示"
+  },
+  "title": {
+    "message": "タイトル"
+  },
+  "width": {
+    "message": "幅"
+  },
+  "auto_refresh": {
+    "message": "自動更新"
+  },
+  "refresh_method": {
+    "message": "更新方法"
+  },
+  "refresh_wait_hint": {
+    "message": "カーソルを合わせている間、スクロール中、入力中は更新を待機し、5秒ごとに再試行します。"
+  },
+  "desktop_alert": {
+    "message": "このカラムの新着ポストをデスクトップ通知"
+  },
+  "alert_hint": {
+    "message": "通知と未読件数はXDeckのタブを開いている間に動作します。"
+  },
+  "filters": {
+    "message": "フィルタ"
+  },
+  "must_include": {
+    "message": "含めるワード"
+  },
+  "exclude_words": {
+    "message": "除外ワード"
+  },
+  "include_hint": {
+    "message": "いずれかのワードを含むポストのみ表示。カンマまたは改行で区切り、/正規表現/も使用可。"
+  },
+  "exclude_hint": {
+    "message": "いずれかのワードを含むポストを非表示。"
+  },
+  "exclude_accounts": {
+    "message": "除外アカウント"
+  },
+  "languages": {
+    "message": "言語"
+  },
+  "language_codes": {
+    "message": "言語コード（ja、en、esなど）"
+  },
+  "only_media": {
+    "message": "メディア付きポストのみ"
+  },
+  "only_links": {
+    "message": "リンク付きポストのみ"
+  },
+  "hide_replies": {
+    "message": "返信を非表示"
+  },
+  "hide_reposts": {
+    "message": "リポストを非表示"
+  },
+  "hide_quotes": {
+    "message": "引用ポストを非表示"
+  },
+  "only_verified": {
+    "message": "認証済みアカウントのみ"
+  },
+  "hide_verified": {
+    "message": "認証済みアカウントを非表示"
+  },
+  "dedupe": {
+    "message": "他カラムに表示済みのポストを非表示"
+  },
+  "min_likes": {
+    "message": "最小いいね数"
+  },
+  "min_reposts": {
+    "message": "最小リポスト数"
+  },
+  "min_replies": {
+    "message": "最小返信数"
+  },
+  "filters_hint": {
+    "message": "カラムに表示されるポストにフィルタが適用されます。共通ミュートワードは設定画面から変更できます。"
+  },
+  "source": {
+    "message": "表示元"
+  },
+  "column_type": {
+    "message": "カラムの種類"
+  },
+  "err_query": {
+    "message": "検索クエリを入力してください。"
+  },
+  "err_list": {
+    "message": "リストのURLまたは数字のIDを入力してください。"
+  },
+  "err_community": {
+    "message": "コミュニティのURLまたは数字のIDを入力してください。"
+  },
+  "err_handle": {
+    "message": "有効な@ユーザー名を入力してください。"
+  },
+  "err_url": {
+    "message": "https://x.com/... のURLを入力してください。"
+  },
+  "break_news": {
+    "message": "速報"
+  },
+  "news_links": {
+    "message": "ニュースリンク"
+  },
+  "viral": {
+    "message": "話題のポスト"
+  },
+  "ai_news": {
+    "message": "AIニュース"
+  },
+  "media_only": {
+    "message": "メディアのみ"
+  },
+  "questions": {
+    "message": "自分への質問"
+  },
+  "search_operators": {
+    "message": "Xの検索演算子を利用できます：from:, to:, @, lang:, min_faves:, min_retweets:, url:domain.com, filter:media, -filter:replies, since:, until:, list:"
+  },
+  "any_language": {
+    "message": "すべての言語"
+  },
+  "language": {
+    "message": "言語"
+  },
+  "advanced_search": {
+    "message": "高度な検索"
+  },
+  "all_words": {
+    "message": "すべてのワード"
+  },
+  "exact_phrase": {
+    "message": "完全一致するフレーズ"
+  },
+  "any_words": {
+    "message": "いずれかのワード"
+  },
+  "none_words": {
+    "message": "除外するワード"
+  },
+  "hashtags": {
+    "message": "ハッシュタグ"
+  },
+  "from_accounts": {
+    "message": "投稿元アカウント"
+  },
+  "to_accounts": {
+    "message": "宛先アカウント"
+  },
+  "mentioning": {
+    "message": "メンション先"
+  },
+  "from_list": {
+    "message": "リストのメンバーから"
+  },
+  "replies": {
+    "message": "返信"
+  },
+  "replies_include": {
+    "message": "返信を含める"
+  },
+  "replies_exclude": {
+    "message": "返信を除外"
+  },
+  "replies_only": {
+    "message": "返信のみ"
+  },
+  "since": {
+    "message": "開始日"
+  },
+  "until": {
+    "message": "終了日"
+  },
+  "news_sites": {
+    "message": "主要ニュースサイトへのリンク（ドメイン一覧）"
+  },
+  "news_filter": {
+    "message": "Xのニュースフィルタ（filter:news、結果なしの場合あり）"
+  },
+  "has_links": {
+    "message": "リンクあり"
+  },
+  "has_media": {
+    "message": "メディアあり"
+  },
+  "verified_accounts": {
+    "message": "認証済みアカウントから"
+  },
+  "include_reposts": {
+    "message": "リポストを含む"
+  },
+  "use_query": {
+    "message": "このクエリを使う"
+  },
+  "empty_query": {
+    "message": "（空）"
+  },
+  "mute_words": {
+    "message": "ミュートワード"
+  },
+  "timer_paused": {
+    "message": "停止中"
+  },
+  "timer_waiting": {
+    "message": "待機中"
+  },
+  "timer_offpage": {
+    "message": "ページ移動中"
+  },
+  "timer_hint": {
+    "message": "次回の自動更新までの時間。"
+  },
+  "timer_paused_hint": {
+    "message": "自動更新は一時停止中です（上部ツールバーで再開）。"
+  },
+  "timer_offpage_hint": {
+    "message": "開始ページから移動したため更新を停止中です。戻るか更新ボタンを押してください。"
+  },
+  "scroll_top": {
+    "message": "先頭へスクロール"
+  },
+  "mark_read_top": {
+    "message": "既読にして先頭へ移動"
+  },
+  "more": {
+    "message": "その他"
+  },
+  "refresh": {
+    "message": "更新"
+  },
+  "edit_column_filters": {
+    "message": "カラムとフィルタを編集"
+  },
+  "reload_column": {
+    "message": "カラムを再読み込み"
+  },
+  "back_column": {
+    "message": "カラムの開始ページに戻る"
+  },
+  "move_left": {
+    "message": "左へ移動"
+  },
+  "move_right": {
+    "message": "右へ移動"
+  },
+  "duplicate": {
+    "message": "複製"
+  },
+  "move_workspace": {
+    "message": "ワークスペースへ移動…"
+  },
+  "open_tab": {
+    "message": "新しいタブで開く"
+  },
+  "copy_link": {
+    "message": "リンクをコピー"
+  },
+  "every_seconds": {
+    "message": "$count$秒ごと",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "every_minutes": {
+    "message": "$count$分ごと",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filters_active": {
+    "message": "フィルタ（$count$件有効）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "timer_next": {
+    "message": "次回 $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "list_id": {
+    "message": "リスト $id$",
+    "placeholders": {
+      "id": {
+        "content": "$1"
+      }
+    }
+  },
+  "community_id": {
+    "message": "コミュニティ $id$",
+    "placeholders": {
+      "id": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_failed": {
+    "message": "インポート失敗：$detail$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "timer_reason_hover": {
+    "message": "カラムにカーソルがある"
+  },
+  "timer_reason_scrolled": {
+    "message": "下へスクロールしている"
+  },
+  "timer_reason_typing": {
+    "message": "入力中"
+  },
+  "timer_reason_dialog": {
+    "message": "ダイアログが開いている"
+  },
+  "timer_reason_offpage": {
+    "message": "開始ページから移動している（戻るを使用）"
+  },
+  "timer_reason_busy": {
+    "message": "カラムを操作中"
+  },
+  "timer_wait_reason": {
+    "message": "待機中：$reason$。5秒ごとに再試行します。",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "search_mode_desc": {
+    "message": "検索 · $mode$",
+    "placeholders": {
+      "mode": {
+        "content": "$1"
+      }
+    }
   }
 }

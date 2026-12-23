@@ -160,5 +160,695 @@
   },
   "resize_hint": {
     "message": "Drag to resize"
+  },
+  "add_column": {
+    "message": "Add column"
+  },
+  "edit_column": {
+    "message": "Edit column"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "done": {
+    "message": "Done"
+  },
+  "remove_column": {
+    "message": "Remove column"
+  },
+  "appearance": {
+    "message": "Appearance"
+  },
+  "deck_theme": {
+    "message": "Deck theme"
+  },
+  "default_column_width": {
+    "message": "Default column width"
+  },
+  "theme_dark": {
+    "message": "Lights out (black)"
+  },
+  "theme_dim": {
+    "message": "Dim"
+  },
+  "theme_light": {
+    "message": "Light"
+  },
+  "accent_color": {
+    "message": "Accent color"
+  },
+  "blue": {
+    "message": "Blue"
+  },
+  "violet": {
+    "message": "Violet"
+  },
+  "purple": {
+    "message": "Purple"
+  },
+  "pink": {
+    "message": "Pink"
+  },
+  "orange": {
+    "message": "Orange"
+  },
+  "green": {
+    "message": "Green"
+  },
+  "yellow": {
+    "message": "Yellow"
+  },
+  "column_display_hint": {
+    "message": "Columns follow your X display settings (x.com > Settings > Accessibility, display and languages > Display). Use Cmd/Ctrl + and - to zoom the whole deck."
+  },
+  "default_refresh": {
+    "message": "Default auto refresh for new columns"
+  },
+  "pause_hover": {
+    "message": "Pause auto refresh while the pointer is over a column"
+  },
+  "open_in_reader": {
+    "message": "Open clicked posts in the reading pane (Alt+P)"
+  },
+  "show_unread": {
+    "message": "Show unread counters"
+  },
+  "lazy_load": {
+    "message": "Load columns only when they scroll into view (saves memory)"
+  },
+  "keep_alive": {
+    "message": "Keep other workspaces running in the background (uses more memory)"
+  },
+  "hide_promoted": {
+    "message": "Hide promoted posts"
+  },
+  "hide_suggestions": {
+    "message": "Hide \"Who to follow\" and suggestions"
+  },
+  "hide_views": {
+    "message": "Hide view counts"
+  },
+  "hide_composer": {
+    "message": "Hide the inline composer on Home"
+  },
+  "hide_top_tabs": {
+    "message": "Hide For you / Following tabs on Home"
+  },
+  "hide_trends": {
+    "message": "Hide trends modules"
+  },
+  "hide_premium": {
+    "message": "Hide Premium upsells"
+  },
+  "hide_grok": {
+    "message": "Hide Grok buttons"
+  },
+  "show_filtered": {
+    "message": "Show filtered posts dimmed with the reason (to tune filters)"
+  },
+  "clean_regular": {
+    "message": "Also apply Clean X, mute words and the collection button to normal x.com tabs"
+  },
+  "global_mute": {
+    "message": "Global mute words"
+  },
+  "mute_placeholder": {
+    "message": "Hidden in every column. Comma or newline separated; /regex/ allowed."
+  },
+  "regex_hint": {
+    "message": "A /regex/ term must be short and simple: no group that repeats a repeat or an alternation, no backreferences, at most two repeats (* + {n,}). Unsafe patterns are refused."
+  },
+  "data": {
+    "message": "Data"
+  },
+  "export_workspaces": {
+    "message": " Export workspaces"
+  },
+  "import_workspaces": {
+    "message": " Import workspaces"
+  },
+  "reset_defaults": {
+    "message": "Reset to defaults"
+  },
+  "export_hint": {
+    "message": "Export saves workspaces, columns, filters and settings as JSON. Collections export from the Collections panel."
+  },
+  "reset_confirm": {
+    "message": "Reset all settings and workspaces to the defaults? Collections are kept."
+  },
+  "reset": {
+    "message": "Reset"
+  },
+  "file_too_large": {
+    "message": "that file is larger than 1 MB."
+  },
+  "invalid_json": {
+    "message": "that file is not valid JSON."
+  },
+  "width_narrow": {
+    "message": "Narrow"
+  },
+  "width_medium": {
+    "message": "Medium"
+  },
+  "width_wide": {
+    "message": "Wide"
+  },
+  "width_extra": {
+    "message": "Extra wide"
+  },
+  "refresh_off": {
+    "message": "Off"
+  },
+  "refresh_minute": {
+    "message": "Every minute"
+  },
+  "refresh_hour": {
+    "message": "Every hour"
+  },
+  "refresh_soft": {
+    "message": "Load new posts (light)"
+  },
+  "refresh_reload": {
+    "message": "Reload the page (heavier)"
+  },
+  "home": {
+    "message": "Home"
+  },
+  "notifications": {
+    "message": "Notifications"
+  },
+  "search": {
+    "message": "Search"
+  },
+  "list": {
+    "message": "List"
+  },
+  "profile": {
+    "message": "Profile"
+  },
+  "bookmarks": {
+    "message": "Bookmarks"
+  },
+  "explore": {
+    "message": "Explore"
+  },
+  "messages": {
+    "message": "Messages"
+  },
+  "community": {
+    "message": "Community"
+  },
+  "likes": {
+    "message": "Likes"
+  },
+  "custom_url": {
+    "message": "Custom URL"
+  },
+  "home_desc": {
+    "message": "Following (chronological) or For you."
+  },
+  "notifications_desc": {
+    "message": "All, verified or mentions only."
+  },
+  "search_desc": {
+    "message": "Keywords, operators and news monitoring."
+  },
+  "list_desc": {
+    "message": "Any X list by URL or ID."
+  },
+  "profile_desc": {
+    "message": "Posts, replies or media from an account."
+  },
+  "bookmarks_desc": {
+    "message": "Posts you bookmarked on X."
+  },
+  "explore_desc": {
+    "message": "Trending, news, sports, entertainment."
+  },
+  "messages_desc": {
+    "message": "Direct messages."
+  },
+  "community_desc": {
+    "message": "A community by URL or ID."
+  },
+  "likes_desc": {
+    "message": "Posts liked by your account."
+  },
+  "grok_desc": {
+    "message": "The Grok assistant."
+  },
+  "custom_desc": {
+    "message": "Any x.com page."
+  },
+  "following": {
+    "message": "Following"
+  },
+  "for_you": {
+    "message": "For you"
+  },
+  "following_chrono": {
+    "message": "Following (chronological)"
+  },
+  "for_you_algo": {
+    "message": "For you (algorithmic)"
+  },
+  "all": {
+    "message": "All"
+  },
+  "verified": {
+    "message": "Verified"
+  },
+  "mentions": {
+    "message": "Mentions"
+  },
+  "latest": {
+    "message": "Latest"
+  },
+  "top": {
+    "message": "Top"
+  },
+  "media": {
+    "message": "Media"
+  },
+  "people": {
+    "message": "People"
+  },
+  "trending": {
+    "message": "Trending"
+  },
+  "news": {
+    "message": "News"
+  },
+  "sports": {
+    "message": "Sports"
+  },
+  "entertainment": {
+    "message": "Entertainment"
+  },
+  "posts": {
+    "message": "Posts"
+  },
+  "posts_replies": {
+    "message": "Posts & replies"
+  },
+  "timeline": {
+    "message": "Timeline"
+  },
+  "timeline_hint": {
+    "message": "XDeck switches the column to this tab when it loads."
+  },
+  "show": {
+    "message": "Show"
+  },
+  "query": {
+    "message": "Query"
+  },
+  "results": {
+    "message": "Results"
+  },
+  "presets": {
+    "message": "Presets"
+  },
+  "list_url": {
+    "message": "List URL or ID"
+  },
+  "community_url": {
+    "message": "Community URL or ID"
+  },
+  "account": {
+    "message": "Account"
+  },
+  "own_likes": {
+    "message": "X only shows likes for your own account."
+  },
+  "tab": {
+    "message": "Tab"
+  },
+  "custom_hint": {
+    "message": "Any x.com page: a post thread, a Space, a topic, a hashtag search..."
+  },
+  "no_options": {
+    "message": "No options needed for this column."
+  },
+  "automatic": {
+    "message": "Automatic"
+  },
+  "display": {
+    "message": "Display"
+  },
+  "title": {
+    "message": "Title"
+  },
+  "width": {
+    "message": "Width"
+  },
+  "auto_refresh": {
+    "message": "Auto refresh"
+  },
+  "refresh_method": {
+    "message": "Refresh method"
+  },
+  "refresh_wait_hint": {
+    "message": "Waits while you hover, scroll down or type in the column, then retries every 5 seconds."
+  },
+  "desktop_alert": {
+    "message": "Desktop alert for new posts in this column"
+  },
+  "alert_hint": {
+    "message": "Alerts and unread counts work while the XDeck tab is open."
+  },
+  "filters": {
+    "message": "Filters"
+  },
+  "must_include": {
+    "message": "Must include"
+  },
+  "exclude_words": {
+    "message": "Exclude words"
+  },
+  "include_hint": {
+    "message": "Only show posts containing any of these. Comma or newline separated; /regex/ allowed."
+  },
+  "exclude_hint": {
+    "message": "Hide posts containing any of these."
+  },
+  "exclude_accounts": {
+    "message": "Exclude accounts"
+  },
+  "languages": {
+    "message": "Languages"
+  },
+  "language_codes": {
+    "message": "Codes like en, es, pt"
+  },
+  "only_media": {
+    "message": "Only posts with media"
+  },
+  "only_links": {
+    "message": "Only posts with links"
+  },
+  "hide_replies": {
+    "message": "Hide replies"
+  },
+  "hide_reposts": {
+    "message": "Hide reposts"
+  },
+  "hide_quotes": {
+    "message": "Hide quote posts"
+  },
+  "only_verified": {
+    "message": "Only verified accounts"
+  },
+  "hide_verified": {
+    "message": "Hide verified accounts"
+  },
+  "dedupe": {
+    "message": "Hide posts already shown in another column"
+  },
+  "min_likes": {
+    "message": "Min likes"
+  },
+  "min_reposts": {
+    "message": "Min reposts"
+  },
+  "min_replies": {
+    "message": "Min replies"
+  },
+  "filters_hint": {
+    "message": "Filters run on posts as they appear in the column. Global mute words live in Settings."
+  },
+  "source": {
+    "message": "Source"
+  },
+  "column_type": {
+    "message": "Column type"
+  },
+  "err_query": {
+    "message": "Enter a search query."
+  },
+  "err_list": {
+    "message": "Enter a list URL or its numeric ID."
+  },
+  "err_community": {
+    "message": "Enter a community URL or its numeric ID."
+  },
+  "err_handle": {
+    "message": "Enter a valid @handle."
+  },
+  "err_url": {
+    "message": "Enter an https://x.com/... URL."
+  },
+  "break_news": {
+    "message": "Breaking news"
+  },
+  "news_links": {
+    "message": "News links"
+  },
+  "viral": {
+    "message": "Viral now"
+  },
+  "ai_news": {
+    "message": "AI news"
+  },
+  "media_only": {
+    "message": "Media only"
+  },
+  "questions": {
+    "message": "Questions to me"
+  },
+  "search_operators": {
+    "message": "X search operators work here: from:, to:, @, lang:, min_faves:, min_retweets:, url:domain.com, filter:media, -filter:replies, since:, until:, list:"
+  },
+  "any_language": {
+    "message": "Any language"
+  },
+  "language": {
+    "message": "Language"
+  },
+  "advanced_search": {
+    "message": "Advanced search builder"
+  },
+  "all_words": {
+    "message": "All of these words"
+  },
+  "exact_phrase": {
+    "message": "This exact phrase"
+  },
+  "any_words": {
+    "message": "Any of these words"
+  },
+  "none_words": {
+    "message": "None of these words"
+  },
+  "hashtags": {
+    "message": "Hashtags"
+  },
+  "from_accounts": {
+    "message": "From accounts"
+  },
+  "to_accounts": {
+    "message": "To accounts"
+  },
+  "mentioning": {
+    "message": "Mentioning"
+  },
+  "from_list": {
+    "message": "From list members"
+  },
+  "replies": {
+    "message": "Replies"
+  },
+  "replies_include": {
+    "message": "Replies: include"
+  },
+  "replies_exclude": {
+    "message": "Replies: exclude"
+  },
+  "replies_only": {
+    "message": "Replies: only"
+  },
+  "since": {
+    "message": "Since"
+  },
+  "until": {
+    "message": "Until"
+  },
+  "news_sites": {
+    "message": "Links to major news sites (domain list)"
+  },
+  "news_filter": {
+    "message": "X's own news filter (filter:news, may return nothing)"
+  },
+  "has_links": {
+    "message": "Has links"
+  },
+  "has_media": {
+    "message": "Has media"
+  },
+  "verified_accounts": {
+    "message": "From verified accounts"
+  },
+  "include_reposts": {
+    "message": "Include reposts"
+  },
+  "use_query": {
+    "message": "Use this query"
+  },
+  "empty_query": {
+    "message": "(empty)"
+  },
+  "mute_words": {
+    "message": "Mute words"
+  },
+  "timer_paused": {
+    "message": "paused"
+  },
+  "timer_waiting": {
+    "message": "waiting"
+  },
+  "timer_offpage": {
+    "message": "off page"
+  },
+  "timer_hint": {
+    "message": "Time until the next auto refresh."
+  },
+  "timer_paused_hint": {
+    "message": "Auto refresh is paused (button in the top bar)."
+  },
+  "timer_offpage_hint": {
+    "message": "Not refreshing: this column is no longer on its start page. Use Back or the refresh button."
+  },
+  "scroll_top": {
+    "message": "Scroll to top"
+  },
+  "mark_read_top": {
+    "message": "Mark as read and scroll to top"
+  },
+  "more": {
+    "message": "More"
+  },
+  "refresh": {
+    "message": "Refresh"
+  },
+  "edit_column_filters": {
+    "message": "Edit column and filters"
+  },
+  "reload_column": {
+    "message": "Reload column"
+  },
+  "back_column": {
+    "message": "Back to column start"
+  },
+  "move_left": {
+    "message": "Move left"
+  },
+  "move_right": {
+    "message": "Move right"
+  },
+  "duplicate": {
+    "message": "Duplicate"
+  },
+  "move_workspace": {
+    "message": "Move to workspace..."
+  },
+  "open_tab": {
+    "message": "Open in new tab"
+  },
+  "copy_link": {
+    "message": "Copy link"
+  },
+  "every_seconds": {
+    "message": "Every $count$ s",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "every_minutes": {
+    "message": "Every $count$ min",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filters_active": {
+    "message": "Filters ($count$ active)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "timer_next": {
+    "message": "next $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "list_id": {
+    "message": "List $id$",
+    "placeholders": {
+      "id": {
+        "content": "$1"
+      }
+    }
+  },
+  "community_id": {
+    "message": "Community $id$",
+    "placeholders": {
+      "id": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_failed": {
+    "message": "Import failed: $detail$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "timer_reason_hover": {
+    "message": "the pointer is over this column"
+  },
+  "timer_reason_scrolled": {
+    "message": "it is scrolled down"
+  },
+  "timer_reason_typing": {
+    "message": "you are typing in it"
+  },
+  "timer_reason_dialog": {
+    "message": "a dialog is open in it"
+  },
+  "timer_reason_offpage": {
+    "message": "it is no longer on its start page (use Back)"
+  },
+  "timer_reason_busy": {
+    "message": "the column is busy"
+  },
+  "timer_wait_reason": {
+    "message": "Waiting: $reason$. Retrying every 5 seconds.",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "search_mode_desc": {
+    "message": "Search · $mode$",
+    "placeholders": {
+      "mode": {
+        "content": "$1"
+      }
+    }
   }
 }

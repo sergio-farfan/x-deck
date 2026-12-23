@@ -16,7 +16,7 @@ const used = new Set();
 for (const match of JSON.stringify(manifest).matchAll(/__MSG_([a-z0-9_]+)__/g)) used.add(match[1]);
 for (const file of ['background.js', ...['src', 'content'].flatMap((dir) =>
   fs.readdirSync(path.join(root, dir)).filter((f) => f.endsWith('.js')).map((f) => `${dir}/${f}`))]) {
-  for (const call of read(file).matchAll(/chrome\.i18n\.getMessage\(([^)]+)\)/g)) {
+  for (const call of read(file).matchAll(/(?:chrome\.i18n\.getMessage|\btr)\(([^)]+)\)/g)) {
     // Literal keys, including the two branches of a conditional key expression.
     const keyExpression = call[1].split(',')[0];
     for (const match of keyExpression.matchAll(/'([a-z0-9_]+)'/g)) used.add(match[1]);

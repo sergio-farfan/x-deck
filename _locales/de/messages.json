@@ -160,5 +160,695 @@
   },
   "resize_hint": {
     "message": "Zum Ändern der Größe ziehen"
+  },
+  "add_column": {
+    "message": "Spalte hinzufügen"
+  },
+  "edit_column": {
+    "message": "Spalte bearbeiten"
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "save": {
+    "message": "Speichern"
+  },
+  "done": {
+    "message": "Fertig"
+  },
+  "remove_column": {
+    "message": "Spalte entfernen"
+  },
+  "appearance": {
+    "message": "Darstellung"
+  },
+  "deck_theme": {
+    "message": "Deck-Design"
+  },
+  "default_column_width": {
+    "message": "Standardspaltenbreite"
+  },
+  "theme_dark": {
+    "message": "Dunkel (Schwarz)"
+  },
+  "theme_dim": {
+    "message": "Gedimmt"
+  },
+  "theme_light": {
+    "message": "Hell"
+  },
+  "accent_color": {
+    "message": "Akzentfarbe"
+  },
+  "blue": {
+    "message": "Blau"
+  },
+  "violet": {
+    "message": "Violett"
+  },
+  "purple": {
+    "message": "Lila"
+  },
+  "pink": {
+    "message": "Pink"
+  },
+  "orange": {
+    "message": "Orange"
+  },
+  "green": {
+    "message": "Grün"
+  },
+  "yellow": {
+    "message": "Gelb"
+  },
+  "column_display_hint": {
+    "message": "Spalten folgen den Anzeigeeinstellungen von X (Einstellungen > Barrierefreiheit, Anzeige und Sprachen > Anzeige). Mit Cmd/Ctrl + und - änderst du den Zoom des Decks."
+  },
+  "default_refresh": {
+    "message": "Standardintervall für neue Spalten"
+  },
+  "pause_hover": {
+    "message": "Auto-Aktualisierung beim Überfahren einer Spalte pausieren"
+  },
+  "open_in_reader": {
+    "message": "Beiträge im Lesebereich öffnen (Alt+P)"
+  },
+  "show_unread": {
+    "message": "Ungelesene Beiträge zählen"
+  },
+  "lazy_load": {
+    "message": "Spalten erst im sichtbaren Bereich laden (spart Speicher)"
+  },
+  "keep_alive": {
+    "message": "Andere Arbeitsbereiche im Hintergrund aktiv halten (mehr Speicher)"
+  },
+  "hide_promoted": {
+    "message": "Werbebeiträge ausblenden"
+  },
+  "hide_suggestions": {
+    "message": "„Wem folgen“ und Vorschläge ausblenden"
+  },
+  "hide_views": {
+    "message": "Aufrufzahlen ausblenden"
+  },
+  "hide_composer": {
+    "message": "Beitragseditor auf der Startseite ausblenden"
+  },
+  "hide_top_tabs": {
+    "message": "„Für dich“/„Folge ich“ auf der Startseite ausblenden"
+  },
+  "hide_trends": {
+    "message": "Trendmodule ausblenden"
+  },
+  "hide_premium": {
+    "message": "Premium-Werbung ausblenden"
+  },
+  "hide_grok": {
+    "message": "Grok-Schaltflächen ausblenden"
+  },
+  "show_filtered": {
+    "message": "Gefilterte Beiträge abgeblendet mit Begründung anzeigen"
+  },
+  "clean_regular": {
+    "message": "Clean X, stumme Wörter und Sammlungsschaltfläche auch auf normale x.com-Tabs anwenden"
+  },
+  "global_mute": {
+    "message": "Globale stumme Wörter"
+  },
+  "mute_placeholder": {
+    "message": "In allen Spalten ausgeblendet. Kommas oder Zeilenumbrüche; /Regex/ erlaubt."
+  },
+  "regex_hint": {
+    "message": "/Regex/ muss kurz und einfach sein: keine wiederholten Gruppen mit Wiederholung oder Alternation, keine Rückreferenzen, höchstens zwei Wiederholungen (* + {n,}). Unsichere Muster werden abgelehnt."
+  },
+  "data": {
+    "message": "Daten"
+  },
+  "export_workspaces": {
+    "message": " Arbeitsbereiche exportieren"
+  },
+  "import_workspaces": {
+    "message": " Arbeitsbereiche importieren"
+  },
+  "reset_defaults": {
+    "message": "Standards wiederherstellen"
+  },
+  "export_hint": {
+    "message": "Export speichert Arbeitsbereiche, Spalten, Filter und Einstellungen als JSON. Sammlungen werden im Sammlungsbereich exportiert."
+  },
+  "reset_confirm": {
+    "message": "Alle Einstellungen und Arbeitsbereiche zurücksetzen? Sammlungen bleiben erhalten."
+  },
+  "reset": {
+    "message": "Zurücksetzen"
+  },
+  "file_too_large": {
+    "message": "die Datei ist größer als 1 MB."
+  },
+  "invalid_json": {
+    "message": "die Datei ist kein gültiges JSON."
+  },
+  "width_narrow": {
+    "message": "Schmal"
+  },
+  "width_medium": {
+    "message": "Mittel"
+  },
+  "width_wide": {
+    "message": "Breit"
+  },
+  "width_extra": {
+    "message": "Extra breit"
+  },
+  "refresh_off": {
+    "message": "Aus"
+  },
+  "refresh_minute": {
+    "message": "Jede Minute"
+  },
+  "refresh_hour": {
+    "message": "Jede Stunde"
+  },
+  "refresh_soft": {
+    "message": "Neue Beiträge laden (leicht)"
+  },
+  "refresh_reload": {
+    "message": "Seite neu laden (aufwendiger)"
+  },
+  "home": {
+    "message": "Startseite"
+  },
+  "notifications": {
+    "message": "Mitteilungen"
+  },
+  "search": {
+    "message": "Suche"
+  },
+  "list": {
+    "message": "Liste"
+  },
+  "profile": {
+    "message": "Profil"
+  },
+  "bookmarks": {
+    "message": "Lesezeichen"
+  },
+  "explore": {
+    "message": "Entdecken"
+  },
+  "messages": {
+    "message": "Nachrichten"
+  },
+  "community": {
+    "message": "Community"
+  },
+  "likes": {
+    "message": "Gefällt mir"
+  },
+  "custom_url": {
+    "message": "Benutzerdefinierte URL"
+  },
+  "home_desc": {
+    "message": "Folge ich (chronologisch) oder Für dich."
+  },
+  "notifications_desc": {
+    "message": "Alle, verifiziert oder nur Erwähnungen."
+  },
+  "search_desc": {
+    "message": "Stichwörter, Suchoperatoren und Nachrichtenbeobachtung."
+  },
+  "list_desc": {
+    "message": "Beliebige X-Liste per URL oder ID."
+  },
+  "profile_desc": {
+    "message": "Beiträge, Antworten oder Medien eines Kontos."
+  },
+  "bookmarks_desc": {
+    "message": "Auf X gespeicherte Beiträge."
+  },
+  "explore_desc": {
+    "message": "Trends, Nachrichten, Sport, Unterhaltung."
+  },
+  "messages_desc": {
+    "message": "Direktnachrichten."
+  },
+  "community_desc": {
+    "message": "Eine Community per URL oder ID."
+  },
+  "likes_desc": {
+    "message": "Beiträge, die dir gefallen."
+  },
+  "grok_desc": {
+    "message": "Der Grok-Assistent."
+  },
+  "custom_desc": {
+    "message": "Beliebige x.com-Seite."
+  },
+  "following": {
+    "message": "Folge ich"
+  },
+  "for_you": {
+    "message": "Für dich"
+  },
+  "following_chrono": {
+    "message": "Folge ich (chronologisch)"
+  },
+  "for_you_algo": {
+    "message": "Für dich (algorithmisch)"
+  },
+  "all": {
+    "message": "Alle"
+  },
+  "verified": {
+    "message": "Verifiziert"
+  },
+  "mentions": {
+    "message": "Erwähnungen"
+  },
+  "latest": {
+    "message": "Neueste"
+  },
+  "top": {
+    "message": "Top"
+  },
+  "media": {
+    "message": "Medien"
+  },
+  "people": {
+    "message": "Personen"
+  },
+  "trending": {
+    "message": "Trends"
+  },
+  "news": {
+    "message": "Nachrichten"
+  },
+  "sports": {
+    "message": "Sport"
+  },
+  "entertainment": {
+    "message": "Unterhaltung"
+  },
+  "posts": {
+    "message": "Beiträge"
+  },
+  "posts_replies": {
+    "message": "Beiträge und Antworten"
+  },
+  "timeline": {
+    "message": "Timeline"
+  },
+  "timeline_hint": {
+    "message": "XDeck wechselt beim Laden zu diesem Tab."
+  },
+  "show": {
+    "message": "Anzeigen"
+  },
+  "query": {
+    "message": "Suchanfrage"
+  },
+  "results": {
+    "message": "Ergebnisse"
+  },
+  "presets": {
+    "message": "Vorlagen"
+  },
+  "list_url": {
+    "message": "Listen-URL oder ID"
+  },
+  "community_url": {
+    "message": "Community-URL oder ID"
+  },
+  "account": {
+    "message": "Konto"
+  },
+  "own_likes": {
+    "message": "X zeigt nur die eigenen Likes."
+  },
+  "tab": {
+    "message": "Tab"
+  },
+  "custom_hint": {
+    "message": "Beliebige x.com-Seite: Thread, Space, Thema, Hashtag-Suche …"
+  },
+  "no_options": {
+    "message": "Für diese Spalte sind keine Optionen nötig."
+  },
+  "automatic": {
+    "message": "Automatisch"
+  },
+  "display": {
+    "message": "Anzeige"
+  },
+  "title": {
+    "message": "Titel"
+  },
+  "width": {
+    "message": "Breite"
+  },
+  "auto_refresh": {
+    "message": "Auto-Aktualisierung"
+  },
+  "refresh_method": {
+    "message": "Aktualisierungsmethode"
+  },
+  "refresh_wait_hint": {
+    "message": "Wartet beim Überfahren, Scrollen oder Tippen; versucht es alle 5 Sekunden erneut."
+  },
+  "desktop_alert": {
+    "message": "Desktop-Benachrichtigung für neue Beiträge in dieser Spalte"
+  },
+  "alert_hint": {
+    "message": "Hinweise und Ungelesen-Zähler funktionieren bei geöffnetem XDeck-Tab."
+  },
+  "filters": {
+    "message": "Filter"
+  },
+  "must_include": {
+    "message": "Muss enthalten"
+  },
+  "exclude_words": {
+    "message": "Wörter ausschließen"
+  },
+  "include_hint": {
+    "message": "Nur Beiträge mit einem dieser Begriffe anzeigen. Kommas oder Zeilenumbrüche; /Regex/ erlaubt."
+  },
+  "exclude_hint": {
+    "message": "Beiträge mit einem dieser Begriffe ausblenden."
+  },
+  "exclude_accounts": {
+    "message": "Konten ausschließen"
+  },
+  "languages": {
+    "message": "Sprachen"
+  },
+  "language_codes": {
+    "message": "Codes wie en, es, pt"
+  },
+  "only_media": {
+    "message": "Nur Beiträge mit Medien"
+  },
+  "only_links": {
+    "message": "Nur Beiträge mit Links"
+  },
+  "hide_replies": {
+    "message": "Antworten ausblenden"
+  },
+  "hide_reposts": {
+    "message": "Reposts ausblenden"
+  },
+  "hide_quotes": {
+    "message": "Zitierte Beiträge ausblenden"
+  },
+  "only_verified": {
+    "message": "Nur verifizierte Konten"
+  },
+  "hide_verified": {
+    "message": "Verifizierte Konten ausblenden"
+  },
+  "dedupe": {
+    "message": "Beiträge ausblenden, die schon in anderer Spalte stehen"
+  },
+  "min_likes": {
+    "message": "Min. Likes"
+  },
+  "min_reposts": {
+    "message": "Min. Reposts"
+  },
+  "min_replies": {
+    "message": "Min. Antworten"
+  },
+  "filters_hint": {
+    "message": "Filter wirken beim Erscheinen von Beiträgen. Globale stumme Wörter stehen in den Einstellungen."
+  },
+  "source": {
+    "message": "Quelle"
+  },
+  "column_type": {
+    "message": "Spaltentyp"
+  },
+  "err_query": {
+    "message": "Gib eine Suchanfrage ein."
+  },
+  "err_list": {
+    "message": "Gib eine Listen-URL oder numerische ID ein."
+  },
+  "err_community": {
+    "message": "Gib eine Community-URL oder numerische ID ein."
+  },
+  "err_handle": {
+    "message": "Gib einen gültigen @Benutzernamen ein."
+  },
+  "err_url": {
+    "message": "Gib eine https://x.com/...-URL ein."
+  },
+  "break_news": {
+    "message": "Eilmeldungen"
+  },
+  "news_links": {
+    "message": "Nachrichtenlinks"
+  },
+  "viral": {
+    "message": "Aktuell viral"
+  },
+  "ai_news": {
+    "message": "KI-Nachrichten"
+  },
+  "media_only": {
+    "message": "Nur Medien"
+  },
+  "questions": {
+    "message": "Fragen an mich"
+  },
+  "search_operators": {
+    "message": "X-Suchoperatoren: from:, to:, @, lang:, min_faves:, min_retweets:, url:domain.com, filter:media, -filter:replies, since:, until:, list:"
+  },
+  "any_language": {
+    "message": "Alle Sprachen"
+  },
+  "language": {
+    "message": "Sprache"
+  },
+  "advanced_search": {
+    "message": "Erweiterte Suche"
+  },
+  "all_words": {
+    "message": "Alle diese Wörter"
+  },
+  "exact_phrase": {
+    "message": "Genau dieser Ausdruck"
+  },
+  "any_words": {
+    "message": "Eines dieser Wörter"
+  },
+  "none_words": {
+    "message": "Keines dieser Wörter"
+  },
+  "hashtags": {
+    "message": "Hashtags"
+  },
+  "from_accounts": {
+    "message": "Von Konten"
+  },
+  "to_accounts": {
+    "message": "An Konten"
+  },
+  "mentioning": {
+    "message": "Erwähnungen"
+  },
+  "from_list": {
+    "message": "Von Listenmitgliedern"
+  },
+  "replies": {
+    "message": "Antworten"
+  },
+  "replies_include": {
+    "message": "Antworten einschließen"
+  },
+  "replies_exclude": {
+    "message": "Antworten ausschließen"
+  },
+  "replies_only": {
+    "message": "Nur Antworten"
+  },
+  "since": {
+    "message": "Seit"
+  },
+  "until": {
+    "message": "Bis"
+  },
+  "news_sites": {
+    "message": "Links zu großen Nachrichtenseiten (Domainliste)"
+  },
+  "news_filter": {
+    "message": "X-Nachrichtenfilter (filter:news, evtl. ohne Ergebnisse)"
+  },
+  "has_links": {
+    "message": "Mit Links"
+  },
+  "has_media": {
+    "message": "Mit Medien"
+  },
+  "verified_accounts": {
+    "message": "Von verifizierten Konten"
+  },
+  "include_reposts": {
+    "message": "Reposts einschließen"
+  },
+  "use_query": {
+    "message": "Diese Suche verwenden"
+  },
+  "empty_query": {
+    "message": "(leer)"
+  },
+  "mute_words": {
+    "message": "Stumme Wörter"
+  },
+  "timer_paused": {
+    "message": "pausiert"
+  },
+  "timer_waiting": {
+    "message": "wartet"
+  },
+  "timer_offpage": {
+    "message": "andere Seite"
+  },
+  "timer_hint": {
+    "message": "Zeit bis zur nächsten Aktualisierung."
+  },
+  "timer_paused_hint": {
+    "message": "Auto-Aktualisierung pausiert (Schaltfläche oben)."
+  },
+  "timer_offpage_hint": {
+    "message": "Keine Aktualisierung: Spalte nicht auf Startseite. Zurück oder Aktualisieren nutzen."
+  },
+  "scroll_top": {
+    "message": "Nach oben scrollen"
+  },
+  "mark_read_top": {
+    "message": "Als gelesen markieren und nach oben"
+  },
+  "more": {
+    "message": "Mehr"
+  },
+  "refresh": {
+    "message": "Aktualisieren"
+  },
+  "edit_column_filters": {
+    "message": "Spalte und Filter bearbeiten"
+  },
+  "reload_column": {
+    "message": "Spalte neu laden"
+  },
+  "back_column": {
+    "message": "Zurück zum Spaltenanfang"
+  },
+  "move_left": {
+    "message": "Nach links verschieben"
+  },
+  "move_right": {
+    "message": "Nach rechts verschieben"
+  },
+  "duplicate": {
+    "message": "Duplizieren"
+  },
+  "move_workspace": {
+    "message": "In Arbeitsbereich verschieben…"
+  },
+  "open_tab": {
+    "message": "In neuem Tab öffnen"
+  },
+  "copy_link": {
+    "message": "Link kopieren"
+  },
+  "every_seconds": {
+    "message": "Alle $count$ s",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "every_minutes": {
+    "message": "Alle $count$ Min.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filters_active": {
+    "message": "Filter ($count$ aktiv)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "timer_next": {
+    "message": "nächste $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "list_id": {
+    "message": "Liste $id$",
+    "placeholders": {
+      "id": {
+        "content": "$1"
+      }
+    }
+  },
+  "community_id": {
+    "message": "Community $id$",
+    "placeholders": {
+      "id": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_failed": {
+    "message": "Import fehlgeschlagen: $detail$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "timer_reason_hover": {
+    "message": "der Mauszeiger ist über der Spalte"
+  },
+  "timer_reason_scrolled": {
+    "message": "die Spalte ist nach unten gescrollt"
+  },
+  "timer_reason_typing": {
+    "message": "du tippst gerade"
+  },
+  "timer_reason_dialog": {
+    "message": "ein Dialog ist geöffnet"
+  },
+  "timer_reason_offpage": {
+    "message": "nicht mehr auf der Startseite (Zurück nutzen)"
+  },
+  "timer_reason_busy": {
+    "message": "die Spalte ist beschäftigt"
+  },
+  "timer_wait_reason": {
+    "message": "Wartet: $reason$. Neuer Versuch alle 5 Sekunden.",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "search_mode_desc": {
+    "message": "Suche · $mode$",
+    "placeholders": {
+      "mode": {
+        "content": "$1"
+      }
+    }
   }
 }

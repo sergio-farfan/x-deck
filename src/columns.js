@@ -14,6 +14,9 @@
 // Search operators follow the community reference at
 // github.com/igorbrigadir/twitter-advanced-search (X publishes no full list).
 
+// Use English in standalone Node tests; in the extension Chrome supplies the locale.
+const tr = (key, fallback, substitutions) => globalThis.chrome?.i18n?.getMessage(key, substitutions) || fallback;
+
 export const WIDTHS = { narrow: 310, medium: 370, wide: 470, xwide: 600 };
 
 export const DEFAULT_FILTERS = {
@@ -35,34 +38,34 @@ export const DEFAULT_FILTERS = {
 };
 
 export const COLUMN_TYPES = [
-  { type: 'home', label: 'Home', icon: 'home', desc: 'Following (chronological) or For you.' },
-  { type: 'notifications', label: 'Notifications', icon: 'bell', desc: 'All, verified or mentions only.' },
-  { type: 'search', label: 'Search', icon: 'search', desc: 'Keywords, operators and news monitoring.' },
-  { type: 'list', label: 'List', icon: 'list', desc: 'Any X list by URL or ID.' },
-  { type: 'user', label: 'Profile', icon: 'user', desc: 'Posts, replies or media from an account.' },
-  { type: 'bookmarks', label: 'Bookmarks', icon: 'bookmark', desc: 'Posts you bookmarked on X.' },
-  { type: 'explore', label: 'Explore', icon: 'trending', desc: 'Trending, news, sports, entertainment.' },
-  { type: 'messages', label: 'Messages', icon: 'mail', desc: 'Direct messages.' },
-  { type: 'community', label: 'Community', icon: 'users', desc: 'A community by URL or ID.' },
-  { type: 'likes', label: 'Likes', icon: 'heart', desc: 'Posts liked by your account.' },
-  { type: 'grok', label: 'Grok', icon: 'sparkle', desc: 'The Grok assistant.' },
-  { type: 'custom', label: 'Custom URL', icon: 'link', desc: 'Any x.com page.' },
+  { type: 'home', label: tr('home', 'Home'), icon: 'home', desc: tr('home_desc', 'Following (chronological) or For you.') },
+  { type: 'notifications', label: tr('notifications', 'Notifications'), icon: 'bell', desc: tr('notifications_desc', 'All, verified or mentions only.') },
+  { type: 'search', label: tr('search', 'Search'), icon: 'search', desc: tr('search_desc', 'Keywords, operators and news monitoring.') },
+  { type: 'list', label: tr('list', 'List'), icon: 'list', desc: tr('list_desc', 'Any X list by URL or ID.') },
+  { type: 'user', label: tr('profile', 'Profile'), icon: 'user', desc: tr('profile_desc', 'Posts, replies or media from an account.') },
+  { type: 'bookmarks', label: tr('bookmarks', 'Bookmarks'), icon: 'bookmark', desc: tr('bookmarks_desc', 'Posts you bookmarked on X.') },
+  { type: 'explore', label: tr('explore', 'Explore'), icon: 'trending', desc: tr('explore_desc', 'Trending, news, sports, entertainment.') },
+  { type: 'messages', label: tr('messages', 'Messages'), icon: 'mail', desc: tr('messages_desc', 'Direct messages.') },
+  { type: 'community', label: tr('community', 'Community'), icon: 'users', desc: tr('community_desc', 'A community by URL or ID.') },
+  { type: 'likes', label: tr('likes', 'Likes'), icon: 'heart', desc: tr('likes_desc', 'Posts liked by your account.') },
+  { type: 'grok', label: 'Grok', icon: 'sparkle', desc: tr('grok_desc', 'The Grok assistant.') },
+  { type: 'custom', label: tr('custom_url', 'Custom URL'), icon: 'link', desc: tr('custom_desc', 'Any x.com page.') },
 ];
 
 export const TYPE_BY_ID = Object.fromEntries(COLUMN_TYPES.map((t) => [t.type, t]));
 
 export const SEARCH_MODES = [
-  ['live', 'Latest'],
-  ['top', 'Top'],
-  ['media', 'Media'],
-  ['user', 'People'],
+  ['live', tr('latest', 'Latest')],
+  ['top', tr('top', 'Top')],
+  ['media', tr('media', 'Media')],
+  ['user', tr('people', 'People')],
 ];
 
 export const EXPLORE_TABS = [
-  ['trending', 'Trending'],
-  ['news', 'News'],
-  ['sports', 'Sports'],
-  ['entertainment', 'Entertainment'],
+  ['trending', tr('trending', 'Trending')],
+  ['news', tr('news', 'News')],
+  ['sports', tr('sports', 'Sports')],
+  ['entertainment', tr('entertainment', 'Entertainment')],
 ];
 
 // Major news outlets for the "news sites" searches. X's own filter:news matches
@@ -78,12 +81,12 @@ export const NEWS_DOMAINS = [
 export const NEWS_SITES = `(${NEWS_DOMAINS.map((d) => `url:${d}`).join(' OR ')})`;
 
 export const SEARCH_PRESETS = [
-  { label: 'Breaking news', query: `(breaking OR "just in" OR developing OR urgent) ${NEWS_SITES} -filter:replies` },
-  { label: 'News links', query: `${NEWS_SITES} -filter:replies min_faves:10` },
-  { label: 'Viral now', query: 'min_faves:2000 -filter:replies' },
-  { label: 'AI news', query: `(AI OR LLM OR OpenAI OR Anthropic OR Gemini) ${NEWS_SITES} -filter:replies` },
-  { label: 'Media only', query: 'filter:media -filter:replies min_faves:50' },
-  { label: 'Questions to me', query: 'to:YOUR_HANDLE ?' },
+  { label: tr('break_news', 'Breaking news'), query: `(breaking OR "just in" OR developing OR urgent) ${NEWS_SITES} -filter:replies` },
+  { label: tr('news_links', 'News links'), query: `${NEWS_SITES} -filter:replies min_faves:10` },
+  { label: tr('viral', 'Viral now'), query: 'min_faves:2000 -filter:replies' },
+  { label: tr('ai_news', 'AI news'), query: `(AI OR LLM OR OpenAI OR Anthropic OR Gemini) ${NEWS_SITES} -filter:replies` },
+  { label: tr('media_only', 'Media only'), query: 'filter:media -filter:replies min_faves:50' },
+  { label: tr('questions', 'Questions to me'), query: 'to:YOUR_HANDLE ?' },
 ];
 
 // Default News-workspace queries shipped in v0.1.0 that depended on filter:news.
@@ -192,15 +195,16 @@ export function describe(col) {
   let title = t.label;
   let sub = '';
   switch (col.type) {
-    case 'home': sub = p.homeTab === 'foryou' ? 'For you' : 'Following'; break;
-    case 'notifications': sub = p.scope === 'mentions' ? 'Mentions' : p.scope === 'verified' ? 'Verified' : 'All'; break;
+    case 'home': sub = p.homeTab === 'foryou' ? tr('for_you', 'For you') : tr('following', 'Following'); break;
+    case 'notifications': sub = p.scope === 'mentions' ? tr('mentions', 'Mentions') : p.scope === 'verified' ? tr('verified', 'Verified') : tr('all', 'All'); break;
     case 'search':
-      title = String(p.query || '').trim() || 'Search';
-      sub = `Search · ${(SEARCH_MODES.find(([m]) => m === p.mode) || SEARCH_MODES[0])[1]}`;
+      title = String(p.query || '').trim() || tr('search', 'Search');
+      const modeLabel = (SEARCH_MODES.find(([m]) => m === p.mode) || SEARCH_MODES[0])[1];
+      sub = tr('search_mode_desc', `Search · ${modeLabel}`, [modeLabel]);
       break;
-    case 'list': sub = `List ${idFrom(p.list, 'lists')}`; break;
-    case 'community': sub = `Community ${idFrom(p.community, 'communities')}`; break;
-    case 'user': title = `@${cleanHandle(p.handle)}`; sub = p.tab === 'replies' ? 'Posts & replies' : p.tab === 'media' ? 'Media' : 'Posts'; break;
+    case 'list': sub = tr('list_id', `List ${idFrom(p.list, 'lists')}`, [idFrom(p.list, 'lists')]); break;
+    case 'community': sub = tr('community_id', `Community ${idFrom(p.community, 'communities')}`, [idFrom(p.community, 'communities')]); break;
+    case 'user': title = `@${cleanHandle(p.handle)}`; sub = p.tab === 'replies' ? tr('posts_replies', 'Posts & replies') : p.tab === 'media' ? tr('media', 'Media') : tr('posts', 'Posts'); break;
     case 'likes': sub = `@${cleanHandle(p.handle)}`; break;
     case 'explore': sub = (EXPLORE_TABS.find(([e]) => e === p.exploreTab) || EXPLORE_TABS[0])[1]; break;
     case 'custom': {
