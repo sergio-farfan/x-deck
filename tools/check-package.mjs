@@ -17,9 +17,10 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
 const missing = [];
 const need = (rel, why) => { if (!fs.existsSync(path.join(root, rel))) missing.push(`${rel} (${why})`); };
@@ -29,6 +30,12 @@ need(manifest.background.service_worker, 'service worker');
 for (const f of Object.values(manifest.icons || {})) need(f, 'icon');
 for (const f of Object.values((manifest.action && manifest.action.default_icon) || {})) need(f, 'toolbar icon');
 for (const r of manifest.web_accessible_resources || []) for (const f of r.resources) if (!/[*]/.test(f)) need(f, 'web-accessible resource');
+
+const localeFiles = fs.existsSync(path.join(root, '_locales'))
+  ? fs.readdirSync(path.join(root, '_locales'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `_locales/${d.name}/messages.json`)
+  : [];
+need(`_locales/${manifest.default_locale}/messages.json`, 'default locale');
+for (const f of localeFiles) need(f, 'locale catalog');
 
 const modules = ['background.js', ...fs.readdirSync(path.join(root, 'src')).filter((f) => f.endsWith('.js')).map((f) => `src/${f}`)];
 const importRe = /(?:from|import\()\s*'(\.[^']+)'/g;
@@ -41,7 +48,7 @@ for (const f of modules) {
 // Inside a git checkout, every shipped file must also be tracked (a staged-but-uncommitted file breaks clones).
 try {
   const tracked = new Set(execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean));
-  const shipped = ['manifest.json', 'background.js', 'deck.css', ...['src', 'content', 'icons'].flatMap((d) => fs.readdirSync(path.join(root, d)).map((f) => `${d}/${f}`))];
+  const shipped = [...localeFiles, 'manifest.json', 'background.js', 'deck.css', ...['src', 'content', 'icons'].flatMap((d) => fs.readdirSync(path.join(root, d)).map((f) => `${d}/${f}`))];
   for (const f of shipped) if (!tracked.has(f)) missing.push(`${f} (shipped but not tracked by git)`);
 } catch { /* not a git checkout: skip */ }
 

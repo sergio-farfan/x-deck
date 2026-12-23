@@ -1,0 +1,164 @@
+{
+  "ui_language": {
+    "message": "es"
+  },
+  "extension_description": {
+    "message": "Panel multicolumna para X: columnas en directo, diseños, filtros, alertas por palabras clave, colecciones y modo de lectura limpio."
+  },
+  "open_xdeck": {
+    "message": "Abrir XDeck"
+  },
+  "menu_add_page": {
+    "message": "Añadir esta página como columna de XDeck"
+  },
+  "menu_add_link": {
+    "message": "Añadir enlace como columna de XDeck"
+  },
+  "menu_search": {
+    "message": "Buscar «%s» en X con XDeck"
+  },
+  "reading_pane": {
+    "message": "Panel de lectura"
+  },
+  "new_post": {
+    "message": "Nueva publicación"
+  },
+  "collections": {
+    "message": "Colecciones"
+  },
+  "startup_error": {
+    "message": "XDeck no pudo iniciarse: $detail$. Vuelve a cargar la página o la extensión.",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "rail_new_post": {
+    "message": "Nueva publicación (Alt+N)"
+  },
+  "rail_add_column": {
+    "message": "Añadir columna (Alt+A)"
+  },
+  "rail_search": {
+    "message": "Buscar en X (Alt+S)"
+  },
+  "rail_collections": {
+    "message": "Colecciones (Alt+C)"
+  },
+  "settings": {
+    "message": "Configuración"
+  },
+  "shortcuts_help": {
+    "message": "Atajos y ayuda (?)"
+  },
+  "workspaces": {
+    "message": "Espacios de trabajo"
+  },
+  "workspace_tab_hint": {
+    "message": "Clic para cambiar, doble clic para renombrar, clic derecho para más opciones"
+  },
+  "new_workspace": {
+    "message": "Nuevo espacio de trabajo"
+  },
+  "quick_search_placeholder": {
+    "message": "Buscar en X (Intro añade una columna)"
+  },
+  "quick_search_label": {
+    "message": "Buscar en X y añadir una columna"
+  },
+  "layout": {
+    "message": "Diseño"
+  },
+  "layout_columns": {
+    "message": "Columnas"
+  },
+  "layout_grid": {
+    "message": "Cuadrícula"
+  },
+  "layout_tabs": {
+    "message": "Pestañas"
+  },
+  "layout_hint": {
+    "message": "Diseño: $layout$ (Alt+L para cambiar)",
+    "placeholders": {
+      "layout": {
+        "content": "$1"
+      }
+    }
+  },
+  "grid_rows": {
+    "message": "Filas de la cuadrícula"
+  },
+  "row_one": {
+    "message": "$count$ fila",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "row_many": {
+    "message": "$count$ filas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "auto_row_one": {
+    "message": "Automático ($count$ fila)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "auto_row_many": {
+    "message": "Automático ($count$ filas)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reading_on": {
+    "message": "Panel de lectura: activado (Alt+P)"
+  },
+  "reading_off": {
+    "message": "Panel de lectura: desactivado (Alt+P)"
+  },
+  "auto_refresh_settings": {
+    "message": "Ajustes de actualización automática de este espacio"
+  },
+  "resume_refresh": {
+    "message": "Reanudar actualización automática"
+  },
+  "pause_refresh": {
+    "message": "Pausar actualización automática de todas las columnas"
+  },
+  "mark_all_read": {
+    "message": "Marcar todo como leído (Alt+M)"
+  },
+  "refresh_all": {
+    "message": "Actualizar todas las columnas (Alt+R)"
+  },
+  "loading": {
+    "message": "Cargando"
+  },
+  "close": {
+    "message": "Cerrar"
+  },
+  "close_reading_pane": {
+    "message": "Cerrar panel de lectura"
+  },
+  "back": {
+    "message": "Atrás"
+  },
+  "open_new_tab": {
+    "message": "Abrir en una pestaña nueva"
+  },
+  "resize_hint": {
+    "message": "Arrastra para cambiar el tamaño"
+  }
+}

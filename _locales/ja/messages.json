@@ -1,0 +1,164 @@
+{
+  "ui_language": {
+    "message": "ja"
+  },
+  "extension_description": {
+    "message": "X向けマルチカラムデッキ：ライブカラム、レイアウト、フィルタ、キーワード通知、コレクション、すっきりした閲覧モード。"
+  },
+  "open_xdeck": {
+    "message": "XDeckを開く"
+  },
+  "menu_add_page": {
+    "message": "このページをXDeckのカラムに追加"
+  },
+  "menu_add_link": {
+    "message": "リンクをXDeckのカラムに追加"
+  },
+  "menu_search": {
+    "message": "XDeckで「%s」を検索"
+  },
+  "reading_pane": {
+    "message": "閲覧ペイン"
+  },
+  "new_post": {
+    "message": "新規ポスト"
+  },
+  "collections": {
+    "message": "コレクション"
+  },
+  "startup_error": {
+    "message": "XDeckを起動できませんでした：$detail$。ページまたは拡張機能を再読み込みしてください。",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "rail_new_post": {
+    "message": "新規ポスト (Alt+N)"
+  },
+  "rail_add_column": {
+    "message": "カラムを追加 (Alt+A)"
+  },
+  "rail_search": {
+    "message": "Xを検索 (Alt+S)"
+  },
+  "rail_collections": {
+    "message": "コレクション (Alt+C)"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "shortcuts_help": {
+    "message": "ショートカットとヘルプ (?)"
+  },
+  "workspaces": {
+    "message": "ワークスペース"
+  },
+  "workspace_tab_hint": {
+    "message": "クリックで切替、ダブルクリックで名前変更、右クリックでメニュー"
+  },
+  "new_workspace": {
+    "message": "新規ワークスペース"
+  },
+  "quick_search_placeholder": {
+    "message": "Xを検索（Enterでカラム追加）"
+  },
+  "quick_search_label": {
+    "message": "Xを検索してカラムを追加"
+  },
+  "layout": {
+    "message": "レイアウト"
+  },
+  "layout_columns": {
+    "message": "カラム"
+  },
+  "layout_grid": {
+    "message": "グリッド"
+  },
+  "layout_tabs": {
+    "message": "タブ"
+  },
+  "layout_hint": {
+    "message": "$layout$レイアウト (Alt+Lで切替)",
+    "placeholders": {
+      "layout": {
+        "content": "$1"
+      }
+    }
+  },
+  "grid_rows": {
+    "message": "グリッドの行数"
+  },
+  "row_one": {
+    "message": "$count$行",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "row_many": {
+    "message": "$count$行",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "auto_row_one": {
+    "message": "自動 ($count$行)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "auto_row_many": {
+    "message": "自動 ($count$行)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reading_on": {
+    "message": "閲覧ペイン：オン (Alt+P)"
+  },
+  "reading_off": {
+    "message": "閲覧ペイン：オフ (Alt+P)"
+  },
+  "auto_refresh_settings": {
+    "message": "このワークスペースの自動更新設定"
+  },
+  "resume_refresh": {
+    "message": "自動更新を再開"
+  },
+  "pause_refresh": {
+    "message": "全カラムの自動更新を一時停止"
+  },
+  "mark_all_read": {
+    "message": "すべて既読にする (Alt+M)"
+  },
+  "refresh_all": {
+    "message": "全カラムを更新 (Alt+R)"
+  },
+  "loading": {
+    "message": "読み込み中"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "close_reading_pane": {
+    "message": "閲覧ペインを閉じる"
+  },
+  "back": {
+    "message": "戻る"
+  },
+  "open_new_tab": {
+    "message": "新しいタブで開く"
+  },
+  "resize_hint": {
+    "message": "ドラッグでサイズ変更"
+  }
+}

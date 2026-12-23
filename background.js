@@ -244,15 +244,15 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
-      id: 'xd-add-page', title: 'Add this page as an XDeck column',
+      id: 'xd-add-page', title: chrome.i18n.getMessage('menu_add_page'),
       contexts: ['page'], documentUrlPatterns: X_PATTERNS,
     });
     chrome.contextMenus.create({
-      id: 'xd-add-link', title: 'Add link as an XDeck column',
+      id: 'xd-add-link', title: chrome.i18n.getMessage('menu_add_link'),
       contexts: ['link'], targetUrlPatterns: X_PATTERNS,
     });
     chrome.contextMenus.create({
-      id: 'xd-search', title: 'Search X in XDeck for "%s"', contexts: ['selection'],
+      id: 'xd-search', title: chrome.i18n.getMessage('menu_search'), contexts: ['selection'],
     });
   });
 });

@@ -1,0 +1,164 @@
+{
+  "ui_language": {
+    "message": "en"
+  },
+  "extension_description": {
+    "message": "Multi-column deck for X: live columns, layouts, filters, keyword alerts, collections and a clean reading mode."
+  },
+  "open_xdeck": {
+    "message": "Open XDeck"
+  },
+  "menu_add_page": {
+    "message": "Add this page as an XDeck column"
+  },
+  "menu_add_link": {
+    "message": "Add link as an XDeck column"
+  },
+  "menu_search": {
+    "message": "Search X in XDeck for \"%s\""
+  },
+  "reading_pane": {
+    "message": "Reading pane"
+  },
+  "new_post": {
+    "message": "New post"
+  },
+  "collections": {
+    "message": "Collections"
+  },
+  "startup_error": {
+    "message": "XDeck failed to start: $detail$. Reload the page or the extension.",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "rail_new_post": {
+    "message": "New post (Alt+N)"
+  },
+  "rail_add_column": {
+    "message": "Add column (Alt+A)"
+  },
+  "rail_search": {
+    "message": "Search X (Alt+S)"
+  },
+  "rail_collections": {
+    "message": "Collections (Alt+C)"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "shortcuts_help": {
+    "message": "Shortcuts and help (?)"
+  },
+  "workspaces": {
+    "message": "Workspaces"
+  },
+  "workspace_tab_hint": {
+    "message": "Click to switch, double-click to rename, right-click for more"
+  },
+  "new_workspace": {
+    "message": "New workspace"
+  },
+  "quick_search_placeholder": {
+    "message": "Search X, Enter adds a column"
+  },
+  "quick_search_label": {
+    "message": "Search X and add a column"
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "layout_columns": {
+    "message": "Columns"
+  },
+  "layout_grid": {
+    "message": "Grid"
+  },
+  "layout_tabs": {
+    "message": "Tabs"
+  },
+  "layout_hint": {
+    "message": "$layout$ layout (Alt+L cycles)",
+    "placeholders": {
+      "layout": {
+        "content": "$1"
+      }
+    }
+  },
+  "grid_rows": {
+    "message": "Grid rows"
+  },
+  "row_one": {
+    "message": "$count$ row",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "row_many": {
+    "message": "$count$ rows",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "auto_row_one": {
+    "message": "Auto ($count$ row)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "auto_row_many": {
+    "message": "Auto ($count$ rows)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reading_on": {
+    "message": "Reading pane: on (Alt+P)"
+  },
+  "reading_off": {
+    "message": "Reading pane: off (Alt+P)"
+  },
+  "auto_refresh_settings": {
+    "message": "Auto refresh settings for this workspace"
+  },
+  "resume_refresh": {
+    "message": "Resume auto refresh"
+  },
+  "pause_refresh": {
+    "message": "Pause auto refresh for every column"
+  },
+  "mark_all_read": {
+    "message": "Mark all as read (Alt+M)"
+  },
+  "refresh_all": {
+    "message": "Refresh all columns (Alt+R)"
+  },
+  "loading": {
+    "message": "Loading"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "close_reading_pane": {
+    "message": "Close reading pane"
+  },
+  "back": {
+    "message": "Back"
+  },
+  "open_new_tab": {
+    "message": "Open in a new tab"
+  },
+  "resize_hint": {
+    "message": "Drag to resize"
+  }
+}

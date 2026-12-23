@@ -349,7 +349,7 @@ class ColumnView {
       type: 'button', class: 'badge', hidden: true, title: 'Mark as read and scroll to top',
       onclick: (e) => { e.stopPropagation(); this.setUnread(0); this.post({ type: 'top' }); },
     });
-    this.backBtn = iconButton('back', 'Back', (e) => { e.stopPropagation(); this.back(); }, { class: 'col-back' });
+    this.backBtn = iconButton('back', chrome.i18n.getMessage('back'), (e) => { e.stopPropagation(); this.back(); }, { class: 'col-back' });
     this.backBtn.hidden = true;
     const actions = h('div', { class: 'col-actions' },
       iconButton('arrowUp', 'Scroll to top', () => this.post({ type: 'top' })),
@@ -362,7 +362,7 @@ class ColumnView {
       this.badgeEl, actions);
     this.head.addEventListener('mousedown', () => setActiveColumn(this.col.id, false));
     this.head.addEventListener('dblclick', (e) => { if (!e.target.closest('button')) this.post({ type: 'top' }); });
-    this.placeholder = h('div', { class: 'col-placeholder' }, h('div', { class: 'spinner' }), h('span', null, 'Loading'));
+    this.placeholder = h('div', { class: 'col-placeholder' }, h('div', { class: 'spinner' }), h('span', null, chrome.i18n.getMessage('loading')));
     this.iframe = h('iframe', { title: d.title, allow: IFRAME_ALLOW });
     this.body = h('div', { class: 'col-body' }, this.placeholder, this.iframe);
     // Columns are reordered with CSS order (moving an iframe in the DOM would reload it), so the
@@ -454,7 +454,7 @@ class ColumnView {
 
   resetPlaceholder() {
     this.placeholder.classList.remove('col-error');
-    this.placeholder.replaceChildren(h('div', { class: 'spinner' }), h('span', null, 'Loading'));
+    this.placeholder.replaceChildren(h('div', { class: 'spinner' }), h('span', null, chrome.i18n.getMessage('loading')));
     this.placeholder.hidden = false;
   }
 
@@ -725,7 +725,7 @@ const reader = {
   href: '',
   get token() { return tokenFor('__reader'); },
   build() {
-    this.iframe = h('iframe', { title: 'Reading pane', allow: IFRAME_ALLOW });
+    this.iframe = h('iframe', { title: chrome.i18n.getMessage('reading_pane'), allow: IFRAME_ALLOW });
     this.loader = new FrameLoader(this.iframe, {
       // A refused load never says hello; reset so the next open() loads again.
       onRefused: (url) => {
@@ -733,16 +733,16 @@ const reader = {
         toast('X would not show that page here', 4000, { label: 'Open in new tab', onClick: () => window.open(url, '_blank', 'noopener') });
       },
     });
-    this.openTab = h('a', { class: 'icon-btn', target: '_blank', rel: 'noopener', title: 'Open in a new tab', 'aria-label': 'Open in a new tab', href: 'https://x.com/' }, icon('external', 18));
-    const handle = h('div', { class: 'reader-resize', title: 'Drag to resize' });
+    this.openTab = h('a', { class: 'icon-btn', target: '_blank', rel: 'noopener', title: chrome.i18n.getMessage('open_new_tab'), 'aria-label': chrome.i18n.getMessage('open_new_tab'), href: 'https://x.com/' }, icon('external', 18));
+    const handle = h('div', { class: 'reader-resize', title: chrome.i18n.getMessage('resize_hint') });
     handle.addEventListener('pointerdown', (e) => startResize(e));
     append($reader, [
       handle,
       h('header', { class: 'pane-head' },
-        iconButton('back', 'Back', () => postTo(this.iframe, { type: 'back' })),
-        h('div', { class: 'pane-title' }, 'Reading pane'),
+        iconButton('back', chrome.i18n.getMessage('back'), () => postTo(this.iframe, { type: 'back' })),
+        h('div', { class: 'pane-title' }, chrome.i18n.getMessage('reading_pane')),
         this.openTab,
-        iconButton('close', 'Close reading pane', () => this.close())),
+        iconButton('close', chrome.i18n.getMessage('close_reading_pane'), () => this.close())),
       h('div', { class: 'pane-body' }, this.iframe),
     ]);
     $reader.style.setProperty('--rw', `${app.settings.readingPaneWidth || 560}px`);
@@ -818,14 +818,14 @@ const composer = {
   sawCompose: false,
   get token() { return tokenFor('__composer'); },
   build() {
-    this.iframe = h('iframe', { title: 'New post', allow: IFRAME_ALLOW });
+    this.iframe = h('iframe', { title: chrome.i18n.getMessage('new_post'), allow: IFRAME_ALLOW });
     this.loader = new FrameLoader(this.iframe, {
       onRefused: () => toast('X would not open the composer here', 4000, { label: 'Open in new tab', onClick: () => window.open('https://x.com/compose/post', '_blank', 'noopener') }),
     });
     append($composer, [
       h('header', { class: 'pane-head' },
-        h('div', { class: 'pane-title' }, 'New post'),
-        iconButton('close', 'Close', () => this.close())),
+        h('div', { class: 'pane-title' }, chrome.i18n.getMessage('new_post')),
+        iconButton('close', chrome.i18n.getMessage('close'), () => this.close())),
       h('div', { class: 'pane-body' }, this.iframe),
     ]);
   },
@@ -961,7 +961,7 @@ function resyncDups(ws) {
 
 function autoRowsLabel(ws) {
   const n = autoGridRows(ws.columns.length);
-  return `Auto (${n} row${n > 1 ? 's' : ''})`;
+  return chrome.i18n.getMessage(n === 1 ? 'auto_row_one' : 'auto_row_many', [String(n)]);
 }
 
 function renderTabStrip(ws, rec) {
@@ -1242,7 +1242,7 @@ function onColsDrop(e) {
 // ---------- workspace operations ----------
 
 async function addWorkspace() {
-  const name = await promptDialog('New workspace', `Workspace ${app.workspaces.length + 1}`, { label: 'Name', okLabel: 'Create' });
+  const name = await promptDialog(chrome.i18n.getMessage('new_workspace'), `Workspace ${app.workspaces.length + 1}`, { label: 'Name', okLabel: 'Create' });
   if (!name) return;
   const ws = normalizeWorkspace({ id: uid('w'), name, layout: 'columns', columns: [] });
   app.workspaces.push(ws);
@@ -1489,13 +1489,13 @@ function renderRail() {
   clear($rail);
   append($rail, [
     h('div', { class: 'logo', title: 'XDeck' }, logo()),
-    railBtn('pen', 'New post (Alt+N)', () => composer.open(), 'compose'),
-    railBtn('plus', 'Add column (Alt+A)', () => addColumnDialog()),
-    railBtn('search', 'Search X (Alt+S)', () => { if (app.qsearch) app.qsearch.focus(); }),
-    railBtn('bookmark', 'Collections (Alt+C)', () => app.collections.toggle()),
+    railBtn('pen', chrome.i18n.getMessage('rail_new_post'), () => composer.open(), 'compose'),
+    railBtn('plus', chrome.i18n.getMessage('rail_add_column'), () => addColumnDialog()),
+    railBtn('search', chrome.i18n.getMessage('rail_search'), () => { if (app.qsearch) app.qsearch.focus(); }),
+    railBtn('bookmark', chrome.i18n.getMessage('rail_collections'), () => app.collections.toggle()),
     h('div', { class: 'rail-spacer' }),
-    railBtn('sliders', 'Settings', settingsDialog),
-    railBtn('help', 'Shortcuts and help (?)', () => openHelp()),
+    railBtn('sliders', chrome.i18n.getMessage('settings'), settingsDialog),
+    railBtn('help', chrome.i18n.getMessage('shortcuts_help'), () => openHelp()),
   ]);
 }
 
@@ -1506,21 +1506,21 @@ function renderTopbar() {
   const typed = app.qsearch ? { value: app.qsearch.value, focused: ae === app.qsearch } : null;
   clear($topbar);
   const ws = activeWs();
-  const tabs = h('div', { class: 'ws-switch', role: 'tablist', 'aria-label': 'Workspaces' },
+  const tabs = h('div', { class: 'ws-switch', role: 'tablist', 'aria-label': chrome.i18n.getMessage('workspaces') },
     app.workspaces.map((w) => h('button', {
       type: 'button',
       role: 'tab',
       class: `ws-tab${w.id === app.activeId ? ' active' : ''}`,
       'aria-selected': String(w.id === app.activeId),
-      title: 'Click to switch, double-click to rename, right-click for more',
+      title: chrome.i18n.getMessage('workspace_tab_hint'),
       dataset: { fid: `ws-${w.id}` },
       onclick: () => { if (w.id !== app.activeId) showWorkspace(w.id); },
       ondblclick: () => renameWorkspace(w.id),
       oncontextmenu: (e) => { e.preventDefault(); workspaceMenu(w, e.currentTarget); },
     }, h('span', null, w.name), h('span', { class: 'badge ws-badge', hidden: true, dataset: { ws: w.id } }))),
-    iconButton('plus', 'New workspace', addWorkspace, { size: 16, class: 'ws-add', attrs: { 'data-fid': 'ws-add' } }));
+    iconButton('plus', chrome.i18n.getMessage('new_workspace'), addWorkspace, { size: 16, class: 'ws-add', attrs: { 'data-fid': 'ws-add' } }));
 
-  const q = h('input', { class: 'qsearch-input', type: 'search', placeholder: 'Search X, Enter adds a column', 'aria-label': 'Search X and add a column' });
+  const q = h('input', { class: 'qsearch-input', type: 'search', placeholder: chrome.i18n.getMessage('quick_search_placeholder'), 'aria-label': chrome.i18n.getMessage('quick_search_label') });
   q.addEventListener('keydown', (e) => {
     if (e.isComposing || e.keyCode === 229) return; // Enter that confirms an IME candidate is not a submit
     if (e.key === 'Enter' && q.value.trim()) {
@@ -1535,11 +1535,11 @@ function renderTopbar() {
   });
   app.qsearch = q;
 
-  const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Layout' },
-    [['columns', 'Columns'], ['grid', 'Grid'], ['tabs', 'Tabs']].map(([id, label]) => h('button', {
+  const seg = h('div', { class: 'seg', role: 'group', 'aria-label': chrome.i18n.getMessage('layout') },
+    [['columns', chrome.i18n.getMessage('layout_columns')], ['grid', chrome.i18n.getMessage('layout_grid')], ['tabs', chrome.i18n.getMessage('layout_tabs')]].map(([id, label]) => h('button', {
       type: 'button',
       class: ws.layout === id ? 'on' : '',
-      title: `${label} layout (Alt+L cycles)`,
+      title: chrome.i18n.getMessage('layout_hint', [label]),
       'aria-pressed': String(ws.layout === id),
       'data-fid': `layout-${id}`,
       onclick: () => setLayout(id),
@@ -1547,9 +1547,9 @@ function renderTopbar() {
 
   const rows = ws.layout === 'grid'
     ? h('select', {
-      id: 'grid-rows', class: 'select-sm', title: 'Grid rows', 'aria-label': 'Grid rows', 'data-fid': 'rows',
+      id: 'grid-rows', class: 'select-sm', title: chrome.i18n.getMessage('grid_rows'), 'aria-label': chrome.i18n.getMessage('grid_rows'), 'data-fid': 'rows',
       onchange: (e) => { ws.gridRows = +e.target.value; renderWorkspace(ws); save(); },
-    }, [[0, autoRowsLabel(ws)], ...[1, 2, 3, 4].map((n) => [n, `${n} row${n > 1 ? 's' : ''}`])]
+    }, [[0, autoRowsLabel(ws)], ...[1, 2, 3, 4].map((n) => [n, chrome.i18n.getMessage(n === 1 ? 'row_one' : 'row_many', [String(n)])])]
       .map(([n, label]) => h('option', { value: String(n), selected: ws.gridRows === n }, label)))
     : null;
 
@@ -1559,11 +1559,11 @@ function renderTopbar() {
     h('label', { class: 'qsearch' }, icon('search', 16), q),
     seg,
     rows,
-    iconButton('panel', `Reading pane: ${app.settings.readingPane ? 'on' : 'off'} (Alt+P)`, toggleReadingPane, { class: app.settings.readingPane ? 'on' : '', attrs: { 'data-fid': 'panel' } }),
-    iconButton('timer', 'Auto refresh settings for this workspace', () => refreshDialog(ws.id), { attrs: { 'data-fid': 'timer' } }),
-    iconButton(app.refreshPaused ? 'play' : 'pause', app.refreshPaused ? 'Resume auto refresh' : 'Pause auto refresh for every column', toggleRefreshPause, { class: app.refreshPaused ? 'on' : '', attrs: { 'data-fid': 'pause' } }),
-    iconButton('checkAll', 'Mark all as read (Alt+M)', markAllRead, { attrs: { 'data-fid': 'readall' } }),
-    iconButton('refresh', 'Refresh all columns (Alt+R)', refreshAll, { attrs: { 'data-fid': 'refreshall' } }),
+    iconButton('panel', chrome.i18n.getMessage(app.settings.readingPane ? 'reading_on' : 'reading_off'), toggleReadingPane, { class: app.settings.readingPane ? 'on' : '', attrs: { 'data-fid': 'panel' } }),
+    iconButton('timer', chrome.i18n.getMessage('auto_refresh_settings'), () => refreshDialog(ws.id), { attrs: { 'data-fid': 'timer' } }),
+    iconButton(app.refreshPaused ? 'play' : 'pause', app.refreshPaused ? chrome.i18n.getMessage('resume_refresh') : chrome.i18n.getMessage('pause_refresh'), toggleRefreshPause, { class: app.refreshPaused ? 'on' : '', attrs: { 'data-fid': 'pause' } }),
+    iconButton('checkAll', chrome.i18n.getMessage('mark_all_read'), markAllRead, { attrs: { 'data-fid': 'readall' } }),
+    iconButton('refresh', chrome.i18n.getMessage('refresh_all'), refreshAll, { attrs: { 'data-fid': 'refreshall' } }),
   ]);
   if (typed && typed.value) q.value = typed.value;
   if (typed && typed.focused) focusQuietly(q);

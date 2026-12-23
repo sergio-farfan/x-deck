@@ -1,0 +1,164 @@
+{
+  "ui_language": {
+    "message": "de"
+  },
+  "extension_description": {
+    "message": "Mehrspaltiges Deck für X: Live-Spalten, Layouts, Filter, Stichwortalarme, Sammlungen und aufgeräumter Lesemodus."
+  },
+  "open_xdeck": {
+    "message": "XDeck öffnen"
+  },
+  "menu_add_page": {
+    "message": "Diese Seite als XDeck-Spalte hinzufügen"
+  },
+  "menu_add_link": {
+    "message": "Link als XDeck-Spalte hinzufügen"
+  },
+  "menu_search": {
+    "message": "In XDeck nach „%s“ auf X suchen"
+  },
+  "reading_pane": {
+    "message": "Lesebereich"
+  },
+  "new_post": {
+    "message": "Neuer Beitrag"
+  },
+  "collections": {
+    "message": "Sammlungen"
+  },
+  "startup_error": {
+    "message": "XDeck konnte nicht gestartet werden: $detail$. Lade die Seite oder die Erweiterung neu.",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "rail_new_post": {
+    "message": "Neuer Beitrag (Alt+N)"
+  },
+  "rail_add_column": {
+    "message": "Spalte hinzufügen (Alt+A)"
+  },
+  "rail_search": {
+    "message": "X durchsuchen (Alt+S)"
+  },
+  "rail_collections": {
+    "message": "Sammlungen (Alt+C)"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "shortcuts_help": {
+    "message": "Tastenkürzel und Hilfe (?)"
+  },
+  "workspaces": {
+    "message": "Arbeitsbereiche"
+  },
+  "workspace_tab_hint": {
+    "message": "Klick zum Wechseln, Doppelklick zum Umbenennen, Rechtsklick für weitere Optionen"
+  },
+  "new_workspace": {
+    "message": "Neuer Arbeitsbereich"
+  },
+  "quick_search_placeholder": {
+    "message": "X durchsuchen (Enter fügt Spalte hinzu)"
+  },
+  "quick_search_label": {
+    "message": "X durchsuchen und Spalte hinzufügen"
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "layout_columns": {
+    "message": "Spalten"
+  },
+  "layout_grid": {
+    "message": "Raster"
+  },
+  "layout_tabs": {
+    "message": "Tabs"
+  },
+  "layout_hint": {
+    "message": "Layout: $layout$ (Alt+L zum Wechseln)",
+    "placeholders": {
+      "layout": {
+        "content": "$1"
+      }
+    }
+  },
+  "grid_rows": {
+    "message": "Rasterzeilen"
+  },
+  "row_one": {
+    "message": "$count$ Zeile",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "row_many": {
+    "message": "$count$ Zeilen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "auto_row_one": {
+    "message": "Auto ($count$ Zeile)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "auto_row_many": {
+    "message": "Auto ($count$ Zeilen)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reading_on": {
+    "message": "Lesebereich: an (Alt+P)"
+  },
+  "reading_off": {
+    "message": "Lesebereich: aus (Alt+P)"
+  },
+  "auto_refresh_settings": {
+    "message": "Automatische Aktualisierung für diesen Arbeitsbereich einstellen"
+  },
+  "resume_refresh": {
+    "message": "Automatische Aktualisierung fortsetzen"
+  },
+  "pause_refresh": {
+    "message": "Automatische Aktualisierung aller Spalten pausieren"
+  },
+  "mark_all_read": {
+    "message": "Alles als gelesen markieren (Alt+M)"
+  },
+  "refresh_all": {
+    "message": "Alle Spalten aktualisieren (Alt+R)"
+  },
+  "loading": {
+    "message": "Wird geladen"
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "close_reading_pane": {
+    "message": "Lesebereich schließen"
+  },
+  "back": {
+    "message": "Zurück"
+  },
+  "open_new_tab": {
+    "message": "In neuem Tab öffnen"
+  },
+  "resize_hint": {
+    "message": "Zum Ändern der Größe ziehen"
+  }
+}

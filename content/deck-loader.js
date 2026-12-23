@@ -61,7 +61,7 @@
 
     const html = doc.documentElement;
     for (const attr of [...html.attributes]) html.removeAttribute(attr.name);
-    html.setAttribute('lang', 'en');
+    html.setAttribute('lang', chrome.i18n.getMessage('ui_language'));
     html.setAttribute(OURS, 'shell');
     html.dataset.theme = 'dark';
 
@@ -81,9 +81,9 @@
           el('div', { class: 'banner', id: 'banner', role: 'alert', hidden: true }),
           el('div', { class: 'stage' },
             el('div', { class: 'workspaces', id: 'workspaces' }),
-            el('aside', { class: 'reader', id: 'reader', 'aria-label': 'Reading pane', hidden: true })))),
-      el('div', { class: 'composer', id: 'composer', role: 'dialog', 'aria-label': 'New post', hidden: true }),
-      el('aside', { class: 'drawer', id: 'drawer', 'aria-label': 'Collections', hidden: true }));
+            el('aside', { class: 'reader', id: 'reader', 'aria-label': chrome.i18n.getMessage('reading_pane'), hidden: true })))),
+      el('div', { class: 'composer', id: 'composer', role: 'dialog', 'aria-label': chrome.i18n.getMessage('new_post'), hidden: true }),
+      el('aside', { class: 'drawer', id: 'drawer', 'aria-label': chrome.i18n.getMessage('collections'), hidden: true }));
 
     // Favicon as a data: URL (X's CSP allows data: images, not chrome-extension:).
     fetch(chrome.runtime.getURL('icons/icon32.png'))
@@ -95,7 +95,7 @@
     import(chrome.runtime.getURL('src/deck.js')).catch((err) => {
       console.error('XDeck failed to start', err);
       const banner = doc.getElementById('banner');
-      banner.textContent = `XDeck failed to start: ${err && err.message ? err.message : err}. Reload the page or the extension.`;
+      banner.textContent = chrome.i18n.getMessage('startup_error', [String(err && err.message ? err.message : err)]);
       banner.hidden = false;
     });
   }
