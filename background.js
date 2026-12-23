@@ -191,8 +191,8 @@ function runCollectionOp(op) {
 
 function friendlyStorageError(err) {
   const msg = String((err && err.message) || err || '');
-  if (/quota/i.test(msg)) return "XDeck's storage is full (10 MB). Export your collection, then remove posts you no longer need.";
-  return msg.slice(0, 200) || 'unknown error';
+  if (/quota/i.test(msg)) return chrome.i18n.getMessage('storage_full');
+  return msg.slice(0, 200) || chrome.i18n.getMessage('unknown_error');
 }
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
@@ -244,15 +244,15 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
-      id: 'xd-add-page', title: 'Add this page as an XDeck column',
+      id: 'xd-add-page', title: chrome.i18n.getMessage('menu_add_page'),
       contexts: ['page'], documentUrlPatterns: X_PATTERNS,
     });
     chrome.contextMenus.create({
-      id: 'xd-add-link', title: 'Add link as an XDeck column',
+      id: 'xd-add-link', title: chrome.i18n.getMessage('menu_add_link'),
       contexts: ['link'], targetUrlPatterns: X_PATTERNS,
     });
     chrome.contextMenus.create({
-      id: 'xd-search', title: 'Search X in XDeck for "%s"', contexts: ['selection'],
+      id: 'xd-search', title: chrome.i18n.getMessage('menu_search'), contexts: ['selection'],
     });
   });
 });

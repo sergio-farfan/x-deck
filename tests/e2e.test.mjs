@@ -125,9 +125,11 @@ const port = server.address().port;
 const context = await chromium.launchPersistentContext(userDataDir, {
   channel: 'chromium',
   headless: !process.env.HEADED,
+  locale: 'en-US', // This suite's text selectors use the English catalog.
   viewport: { width: 1600, height: 900 },
   ignoreHTTPSErrors: true,
   args: [
+    '--lang=en-US',
     `--disable-extensions-except=${root}`,
     `--load-extension=${root}`,
     `--host-resolver-rules=MAP x.com 127.0.0.1:${port},MAP twitter.com 127.0.0.1:${port}`,

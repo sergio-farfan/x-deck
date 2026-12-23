@@ -18,6 +18,8 @@
 
 import { safeXUrl, cleanHandle } from './columns.js';
 
+const tr = (key, fallback, substitutions) => globalThis.chrome?.i18n?.getMessage(key, substitutions) || fallback;
+
 function stamp() {
   return new Date().toISOString().slice(0, 10);
 }
@@ -188,18 +190,18 @@ export function parseCollectionFile(name, text) {
   let raws;
   if (/\.json$/i.test(name) || /^[[{]/.test(trimmed)) {
     let data;
-    try { data = JSON.parse(trimmed); } catch { throw new Error('That JSON file could not be read.'); }
+    try { data = JSON.parse(trimmed); } catch { throw new Error(tr('err_coll_json_read', 'That JSON file could not be read.')); }
     raws = Array.isArray(data) ? data : data && (data.collections || data.items);
-    if (!Array.isArray(raws)) throw new Error('That JSON file has no list of saved posts.');
+    if (!Array.isArray(raws)) throw new Error(tr('err_coll_json_list', 'That JSON file has no list of saved posts.'));
   } else if (/\.csv$/i.test(name) || /^"?id"?,/.test(trimmed)) {
     const rows = parseCsv(body).filter((r) => r.some((c) => c !== ''));
     const header = (rows.shift() || []).map((c) => c.trim());
-    if (!header.includes('id') && !header.includes('url')) throw new Error('That CSV file has no id or url column.');
+    if (!header.includes('id') && !header.includes('url')) throw new Error(tr('err_coll_csv_cols', 'That CSV file has no id or url column.'));
     raws = rows.map((r) => Object.fromEntries(header.map((k, i) => [k, unguard(r[i] == null ? '' : r[i])])));
   } else {
-    throw new Error('Use a JSON or CSV file exported from XDeck Collections.');
+    throw new Error(tr('err_coll_format', 'Use a JSON or CSV file exported from XDeck Collections.'));
   }
-  if (raws.length > IMPORT_MAX_ITEMS) throw new Error(`That file has more than ${IMPORT_MAX_ITEMS.toLocaleString('en-US')} posts.`);
+  if (raws.length > IMPORT_MAX_ITEMS) throw new Error(tr('err_coll_too_many', `That file has more than ${IMPORT_MAX_ITEMS.toLocaleString('en-US')} posts.`, [IMPORT_MAX_ITEMS.toLocaleString(globalThis.chrome?.i18n?.getMessage('ui_language') || 'en-US')]));
   const items = [];
   let skipped = 0;
   let cut = 0;

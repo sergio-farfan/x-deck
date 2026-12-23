@@ -22,6 +22,8 @@
 import { makeColumn, normalizeColumn, uid, WIDTHS, SEARCH_PRESETS, RETIRED_DEFAULT_QUERIES } from './columns.js';
 import { splitTerms, termsError } from './terms.js';
 
+const tr = (key, fallback, substitutions) => globalThis.chrome?.i18n?.getMessage(key, substitutions) || fallback;
+
 export const DEFAULT_SETTINGS = {
   theme: 'dark',            // dark | dim | light (deck chrome; X itself follows your X display setting)
   accent: '#1d9bf0',
@@ -182,7 +184,7 @@ function importSettings(raw, current) {
 // Returns { workspaces, settings, summary } or throws an Error with a message for the user.
 export function planImport(data, current = DEFAULT_SETTINGS) {
   if (!data || typeof data !== 'object' || !Array.isArray(data.workspaces) || !data.workspaces.length) {
-    throw new Error('No workspaces found in that file.');
+    throw new Error(tr('err_no_workspaces', 'No workspaces found in that file.'));
   }
   const summary = { workspaces: 0, columns: 0, notify: 0, droppedNotify: 0, droppedWorkspaces: 0, droppedColumns: 0, regexTerms: 0, settingsChanged: [] };
   let notifyLeft = IMPORT_LIMITS.notify;
@@ -291,7 +293,7 @@ export async function getCollections() {
 // readable Error (for example when the 10 MB storage quota is full).
 export async function collectionOp(op) {
   const res = await chrome.runtime.sendMessage({ type: 'collections', op });
-  if (!res || !res.ok) throw new Error((res && res.error) || 'the extension did not answer');
+  if (!res || !res.ok) throw new Error((res && res.error) || tr('err_no_response', 'the extension did not answer'));
   return res.result || {};
 }
 

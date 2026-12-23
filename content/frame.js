@@ -530,8 +530,9 @@
       btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'xd-collect';
-      btn.title = 'Save to XDeck collection';
-      btn.setAttribute('aria-label', 'Save to XDeck collection');
+      const label = chrome.i18n.getMessage('save_to_collection');
+      btn.title = label;
+      btn.setAttribute('aria-label', label);
       btn.appendChild(collectIcon());
       btn.addEventListener('click', onCollectClick);
       bar.appendChild(btn);
@@ -557,7 +558,7 @@
     };
     let res = null;
     try { res = await chrome.runtime.sendMessage({ type: 'collections', op: { kind: 'toggle', item } }); } catch { res = null; }
-    if (!res || !res.ok) send({ type: 'collectFailed', error: String((res && res.error) || 'the extension did not answer') });
+    if (!res || !res.ok) send({ type: 'collectFailed', error: String((res && res.error) || chrome.i18n.getMessage('err_no_response')) });
   }
 
   // ---------- reading pane ----------

@@ -21,26 +21,32 @@ import {
 } from './columns.js';
 
 export const REFRESH_CHOICES = [
-  [0, 'Off'], [15, 'Every 15 s'], [30, 'Every 30 s'], [60, 'Every minute'], [120, 'Every 2 min'],
-  [300, 'Every 5 min'], [600, 'Every 10 min'], [900, 'Every 15 min'], [1800, 'Every 30 min'], [3600, 'Every hour'],
+  [0, chrome.i18n.getMessage('refresh_off')], [15, chrome.i18n.getMessage('every_seconds', ['15'])], [30, chrome.i18n.getMessage('every_seconds', ['30'])], [60, chrome.i18n.getMessage('refresh_minute')], [120, chrome.i18n.getMessage('every_minutes', ['2'])],
+  [300, chrome.i18n.getMessage('every_minutes', ['5'])], [600, chrome.i18n.getMessage('every_minutes', ['10'])], [900, chrome.i18n.getMessage('every_minutes', ['15'])], [1800, chrome.i18n.getMessage('every_minutes', ['30'])], [3600, chrome.i18n.getMessage('refresh_hour')],
 ];
 
 export const REFRESH_METHODS = [
-  ['soft', 'Load new posts (light)'],
-  ['reload', 'Reload the page (heavier)'],
+  ['soft', chrome.i18n.getMessage('refresh_soft')],
+  ['reload', chrome.i18n.getMessage('refresh_reload')],
 ];
 
-const WIDTH_CHOICES = [['narrow', 'Narrow'], ['medium', 'Medium'], ['wide', 'Wide'], ['xwide', 'Extra wide']];
+const WIDTH_CHOICES = [['narrow', chrome.i18n.getMessage('width_narrow')], ['medium', chrome.i18n.getMessage('width_medium')], ['wide', chrome.i18n.getMessage('width_wide')], ['xwide', chrome.i18n.getMessage('width_extra')]];
 
+const languageNames = new Intl.DisplayNames([chrome.i18n.getMessage('ui_language')], { type: 'language' });
+const langLabel = (code, fallback) => {
+  try { return languageNames.of(code) || fallback; } catch { return fallback; }
+};
 const LANGS = [
-  ['', 'Any language'], ['en', 'English'], ['es', 'Spanish'], ['pt', 'Portuguese'], ['fr', 'French'],
-  ['de', 'German'], ['it', 'Italian'], ['nl', 'Dutch'], ['ja', 'Japanese'], ['ko', 'Korean'],
-  ['zh', 'Chinese'], ['ar', 'Arabic'], ['hi', 'Hindi'], ['ru', 'Russian'], ['tr', 'Turkish'],
+  ['', chrome.i18n.getMessage('any_language')],
+  ...[['en', 'English'], ['es', 'Spanish'], ['pt', 'Portuguese'], ['fr', 'French'],
+    ['de', 'German'], ['it', 'Italian'], ['nl', 'Dutch'], ['ja', 'Japanese'], ['ko', 'Korean'],
+    ['zh', 'Chinese'], ['ar', 'Arabic'], ['hi', 'Hindi'], ['ru', 'Russian'], ['tr', 'Turkish']]
+    .map(([code, fallback]) => [code, langLabel(code, fallback)]),
 ];
 
 const ACCENTS = [
-  ['#1d9bf0', 'Blue'], ['#7856ff', 'Violet'], ['#a100ff', 'Purple'], ['#f91880', 'Pink'],
-  ['#ff7a00', 'Orange'], ['#00ba7c', 'Green'], ['#ffd400', 'Yellow'],
+  ['#1d9bf0', chrome.i18n.getMessage('blue')], ['#7856ff', chrome.i18n.getMessage('violet')], ['#a100ff', chrome.i18n.getMessage('purple')], ['#f91880', chrome.i18n.getMessage('pink')],
+  ['#ff7a00', chrome.i18n.getMessage('orange')], ['#00ba7c', chrome.i18n.getMessage('green')], ['#ffd400', chrome.i18n.getMessage('yellow')],
 ];
 
 // ---------- small form helpers ----------
@@ -57,7 +63,7 @@ function select(options, value, attrs = {}, describeOther = (v) => String(v)) {
   return h('select', { class: 'input', ...attrs },
     list.map(([v, l]) => h('option', { value: String(v), selected: String(v) === String(value) }, l)));
 }
-const everySeconds = (v) => `Every ${v} s`;
+const everySeconds = (v) => chrome.i18n.getMessage('every_seconds', [String(v)]);
 
 function check(label, checked, attrs = {}) {
   const input = h('input', { type: 'checkbox', checked: !!checked, ...attrs });
@@ -93,20 +99,20 @@ function searchBuilder(onApply) {
   const from = text('', { placeholder: '@reuters @AP' });
   const to = text('', { placeholder: '@handle' });
   const mentions = text('', { placeholder: '@handle' });
-  const list = text('', { placeholder: 'List URL or ID (members of)' });
+  const list = text('', { placeholder: chrome.i18n.getMessage('list_members_placeholder') });
   const lang = select(LANGS, '');
   const minFaves = number(0);
   const minRetweets = number(0);
   const minReplies = number(0);
   const since = h('input', { class: 'input', type: 'date' });
   const until = h('input', { class: 'input', type: 'date' });
-  const replies = select([['', 'Replies: include'], ['exclude', 'Replies: exclude'], ['only', 'Replies: only']], 'exclude');
-  const newsSites = check('Links to major news sites (domain list)', false);
-  const news = check("X's own news filter (filter:news, may return nothing)", false);
-  const links = check('Has links', false);
-  const media = check('Has media', false);
-  const verified = check('From verified accounts', false);
-  const reposts = check('Include reposts', false);
+  const replies = select([['', chrome.i18n.getMessage('replies_include')], ['exclude', chrome.i18n.getMessage('replies_exclude')], ['only', chrome.i18n.getMessage('replies_only')]], 'exclude');
+  const newsSites = check(chrome.i18n.getMessage('news_sites'), false);
+  const news = check(chrome.i18n.getMessage('news_filter'), false);
+  const links = check(chrome.i18n.getMessage('has_links'), false);
+  const media = check(chrome.i18n.getMessage('has_media'), false);
+  const verified = check(chrome.i18n.getMessage('verified_accounts'), false);
+  const reposts = check(chrome.i18n.getMessage('include_reposts'), false);
   const preview = h('code', { class: 'builder-preview' });
   const values = () => ({
     all: all.value, exact: exact.value, any: any.value, none: none.value, hashtags: hashtags.value,
@@ -117,24 +123,24 @@ function searchBuilder(onApply) {
     verified: verified.input.checked, reposts: reposts.input.checked,
   });
   const box = h('div', { class: 'builder-grid' },
-    field('All of these words', all), field('This exact phrase', exact),
-    field('Any of these words', any), field('None of these words', none),
-    field('Hashtags', hashtags), field('Language', lang),
-    field('From accounts', from), field('To accounts', to),
-    field('Mentioning', mentions), field('From list members', list),
-    field('Min likes', minFaves), field('Min reposts', minRetweets),
-    field('Min replies', minReplies), field('Replies', replies),
-    field('Since', since), field('Until', until),
+    field(chrome.i18n.getMessage('all_words'), all), field(chrome.i18n.getMessage('exact_phrase'), exact),
+    field(chrome.i18n.getMessage('any_words'), any), field(chrome.i18n.getMessage('none_words'), none),
+    field(chrome.i18n.getMessage('hashtags'), hashtags), field(chrome.i18n.getMessage('language'), lang),
+    field(chrome.i18n.getMessage('from_accounts'), from), field(chrome.i18n.getMessage('to_accounts'), to),
+    field(chrome.i18n.getMessage('mentioning'), mentions), field(chrome.i18n.getMessage('from_list'), list),
+    field(chrome.i18n.getMessage('min_likes'), minFaves), field(chrome.i18n.getMessage('min_reposts'), minRetweets),
+    field(chrome.i18n.getMessage('min_replies'), minReplies), field(chrome.i18n.getMessage('replies'), replies),
+    field(chrome.i18n.getMessage('since'), since), field(chrome.i18n.getMessage('until'), until),
     h('div', { class: 'builder-checks' }, newsSites.el, news.el, links.el, media.el, verified.el, reposts.el));
-  const update = () => { preview.textContent = buildSearchQuery(values()) || '(empty)'; };
+  const update = () => { preview.textContent = buildSearchQuery(values()) || chrome.i18n.getMessage('empty_query'); };
   box.addEventListener('input', update);
   box.addEventListener('change', update);
   update();
   return h('details', { class: 'builder' },
-    h('summary', null, 'Advanced search builder'),
+    h('summary', null, chrome.i18n.getMessage('advanced_search')),
     box,
     h('div', { class: 'builder-foot' }, preview,
-      h('button', { type: 'button', class: 'btn', onclick: () => { const q = buildSearchQuery(values()); if (q) onApply(q); } }, 'Use this query')));
+      h('button', { type: 'button', class: 'btn', onclick: () => { const q = buildSearchQuery(values()); if (q) onApply(q); } }, chrome.i18n.getMessage('use_query'))));
 }
 
 // ---------- column editor ----------
@@ -156,14 +162,14 @@ export function openColumnEditor({ column, isNew, settings, onSave, onDelete }) 
     const add = (...els) => sourceBox.append(...els);
     switch (typeSel) {
       case 'home': {
-        const s = select([['following', 'Following (chronological)'], ['foryou', 'For you (algorithmic)']], p.homeTab || 'following');
-        add(field('Timeline', s, 'XDeck switches the column to this tab when it loads.'));
+        const s = select([['following', chrome.i18n.getMessage('following_chrono')], ['foryou', chrome.i18n.getMessage('for_you_algo')]], p.homeTab || 'following');
+        add(field(chrome.i18n.getMessage('timeline'), s, chrome.i18n.getMessage('timeline_hint')));
         readSource = () => ({ homeTab: s.value });
         break;
       }
       case 'notifications': {
-        const s = select([['all', 'All'], ['verified', 'Verified'], ['mentions', 'Mentions']], p.scope || 'all');
-        add(field('Show', s));
+        const s = select([['all', chrome.i18n.getMessage('all')], ['verified', chrome.i18n.getMessage('verified')], ['mentions', chrome.i18n.getMessage('mentions')]], p.scope || 'all');
+        add(field(chrome.i18n.getMessage('show'), s));
         readSource = () => ({ scope: s.value });
         break;
       }
@@ -174,74 +180,74 @@ export function openColumnEditor({ column, isNew, settings, onSave, onDelete }) 
           type: 'button', class: 'chip', title: pr.query, onclick: () => { q.value = pr.query; q.focus(); },
         }, pr.label)));
         add(
-          field('Query', q, 'X search operators work here: from:, to:, @, lang:, min_faves:, min_retweets:, url:domain.com, filter:media, -filter:replies, since:, until:, list:'),
-          field('Results', mode),
-          h('div', { class: 'field' }, h('span', null, 'Presets'), presets),
+          field(chrome.i18n.getMessage('query'), q, chrome.i18n.getMessage('search_operators')),
+          field(chrome.i18n.getMessage('results'), mode),
+          h('div', { class: 'field' }, h('span', null, chrome.i18n.getMessage('presets')), presets),
           searchBuilder((query) => { q.value = query; }));
         readSource = () => {
           const v = q.value.trim();
-          if (!v) throw new Error('Enter a search query.');
+          if (!v) throw new Error(chrome.i18n.getMessage('err_query'));
           return { query: v, mode: mode.value };
         };
         break;
       }
       case 'list': {
         const i = text(p.list, { placeholder: 'https://x.com/i/lists/1234567890' });
-        add(field('List URL or ID', i));
+        add(field(chrome.i18n.getMessage('list_url'), i));
         readSource = () => {
           const m = i.value.match(/(\d{3,})/);
-          if (!m) throw new Error('Enter a list URL or its numeric ID.');
+          if (!m) throw new Error(chrome.i18n.getMessage('err_list'));
           return { list: m[1] };
         };
         break;
       }
       case 'community': {
         const i = text(p.community, { placeholder: 'https://x.com/i/communities/1234567890' });
-        add(field('Community URL or ID', i));
+        add(field(chrome.i18n.getMessage('community_url'), i));
         readSource = () => {
           const m = i.value.match(/(\d{3,})/);
-          if (!m) throw new Error('Enter a community URL or its numeric ID.');
+          if (!m) throw new Error(chrome.i18n.getMessage('err_community'));
           return { community: m[1] };
         };
         break;
       }
       case 'user': {
         const i = text(p.handle, { placeholder: '@handle' });
-        const tab = select([['posts', 'Posts'], ['replies', 'Posts & replies'], ['media', 'Media']], p.tab || 'posts');
-        add(field('Account', i), field('Show', tab));
+        const tab = select([['posts', chrome.i18n.getMessage('posts')], ['replies', chrome.i18n.getMessage('posts_replies')], ['media', chrome.i18n.getMessage('media')]], p.tab || 'posts');
+        add(field(chrome.i18n.getMessage('account'), i), field(chrome.i18n.getMessage('show'), tab));
         readSource = () => {
-          if (!isValidHandle(i.value)) throw new Error('Enter a valid @handle.');
+          if (!isValidHandle(i.value)) throw new Error(chrome.i18n.getMessage('err_handle'));
           return { handle: cleanHandle(i.value), tab: tab.value };
         };
         break;
       }
       case 'likes': {
         const i = text(p.handle, { placeholder: '@yourhandle' });
-        add(field('Account', i, 'X only shows likes for your own account.'));
+        add(field(chrome.i18n.getMessage('account'), i, chrome.i18n.getMessage('own_likes')));
         readSource = () => {
-          if (!isValidHandle(i.value)) throw new Error('Enter a valid @handle.');
+          if (!isValidHandle(i.value)) throw new Error(chrome.i18n.getMessage('err_handle'));
           return { handle: cleanHandle(i.value) };
         };
         break;
       }
       case 'explore': {
         const s = select(EXPLORE_TABS, p.exploreTab || 'trending');
-        add(field('Tab', s));
+        add(field(chrome.i18n.getMessage('tab'), s));
         readSource = () => ({ exploreTab: s.value });
         break;
       }
       case 'custom': {
         const i = text(p.url, { placeholder: 'https://x.com/...' });
-        add(field('x.com URL', i, 'Any x.com page: a post thread, a Space, a topic, a hashtag search...'));
+        add(field('x.com URL', i, chrome.i18n.getMessage('custom_hint')));
         readSource = () => {
           const u = safeXUrl(i.value);
-          if (!u) throw new Error('Enter an https://x.com/... URL.');
+          if (!u) throw new Error(chrome.i18n.getMessage('err_url'));
           return { url: u };
         };
         break;
       }
       default:
-        add(h('p', { class: 'muted' }, 'No options needed for this column.'));
+        add(h('p', { class: 'muted' }, chrome.i18n.getMessage('no_options')));
         readSource = () => ({});
     }
   }
@@ -261,63 +267,63 @@ export function openColumnEditor({ column, isNew, settings, onSave, onDelete }) 
   });
 
   // Display options.
-  const title = text(draft.title, { placeholder: 'Automatic' });
+  const title = text(draft.title, { placeholder: chrome.i18n.getMessage('automatic') });
   const width = select(WIDTH_CHOICES, draft.width);
   const refresh = select(REFRESH_CHOICES, draft.refreshSec, {}, everySeconds);
   const refreshMode = select(REFRESH_METHODS, draft.refreshMode);
-  const notify = check('Desktop alert for new posts in this column', draft.notify);
+  const notify = check(chrome.i18n.getMessage('desktop_alert'), draft.notify);
 
   // Filters.
   const f = draft.filters;
-  const include = area(f.include, { placeholder: 'Only show posts containing any of these. Comma or newline separated; /regex/ allowed.' });
-  const exclude = area(f.exclude, { placeholder: 'Hide posts containing any of these.' });
+  const include = area(f.include, { placeholder: chrome.i18n.getMessage('include_hint') });
+  const exclude = area(f.exclude, { placeholder: chrome.i18n.getMessage('exclude_hint') });
   const users = text(f.excludeUsers, { placeholder: '@handle1, @handle2' });
   const lang = text(f.lang, { placeholder: 'en, es' });
   const checks = {
-    onlyMedia: check('Only posts with media', f.onlyMedia),
-    onlyLinks: check('Only posts with links', f.onlyLinks),
-    hideReplies: check('Hide replies', f.hideReplies),
-    hideReposts: check('Hide reposts', f.hideReposts),
-    hideQuotes: check('Hide quote posts', f.hideQuotes),
-    onlyVerified: check('Only verified accounts', f.onlyVerified),
-    hideVerified: check('Hide verified accounts', f.hideVerified),
-    dedupe: check('Hide posts already shown in another column', f.dedupe),
+    onlyMedia: check(chrome.i18n.getMessage('only_media'), f.onlyMedia),
+    onlyLinks: check(chrome.i18n.getMessage('only_links'), f.onlyLinks),
+    hideReplies: check(chrome.i18n.getMessage('hide_replies'), f.hideReplies),
+    hideReposts: check(chrome.i18n.getMessage('hide_reposts'), f.hideReposts),
+    hideQuotes: check(chrome.i18n.getMessage('hide_quotes'), f.hideQuotes),
+    onlyVerified: check(chrome.i18n.getMessage('only_verified'), f.onlyVerified),
+    hideVerified: check(chrome.i18n.getMessage('hide_verified'), f.hideVerified),
+    dedupe: check(chrome.i18n.getMessage('dedupe'), f.dedupe),
   };
   const minLikes = number(f.minLikes);
   const minReposts = number(f.minReposts);
   const minReplies = number(f.minReplies);
   const activeFilters = Object.keys(DEFAULT_FILTERS).filter((k) => f[k] && f[k] !== DEFAULT_FILTERS[k]).length;
 
-  const display = section('Display',
-    h('div', { class: 'row' }, field('Title', title), field('Width', width)),
-    h('div', { class: 'row' }, field('Auto refresh', refresh, 'Waits while you hover, scroll down or type in the column, then retries every 5 seconds.'), field('Refresh method', refreshMode)),
+  const display = section(chrome.i18n.getMessage('display'),
+    h('div', { class: 'row' }, field(chrome.i18n.getMessage('title'), title), field(chrome.i18n.getMessage('width'), width)),
+    h('div', { class: 'row' }, field(chrome.i18n.getMessage('auto_refresh'), refresh, chrome.i18n.getMessage('refresh_wait_hint')), field(chrome.i18n.getMessage('refresh_method'), refreshMode)),
     notify.el,
-    h('small', { class: 'hint' }, 'Alerts and unread counts work while the XDeck tab is open.'));
+    h('small', { class: 'hint' }, chrome.i18n.getMessage('alert_hint')));
 
   const filters = h('details', { class: 'form-section filters', open: activeFilters > 0 },
-    h('summary', null, h('h3', null, `Filters${activeFilters ? ` (${activeFilters} active)` : ''}`)),
-    h('div', { class: 'row' }, field('Must include', include), field('Exclude words', exclude)),
-    h('div', { class: 'row' }, field('Exclude accounts', users), field('Languages', lang, 'Codes like en, es, pt')),
+    h('summary', null, h('h3', null, activeFilters ? chrome.i18n.getMessage('filters_active', [String(activeFilters)]) : chrome.i18n.getMessage('filters'))),
+    h('div', { class: 'row' }, field(chrome.i18n.getMessage('must_include'), include), field(chrome.i18n.getMessage('exclude_words'), exclude)),
+    h('div', { class: 'row' }, field(chrome.i18n.getMessage('exclude_accounts'), users), field(chrome.i18n.getMessage('languages'), lang, chrome.i18n.getMessage('language_codes'))),
     h('div', { class: 'check-grid' }, Object.values(checks).map((c) => c.el)),
-    h('div', { class: 'row' }, field('Min likes', minLikes), field('Min reposts', minReposts), field('Min replies', minReplies)),
-    h('small', { class: 'hint' }, 'Filters run on posts as they appear in the column. Global mute words live in Settings.'));
+    h('div', { class: 'row' }, field(chrome.i18n.getMessage('min_likes'), minLikes), field(chrome.i18n.getMessage('min_reposts'), minReposts), field(chrome.i18n.getMessage('min_replies'), minReplies)),
+    h('small', { class: 'hint' }, chrome.i18n.getMessage('filters_hint')));
 
   renderSource();
 
-  const form = h('div', { class: 'editor-form' }, section('Source', sourceBox), display, filters, error);
+  const form = h('div', { class: 'editor-form' }, section(chrome.i18n.getMessage('source'), sourceBox), display, filters, error);
   const body = isNew
-    ? h('div', { class: 'editor' }, h('div', { class: 'type-grid', role: 'group', 'aria-label': 'Column type' }, typeCards), form)
+    ? h('div', { class: 'editor' }, h('div', { class: 'type-grid', role: 'group', 'aria-label': chrome.i18n.getMessage('column_type') }, typeCards), form)
     : form;
 
   openDialog({
-    title: isNew ? 'Add column' : 'Edit column',
+    title: isNew ? chrome.i18n.getMessage('add_column') : chrome.i18n.getMessage('edit_column'),
     wide: isNew,
     body,
     actions: [
-      !isNew && onDelete ? { label: 'Remove column', danger: true, left: true, onClick: () => onDelete() } : null,
-      { label: 'Cancel' },
+      !isNew && onDelete ? { label: chrome.i18n.getMessage('remove_column'), danger: true, left: true, onClick: () => onDelete() } : null,
+      { label: chrome.i18n.getMessage('cancel') },
       {
-        label: isNew ? 'Add column' : 'Save',
+        label: isNew ? chrome.i18n.getMessage('add_column') : chrome.i18n.getMessage('save'),
         primary: true,
         onClick: () => {
           let params;
@@ -328,7 +334,7 @@ export function openColumnEditor({ column, isNew, settings, onSave, onDelete }) 
             error.hidden = false;
             return false;
           }
-          const bad = termsError('Must include', include.value) || termsError('Exclude words', exclude.value);
+          const bad = termsError(chrome.i18n.getMessage('must_include'), include.value) || termsError(chrome.i18n.getMessage('exclude_words'), exclude.value);
           if (bad) {
             error.textContent = bad;
             error.hidden = false;
@@ -377,8 +383,8 @@ export function openSettings({ settings, onChange, onExport, onImport, onReset }
     return c.el;
   };
 
-  const theme = bind(select([['dark', 'Lights out (black)'], ['dim', 'Dim'], ['light', 'Light']], s.theme), 'theme', (el) => el.value);
-  const accent = h('input', { type: 'color', class: 'color', value: s.accent, 'aria-label': 'Accent color' });
+  const theme = bind(select([['dark', chrome.i18n.getMessage('theme_dark')], ['dim', chrome.i18n.getMessage('theme_dim')], ['light', chrome.i18n.getMessage('theme_light')]], s.theme), 'theme', (el) => el.value);
+  const accent = h('input', { type: 'color', class: 'color', value: s.accent, 'aria-label': chrome.i18n.getMessage('accent_color') });
   accent.addEventListener('input', () => { s.accent = accent.value; commit(); });
   const swatches = h('div', { class: 'swatches' }, ACCENTS.map(([c, name]) => h('button', {
     type: 'button', class: 'swatch', title: name, 'aria-label': name, 'aria-pressed': String(String(s.accent).toLowerCase() === c), style: { background: c },
@@ -389,10 +395,10 @@ export function openSettings({ settings, onChange, onExport, onImport, onReset }
   })));
   const width = bind(select(WIDTH_CHOICES, s.columnWidth), 'columnWidth', (el) => el.value);
   const refresh = bind(select(REFRESH_CHOICES, s.autoRefreshSec, {}, everySeconds), 'autoRefreshSec', (el) => +el.value);
-  const mute = area(s.muteWords, { rows: 3, placeholder: 'Hidden in every column. Comma or newline separated; /regex/ allowed.' });
+  const mute = area(s.muteWords, { rows: 3, placeholder: chrome.i18n.getMessage('mute_placeholder') });
   const muteError = h('small', { class: 'form-error', role: 'alert', hidden: true });
   mute.addEventListener('change', () => {
-    const bad = termsError('Mute words', mute.value);
+    const bad = termsError(chrome.i18n.getMessage('mute_words'), mute.value);
     muteError.textContent = bad;
     muteError.hidden = !bad;
     if (bad) return; // keep the last valid list
@@ -406,85 +412,85 @@ export function openSettings({ settings, onChange, onExport, onImport, onReset }
     file.value = '';
     if (!f) return;
     try {
-      if (f.size > IMPORT_LIMITS.bytes) throw new Error('that file is larger than 1 MB.');
+      if (f.size > IMPORT_LIMITS.bytes) throw new Error(chrome.i18n.getMessage('file_too_large'));
       let data;
-      try { data = JSON.parse(await f.text()); } catch { throw new Error('that file is not valid JSON.'); }
+      try { data = JSON.parse(await f.text()); } catch { throw new Error(chrome.i18n.getMessage('invalid_json')); }
       if (await onImport(data)) close();
     } catch (err) {
-      toast(`Import failed: ${err.message}`, 6000);
+      toast(chrome.i18n.getMessage('import_failed', [err.message]), 6000);
     }
   });
 
   const body = h('div', { class: 'settings' },
-    section('Appearance',
-      h('div', { class: 'row' }, field('Deck theme', theme), field('Default column width', width)),
-      h('div', { class: 'field' }, h('span', null, 'Accent color'), h('div', { class: 'accent-row' }, accent, swatches)),
-      h('small', { class: 'hint' }, 'Columns follow your X display settings (x.com > Settings > Accessibility, display and languages > Display). Use Cmd/Ctrl + and - to zoom the whole deck.')),
-    section('Columns',
-      field('Default auto refresh for new columns', refresh),
-      bindCheck('Pause auto refresh while the pointer is over a column', s, 'pauseOnHover'),
-      bindCheck('Open clicked posts in the reading pane (Alt+P)', s, 'readingPane'),
-      bindCheck('Show unread counters', s, 'showUnread'),
-      bindCheck('Load columns only when they scroll into view (saves memory)', s, 'lazyLoad'),
-      bindCheck('Keep other workspaces running in the background (uses more memory)', s, 'keepWorkspacesAlive')),
+    section(chrome.i18n.getMessage('appearance'),
+      h('div', { class: 'row' }, field(chrome.i18n.getMessage('deck_theme'), theme), field(chrome.i18n.getMessage('default_column_width'), width)),
+      h('div', { class: 'field' }, h('span', null, chrome.i18n.getMessage('accent_color')), h('div', { class: 'accent-row' }, accent, swatches)),
+      h('small', { class: 'hint' }, chrome.i18n.getMessage('column_display_hint'))),
+    section(chrome.i18n.getMessage('layout_columns'),
+      field(chrome.i18n.getMessage('default_refresh'), refresh),
+      bindCheck(chrome.i18n.getMessage('pause_hover'), s, 'pauseOnHover'),
+      bindCheck(chrome.i18n.getMessage('open_in_reader'), s, 'readingPane'),
+      bindCheck(chrome.i18n.getMessage('show_unread'), s, 'showUnread'),
+      bindCheck(chrome.i18n.getMessage('lazy_load'), s, 'lazyLoad'),
+      bindCheck(chrome.i18n.getMessage('keep_alive'), s, 'keepWorkspacesAlive')),
     section('Clean X',
       h('div', { class: 'check-grid' },
-        bindCheck('Hide promoted posts', s.clean, 'hidePromoted'),
-        bindCheck('Hide "Who to follow" and suggestions', s.clean, 'hideWhoToFollow'),
-        bindCheck('Hide view counts', s.clean, 'hideViews'),
-        bindCheck('Hide the inline composer on Home', s.clean, 'hideComposer'),
-        bindCheck('Hide For you / Following tabs on Home', s.clean, 'hideTopTabs'),
-        bindCheck('Hide trends modules', s.clean, 'hideTrends'),
-        bindCheck('Hide Premium upsells', s.clean, 'hidePremium'),
-        bindCheck('Hide Grok buttons', s.clean, 'hideGrok')),
-      bindCheck('Show filtered posts dimmed with the reason (to tune filters)', s, 'showFiltered'),
-      bindCheck('Also apply Clean X, mute words and the collection button to normal x.com tabs', s, 'cleanRegularTabs')),
-    section('Global mute words', mute, muteError,
-      h('small', { class: 'hint' }, 'A /regex/ term must be short and simple: no group that repeats a repeat or an alternation, no backreferences, at most two repeats (* + {n,}). Unsafe patterns are refused.')),
-    section('Data',
+        bindCheck(chrome.i18n.getMessage('hide_promoted'), s.clean, 'hidePromoted'),
+        bindCheck(chrome.i18n.getMessage('hide_suggestions'), s.clean, 'hideWhoToFollow'),
+        bindCheck(chrome.i18n.getMessage('hide_views'), s.clean, 'hideViews'),
+        bindCheck(chrome.i18n.getMessage('hide_composer'), s.clean, 'hideComposer'),
+        bindCheck(chrome.i18n.getMessage('hide_top_tabs'), s.clean, 'hideTopTabs'),
+        bindCheck(chrome.i18n.getMessage('hide_trends'), s.clean, 'hideTrends'),
+        bindCheck(chrome.i18n.getMessage('hide_premium'), s.clean, 'hidePremium'),
+        bindCheck(chrome.i18n.getMessage('hide_grok'), s.clean, 'hideGrok')),
+      bindCheck(chrome.i18n.getMessage('show_filtered'), s, 'showFiltered'),
+      bindCheck(chrome.i18n.getMessage('clean_regular'), s, 'cleanRegularTabs')),
+    section(chrome.i18n.getMessage('global_mute'), mute, muteError,
+      h('small', { class: 'hint' }, chrome.i18n.getMessage('regex_hint'))),
+    section(chrome.i18n.getMessage('data'),
       h('div', { class: 'btn-row' },
-        h('button', { type: 'button', class: 'btn', onclick: onExport }, icon('download', 16), ' Export workspaces'),
-        h('button', { type: 'button', class: 'btn', onclick: () => file.click() }, icon('upload', 16), ' Import workspaces'),
-        h('button', { type: 'button', class: 'btn btn-danger', onclick: async () => { if (await onReset()) close(); } }, 'Reset to defaults'),
+        h('button', { type: 'button', class: 'btn', onclick: onExport }, icon('download', 16), chrome.i18n.getMessage('export_workspaces')),
+        h('button', { type: 'button', class: 'btn', onclick: () => file.click() }, icon('upload', 16), chrome.i18n.getMessage('import_workspaces')),
+        h('button', { type: 'button', class: 'btn btn-danger', onclick: async () => { if (await onReset()) close(); } }, chrome.i18n.getMessage('reset_defaults')),
         file),
-      h('small', { class: 'hint' }, 'Export saves workspaces, columns, filters and settings as JSON. Collections export from the Collections panel.')));
+      h('small', { class: 'hint' }, chrome.i18n.getMessage('export_hint'))));
 
-  const { close } = openDialog({ title: 'Settings', body, actions: [{ label: 'Done', primary: true }] });
+  const { close } = openDialog({ title: chrome.i18n.getMessage('settings'), body, actions: [{ label: chrome.i18n.getMessage('done'), primary: true }] });
 }
 
 // ---------- help ----------
 
 export function openHelp() {
   const keys = [
-    ['Alt + 1...9', 'Focus column 1 to 9. Then X\'s own keys work inside it: j / k next / previous, l like, r reply, t repost, b bookmark, Enter open'],
-    ['Alt + N', 'New post'],
-    ['Alt + A', 'Add column'],
-    ['Alt + S  or  /', 'Search X: Enter adds a search column (paste an x.com URL to add that page)'],
-    ['Alt + R', 'Refresh all columns'],
-    ['Alt + M', 'Mark all as read'],
-    ['Alt + C', 'Collections'],
-    ['Alt + L', 'Cycle layout: columns, grid, tabs'],
-    ['Alt + P', 'Toggle the reading pane'],
-    ['Alt + [  /  Alt + ]', 'Previous / next workspace'],
-    ['?', 'This help'],
-    ['Esc', 'Close menus, panels and dialogs'],
-    ['Alt + Shift + X', 'Open XDeck from any tab (change at chrome://extensions/shortcuts)'],
+    ['Alt + 1...9', chrome.i18n.getMessage('help_key_focus')],
+    ['Alt + N', chrome.i18n.getMessage('new_post')],
+    ['Alt + A', chrome.i18n.getMessage('add_column')],
+    ['Alt + S  or  /', chrome.i18n.getMessage('help_key_search')],
+    ['Alt + R', chrome.i18n.getMessage('help_key_refresh')],
+    ['Alt + M', chrome.i18n.getMessage('help_key_mark_read')],
+    ['Alt + C', chrome.i18n.getMessage('collections')],
+    ['Alt + L', chrome.i18n.getMessage('help_key_layout')],
+    ['Alt + P', chrome.i18n.getMessage('help_key_reader')],
+    ['Alt + [  /  Alt + ]', chrome.i18n.getMessage('help_key_workspace')],
+    ['?', chrome.i18n.getMessage('help_key_help')],
+    ['Esc', chrome.i18n.getMessage('help_key_esc')],
+    ['Alt + Shift + X', chrome.i18n.getMessage('help_key_open')],
   ];
   const tips = [
-    'Columns are live x.com pages using your normal X login. If a column asks you to sign in, log in to x.com once in a regular tab and press Refresh.',
-    'Drag a column header to reorder. Double-click a header to scroll to the top. The unread badge marks the column read.',
-    'The bookmark-plus button on every post saves it to XDeck Collections, with tags, notes and Markdown/CSV/JSON export.',
-    'Right-click any x.com page or link: "Add as an XDeck column". Select text on any site: "Search X in XDeck".',
-    'Search columns accept X operators. Combine with column filters (min likes, media only, exclude words) for focused news monitoring.',
-    'Turn on "Desktop alert" in a column to get notifications for new matching posts while the deck is open.',
+    chrome.i18n.getMessage('help_tip_1'),
+    chrome.i18n.getMessage('help_tip_2'),
+    chrome.i18n.getMessage('help_tip_3'),
+    chrome.i18n.getMessage('help_tip_4'),
+    chrome.i18n.getMessage('help_tip_5'),
+    chrome.i18n.getMessage('help_tip_6'),
   ];
   openDialog({
-    title: 'Shortcuts and tips',
+    title: chrome.i18n.getMessage('help_title'),
     body: h('div', { class: 'help' },
       h('table', { class: 'keys' }, h('tbody', null, keys.map(([k, d]) => h('tr', null, h('td', null, h('kbd', null, k)), h('td', null, d))))),
-      h('h3', null, 'Tips'),
+      h('h3', null, chrome.i18n.getMessage('help_tips')),
       h('ul', null, tips.map((t) => h('li', null, t)))),
-    actions: [{ label: 'Close', primary: true }],
+    actions: [{ label: chrome.i18n.getMessage('close'), primary: true }],
   });
 }
 
@@ -494,30 +500,30 @@ export function openRefreshDialog({ workspace, titleOf, onApply }) {
   const rows = workspace.columns.map((col) => ({
     id: col.id,
     title: titleOf(col),
-    sec: select(REFRESH_CHOICES, col.refreshSec, { class: 'input input-sm', 'aria-label': `Interval for ${titleOf(col)}` }, everySeconds),
-    mode: select(REFRESH_METHODS, col.refreshMode, { class: 'input input-sm', 'aria-label': `Method for ${titleOf(col)}` }),
+    sec: select(REFRESH_CHOICES, col.refreshSec, { class: 'input input-sm', 'aria-label': chrome.i18n.getMessage('refresh_interval_for', [titleOf(col)]) }, everySeconds),
+    mode: select(REFRESH_METHODS, col.refreshMode, { class: 'input input-sm', 'aria-label': chrome.i18n.getMessage('refresh_method_for', [titleOf(col)]) }),
   }));
-  const keep = ['', 'Keep each column as it is'];
-  const allSec = select([keep, ...REFRESH_CHOICES], '', { class: 'input input-sm', 'aria-label': 'Interval for all columns' });
-  const allMode = select([keep, ...REFRESH_METHODS], '', { class: 'input input-sm', 'aria-label': 'Method for all columns' });
+  const keep = ['', chrome.i18n.getMessage('refresh_keep')];
+  const allSec = select([keep, ...REFRESH_CHOICES], '', { class: 'input input-sm', 'aria-label': chrome.i18n.getMessage('refresh_interval_all') });
+  const allMode = select([keep, ...REFRESH_METHODS], '', { class: 'input input-sm', 'aria-label': chrome.i18n.getMessage('refresh_method_all') });
   allSec.addEventListener('change', () => { if (allSec.value !== '') for (const r of rows) r.sec.value = allSec.value; });
   allMode.addEventListener('change', () => { if (allMode.value !== '') for (const r of rows) r.mode.value = allMode.value; });
 
   const body = rows.length
     ? h('div', { class: 'refresh-table' },
-      h('p', { class: 'hint' }, `Each column refreshes on its own timer; the countdown shows in its header. A refresh waits while you hover, scroll down or type in that column, then retries every 5 seconds. Intervals under a minute work best with "Load new posts"; "Reload the page" loads X's page each time.`),
-      h('div', { class: 'refresh-row refresh-all' }, h('strong', null, `All columns in "${workspace.name}"`), allSec, allMode),
+      h('p', { class: 'hint' }, chrome.i18n.getMessage('refresh_dialog_hint')),
+      h('div', { class: 'refresh-row refresh-all' }, h('strong', null, chrome.i18n.getMessage('refresh_all_in_workspace', [workspace.name])), allSec, allMode),
       rows.map((r) => h('div', { class: 'refresh-row' }, h('span', { class: 'refresh-name', title: r.title }, r.title), r.sec, r.mode)))
-    : h('p', { class: 'muted' }, 'This workspace has no columns yet.');
+    : h('p', { class: 'muted' }, chrome.i18n.getMessage('workspace_no_columns_short'));
 
   openDialog({
-    title: `Auto refresh: ${workspace.name}`,
+    title: chrome.i18n.getMessage('refresh_dialog_title', [workspace.name]),
     wide: true,
     body,
     actions: [
-      { label: 'Cancel' },
+      { label: chrome.i18n.getMessage('cancel') },
       rows.length ? {
-        label: 'Save',
+        label: chrome.i18n.getMessage('save'),
         primary: true,
         onClick: () => onApply(rows.map((r) => ({ id: r.id, refreshSec: +r.sec.value, refreshMode: r.mode.value }))),
       } : null,

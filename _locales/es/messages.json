@@ -1,0 +1,1540 @@
+{
+  "ui_language": {
+    "message": "es"
+  },
+  "extension_description": {
+    "message": "Panel multicolumna para X: columnas en directo, diseños, filtros, alertas por palabras clave, colecciones y modo de lectura limpio."
+  },
+  "open_xdeck": {
+    "message": "Abrir XDeck"
+  },
+  "menu_add_page": {
+    "message": "Añadir esta página como columna de XDeck"
+  },
+  "menu_add_link": {
+    "message": "Añadir enlace como columna de XDeck"
+  },
+  "menu_search": {
+    "message": "Buscar «%s» en X con XDeck"
+  },
+  "reading_pane": {
+    "message": "Panel de lectura"
+  },
+  "new_post": {
+    "message": "Nueva publicación"
+  },
+  "collections": {
+    "message": "Colecciones"
+  },
+  "startup_error": {
+    "message": "XDeck no pudo iniciarse: $detail$. Vuelve a cargar la página o la extensión.",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "rail_new_post": {
+    "message": "Nueva publicación (Alt+N)"
+  },
+  "rail_add_column": {
+    "message": "Añadir columna (Alt+A)"
+  },
+  "rail_search": {
+    "message": "Buscar en X (Alt+S)"
+  },
+  "rail_collections": {
+    "message": "Colecciones (Alt+C)"
+  },
+  "settings": {
+    "message": "Configuración"
+  },
+  "shortcuts_help": {
+    "message": "Atajos y ayuda (?)"
+  },
+  "workspaces": {
+    "message": "Espacios de trabajo"
+  },
+  "workspace_tab_hint": {
+    "message": "Clic para cambiar, doble clic para renombrar, clic derecho para más opciones"
+  },
+  "new_workspace": {
+    "message": "Nuevo espacio de trabajo"
+  },
+  "quick_search_placeholder": {
+    "message": "Buscar en X (Intro añade una columna)"
+  },
+  "quick_search_label": {
+    "message": "Buscar en X y añadir una columna"
+  },
+  "layout": {
+    "message": "Diseño"
+  },
+  "layout_columns": {
+    "message": "Columnas"
+  },
+  "layout_grid": {
+    "message": "Cuadrícula"
+  },
+  "layout_tabs": {
+    "message": "Pestañas"
+  },
+  "layout_hint": {
+    "message": "Diseño: $layout$ (Alt+L para cambiar)",
+    "placeholders": {
+      "layout": {
+        "content": "$1"
+      }
+    }
+  },
+  "grid_rows": {
+    "message": "Filas de la cuadrícula"
+  },
+  "row_one": {
+    "message": "$count$ fila",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "row_many": {
+    "message": "$count$ filas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "auto_row_one": {
+    "message": "Automático ($count$ fila)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "auto_row_many": {
+    "message": "Automático ($count$ filas)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reading_on": {
+    "message": "Panel de lectura: activado (Alt+P)"
+  },
+  "reading_off": {
+    "message": "Panel de lectura: desactivado (Alt+P)"
+  },
+  "auto_refresh_settings": {
+    "message": "Ajustes de actualización automática de este espacio"
+  },
+  "resume_refresh": {
+    "message": "Reanudar actualización automática"
+  },
+  "pause_refresh": {
+    "message": "Pausar actualización automática de todas las columnas"
+  },
+  "mark_all_read": {
+    "message": "Marcar todo como leído (Alt+M)"
+  },
+  "refresh_all": {
+    "message": "Actualizar todas las columnas (Alt+R)"
+  },
+  "loading": {
+    "message": "Cargando"
+  },
+  "close": {
+    "message": "Cerrar"
+  },
+  "close_reading_pane": {
+    "message": "Cerrar panel de lectura"
+  },
+  "back": {
+    "message": "Atrás"
+  },
+  "open_new_tab": {
+    "message": "Abrir en una pestaña nueva"
+  },
+  "resize_hint": {
+    "message": "Arrastra para cambiar el tamaño"
+  },
+  "add_column": {
+    "message": "Añadir columna"
+  },
+  "edit_column": {
+    "message": "Editar columna"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "save": {
+    "message": "Guardar"
+  },
+  "done": {
+    "message": "Listo"
+  },
+  "remove_column": {
+    "message": "Eliminar columna"
+  },
+  "appearance": {
+    "message": "Apariencia"
+  },
+  "deck_theme": {
+    "message": "Tema del panel"
+  },
+  "default_column_width": {
+    "message": "Ancho de columna predeterminado"
+  },
+  "theme_dark": {
+    "message": "Oscuro (negro)"
+  },
+  "theme_dim": {
+    "message": "Tenue"
+  },
+  "theme_light": {
+    "message": "Claro"
+  },
+  "accent_color": {
+    "message": "Color de acento"
+  },
+  "blue": {
+    "message": "Azul"
+  },
+  "violet": {
+    "message": "Violeta"
+  },
+  "purple": {
+    "message": "Púrpura"
+  },
+  "pink": {
+    "message": "Rosa"
+  },
+  "orange": {
+    "message": "Naranja"
+  },
+  "green": {
+    "message": "Verde"
+  },
+  "yellow": {
+    "message": "Amarillo"
+  },
+  "column_display_hint": {
+    "message": "Las columnas siguen los ajustes de visualización de X (Configuración > Accesibilidad, pantalla e idiomas > Pantalla). Usa Cmd/Ctrl + y - para ajustar el zoom del panel."
+  },
+  "default_refresh": {
+    "message": "Actualización automática predeterminada de columnas nuevas"
+  },
+  "pause_hover": {
+    "message": "Pausar la actualización al pasar el cursor sobre una columna"
+  },
+  "open_in_reader": {
+    "message": "Abrir publicaciones en el panel de lectura (Alt+P)"
+  },
+  "show_unread": {
+    "message": "Mostrar contadores de no leídos"
+  },
+  "lazy_load": {
+    "message": "Cargar columnas solo al entrar en pantalla (ahorra memoria)"
+  },
+  "keep_alive": {
+    "message": "Mantener otros espacios activos en segundo plano (usa más memoria)"
+  },
+  "hide_promoted": {
+    "message": "Ocultar publicaciones promocionadas"
+  },
+  "hide_suggestions": {
+    "message": "Ocultar «A quién seguir» y sugerencias"
+  },
+  "hide_views": {
+    "message": "Ocultar recuentos de vistas"
+  },
+  "hide_composer": {
+    "message": "Ocultar el cuadro de publicación en Inicio"
+  },
+  "hide_top_tabs": {
+    "message": "Ocultar las pestañas Para ti / Siguiendo en Inicio"
+  },
+  "hide_trends": {
+    "message": "Ocultar módulos de tendencias"
+  },
+  "hide_premium": {
+    "message": "Ocultar ofertas de Premium"
+  },
+  "hide_grok": {
+    "message": "Ocultar botones de Grok"
+  },
+  "show_filtered": {
+    "message": "Atenuar publicaciones filtradas y mostrar el motivo"
+  },
+  "clean_regular": {
+    "message": "Aplicar Clean X, palabras silenciadas y el botón de colección a pestañas normales de x.com"
+  },
+  "global_mute": {
+    "message": "Palabras silenciadas globales"
+  },
+  "mute_placeholder": {
+    "message": "Ocultas en todas las columnas. Separa por comas o saltos de línea; admite /regex/."
+  },
+  "regex_hint": {
+    "message": "Las expresiones /regex/ deben ser breves: sin grupos repetidos con repetición o alternancia, sin referencias hacia atrás, máximo dos repeticiones (* + {n,}). Se rechazan patrones inseguros."
+  },
+  "data": {
+    "message": "Datos"
+  },
+  "export_workspaces": {
+    "message": " Exportar espacios de trabajo"
+  },
+  "import_workspaces": {
+    "message": " Importar espacios de trabajo"
+  },
+  "reset_defaults": {
+    "message": "Restablecer valores"
+  },
+  "export_hint": {
+    "message": "Exporta espacios, columnas, filtros y ajustes como JSON. Las colecciones se exportan desde su panel."
+  },
+  "reset_confirm": {
+    "message": "¿Restablecer todos los ajustes y espacios? Se conservan las colecciones."
+  },
+  "reset": {
+    "message": "Restablecer"
+  },
+  "file_too_large": {
+    "message": "el archivo supera 1 MB."
+  },
+  "invalid_json": {
+    "message": "el archivo no es un JSON válido."
+  },
+  "width_narrow": {
+    "message": "Estrecho"
+  },
+  "width_medium": {
+    "message": "Medio"
+  },
+  "width_wide": {
+    "message": "Ancho"
+  },
+  "width_extra": {
+    "message": "Muy ancho"
+  },
+  "refresh_off": {
+    "message": "Desactivado"
+  },
+  "refresh_minute": {
+    "message": "Cada minuto"
+  },
+  "refresh_hour": {
+    "message": "Cada hora"
+  },
+  "refresh_soft": {
+    "message": "Cargar publicaciones nuevas (ligero)"
+  },
+  "refresh_reload": {
+    "message": "Recargar la página (más pesado)"
+  },
+  "home": {
+    "message": "Inicio"
+  },
+  "notifications": {
+    "message": "Notificaciones"
+  },
+  "search": {
+    "message": "Buscar"
+  },
+  "list": {
+    "message": "Lista"
+  },
+  "profile": {
+    "message": "Perfil"
+  },
+  "bookmarks": {
+    "message": "Marcadores"
+  },
+  "explore": {
+    "message": "Explorar"
+  },
+  "messages": {
+    "message": "Mensajes"
+  },
+  "community": {
+    "message": "Comunidad"
+  },
+  "likes": {
+    "message": "Me gusta"
+  },
+  "custom_url": {
+    "message": "URL personalizada"
+  },
+  "home_desc": {
+    "message": "Siguiendo (cronológico) o Para ti."
+  },
+  "notifications_desc": {
+    "message": "Todas, verificadas o solo menciones."
+  },
+  "search_desc": {
+    "message": "Palabras clave, operadores y seguimiento de noticias."
+  },
+  "list_desc": {
+    "message": "Cualquier lista de X por URL o ID."
+  },
+  "profile_desc": {
+    "message": "Publicaciones, respuestas o medios de una cuenta."
+  },
+  "bookmarks_desc": {
+    "message": "Publicaciones guardadas en X."
+  },
+  "explore_desc": {
+    "message": "Tendencias, noticias, deportes, entretenimiento."
+  },
+  "messages_desc": {
+    "message": "Mensajes directos."
+  },
+  "community_desc": {
+    "message": "Una comunidad por URL o ID."
+  },
+  "likes_desc": {
+    "message": "Publicaciones que te gustan."
+  },
+  "grok_desc": {
+    "message": "El asistente Grok."
+  },
+  "custom_desc": {
+    "message": "Cualquier página de x.com."
+  },
+  "following": {
+    "message": "Siguiendo"
+  },
+  "for_you": {
+    "message": "Para ti"
+  },
+  "following_chrono": {
+    "message": "Siguiendo (cronológico)"
+  },
+  "for_you_algo": {
+    "message": "Para ti (algorítmico)"
+  },
+  "all": {
+    "message": "Todas"
+  },
+  "verified": {
+    "message": "Verificadas"
+  },
+  "mentions": {
+    "message": "Menciones"
+  },
+  "latest": {
+    "message": "Recientes"
+  },
+  "top": {
+    "message": "Destacados"
+  },
+  "media": {
+    "message": "Multimedia"
+  },
+  "people": {
+    "message": "Personas"
+  },
+  "trending": {
+    "message": "Tendencias"
+  },
+  "news": {
+    "message": "Noticias"
+  },
+  "sports": {
+    "message": "Deportes"
+  },
+  "entertainment": {
+    "message": "Entretenimiento"
+  },
+  "posts": {
+    "message": "Publicaciones"
+  },
+  "posts_replies": {
+    "message": "Publicaciones y respuestas"
+  },
+  "timeline": {
+    "message": "Cronología"
+  },
+  "timeline_hint": {
+    "message": "XDeck cambia a esta pestaña al cargar."
+  },
+  "show": {
+    "message": "Mostrar"
+  },
+  "query": {
+    "message": "Consulta"
+  },
+  "results": {
+    "message": "Resultados"
+  },
+  "presets": {
+    "message": "Preajustes"
+  },
+  "list_url": {
+    "message": "URL o ID de lista"
+  },
+  "community_url": {
+    "message": "URL o ID de comunidad"
+  },
+  "account": {
+    "message": "Cuenta"
+  },
+  "own_likes": {
+    "message": "X solo muestra los Me gusta de tu propia cuenta."
+  },
+  "tab": {
+    "message": "Pestaña"
+  },
+  "custom_hint": {
+    "message": "Cualquier página de x.com: hilo, Espacio, tema, búsqueda por hashtag…"
+  },
+  "no_options": {
+    "message": "Esta columna no requiere opciones."
+  },
+  "automatic": {
+    "message": "Automático"
+  },
+  "display": {
+    "message": "Visualización"
+  },
+  "title": {
+    "message": "Título"
+  },
+  "width": {
+    "message": "Ancho"
+  },
+  "auto_refresh": {
+    "message": "Actualización automática"
+  },
+  "refresh_method": {
+    "message": "Método de actualización"
+  },
+  "refresh_wait_hint": {
+    "message": "Espera al pasar el cursor, desplazarte o escribir; vuelve a intentar cada 5 segundos."
+  },
+  "desktop_alert": {
+    "message": "Alertas de escritorio para nuevas publicaciones de esta columna"
+  },
+  "alert_hint": {
+    "message": "Las alertas y los no leídos funcionan con la pestaña XDeck abierta."
+  },
+  "filters": {
+    "message": "Filtros"
+  },
+  "must_include": {
+    "message": "Debe incluir"
+  },
+  "exclude_words": {
+    "message": "Excluir palabras"
+  },
+  "include_hint": {
+    "message": "Mostrar solo publicaciones que contengan alguna palabra. Separa por comas o saltos de línea; admite /regex/."
+  },
+  "exclude_hint": {
+    "message": "Ocultar publicaciones que contengan alguna de estas palabras."
+  },
+  "exclude_accounts": {
+    "message": "Excluir cuentas"
+  },
+  "languages": {
+    "message": "Idiomas"
+  },
+  "language_codes": {
+    "message": "Códigos como en, es, pt"
+  },
+  "only_media": {
+    "message": "Solo publicaciones con multimedia"
+  },
+  "only_links": {
+    "message": "Solo publicaciones con enlaces"
+  },
+  "hide_replies": {
+    "message": "Ocultar respuestas"
+  },
+  "hide_reposts": {
+    "message": "Ocultar republicaciones"
+  },
+  "hide_quotes": {
+    "message": "Ocultar citas"
+  },
+  "only_verified": {
+    "message": "Solo cuentas verificadas"
+  },
+  "hide_verified": {
+    "message": "Ocultar cuentas verificadas"
+  },
+  "dedupe": {
+    "message": "Ocultar publicaciones ya vistas en otra columna"
+  },
+  "min_likes": {
+    "message": "Mín. Me gusta"
+  },
+  "min_reposts": {
+    "message": "Mín. republicaciones"
+  },
+  "min_replies": {
+    "message": "Mín. respuestas"
+  },
+  "filters_hint": {
+    "message": "Los filtros se aplican al aparecer publicaciones. Las palabras silenciadas globales están en Configuración."
+  },
+  "source": {
+    "message": "Origen"
+  },
+  "column_type": {
+    "message": "Tipo de columna"
+  },
+  "err_query": {
+    "message": "Introduce una consulta de búsqueda."
+  },
+  "err_list": {
+    "message": "Introduce la URL de lista o su ID numérico."
+  },
+  "err_community": {
+    "message": "Introduce la URL de comunidad o su ID numérico."
+  },
+  "err_handle": {
+    "message": "Introduce un @usuario válido."
+  },
+  "err_url": {
+    "message": "Introduce una URL https://x.com/..."
+  },
+  "break_news": {
+    "message": "Última hora"
+  },
+  "news_links": {
+    "message": "Enlaces de noticias"
+  },
+  "viral": {
+    "message": "Viral ahora"
+  },
+  "ai_news": {
+    "message": "Noticias de IA"
+  },
+  "media_only": {
+    "message": "Solo multimedia"
+  },
+  "questions": {
+    "message": "Preguntas para mí"
+  },
+  "search_operators": {
+    "message": "Operadores de búsqueda de X: from:, to:, @, lang:, min_faves:, min_retweets:, url:domain.com, filter:media, -filter:replies, since:, until:, list:"
+  },
+  "any_language": {
+    "message": "Cualquier idioma"
+  },
+  "language": {
+    "message": "Idioma"
+  },
+  "advanced_search": {
+    "message": "Búsqueda avanzada"
+  },
+  "all_words": {
+    "message": "Todas estas palabras"
+  },
+  "exact_phrase": {
+    "message": "Esta frase exacta"
+  },
+  "any_words": {
+    "message": "Cualquiera de estas palabras"
+  },
+  "none_words": {
+    "message": "Ninguna de estas palabras"
+  },
+  "hashtags": {
+    "message": "Hashtags"
+  },
+  "from_accounts": {
+    "message": "De cuentas"
+  },
+  "to_accounts": {
+    "message": "A cuentas"
+  },
+  "mentioning": {
+    "message": "Que mencionan"
+  },
+  "from_list": {
+    "message": "De miembros de lista"
+  },
+  "replies": {
+    "message": "Respuestas"
+  },
+  "replies_include": {
+    "message": "Incluir respuestas"
+  },
+  "replies_exclude": {
+    "message": "Excluir respuestas"
+  },
+  "replies_only": {
+    "message": "Solo respuestas"
+  },
+  "since": {
+    "message": "Desde"
+  },
+  "until": {
+    "message": "Hasta"
+  },
+  "news_sites": {
+    "message": "Enlaces a sitios de noticias principales (dominios)"
+  },
+  "news_filter": {
+    "message": "Filtro de noticias de X (filter:news, puede no devolver resultados)"
+  },
+  "has_links": {
+    "message": "Con enlaces"
+  },
+  "has_media": {
+    "message": "Con multimedia"
+  },
+  "verified_accounts": {
+    "message": "De cuentas verificadas"
+  },
+  "include_reposts": {
+    "message": "Incluir republicaciones"
+  },
+  "use_query": {
+    "message": "Usar esta consulta"
+  },
+  "empty_query": {
+    "message": "(vacío)"
+  },
+  "mute_words": {
+    "message": "Palabras silenciadas"
+  },
+  "timer_paused": {
+    "message": "en pausa"
+  },
+  "timer_waiting": {
+    "message": "esperando"
+  },
+  "timer_offpage": {
+    "message": "fuera de página"
+  },
+  "timer_hint": {
+    "message": "Tiempo hasta la próxima actualización."
+  },
+  "timer_paused_hint": {
+    "message": "Actualización en pausa (botón superior)."
+  },
+  "timer_offpage_hint": {
+    "message": "No se actualiza: la columna está fuera de su página inicial. Usa Atrás o Actualizar."
+  },
+  "scroll_top": {
+    "message": "Ir al inicio"
+  },
+  "mark_read_top": {
+    "message": "Marcar como leído e ir arriba"
+  },
+  "more": {
+    "message": "Más"
+  },
+  "refresh": {
+    "message": "Actualizar"
+  },
+  "edit_column_filters": {
+    "message": "Editar columna y filtros"
+  },
+  "reload_column": {
+    "message": "Recargar columna"
+  },
+  "back_column": {
+    "message": "Volver al inicio de columna"
+  },
+  "move_left": {
+    "message": "Mover a la izquierda"
+  },
+  "move_right": {
+    "message": "Mover a la derecha"
+  },
+  "duplicate": {
+    "message": "Duplicar"
+  },
+  "move_workspace": {
+    "message": "Mover al espacio…"
+  },
+  "open_tab": {
+    "message": "Abrir en una pestaña nueva"
+  },
+  "copy_link": {
+    "message": "Copiar enlace"
+  },
+  "every_seconds": {
+    "message": "Cada $count$ s",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "every_minutes": {
+    "message": "Cada $count$ min",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filters_active": {
+    "message": "Filtros ($count$ activos)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "timer_next": {
+    "message": "sig. $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "list_id": {
+    "message": "Lista $id$",
+    "placeholders": {
+      "id": {
+        "content": "$1"
+      }
+    }
+  },
+  "community_id": {
+    "message": "Comunidad $id$",
+    "placeholders": {
+      "id": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_failed": {
+    "message": "Error de importación: $detail$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "timer_reason_hover": {
+    "message": "el cursor está sobre la columna"
+  },
+  "timer_reason_scrolled": {
+    "message": "se ha desplazado hacia abajo"
+  },
+  "timer_reason_typing": {
+    "message": "estás escribiendo"
+  },
+  "timer_reason_dialog": {
+    "message": "hay un cuadro de diálogo abierto"
+  },
+  "timer_reason_offpage": {
+    "message": "está fuera de la página inicial (usa Atrás)"
+  },
+  "timer_reason_busy": {
+    "message": "la columna está ocupada"
+  },
+  "timer_wait_reason": {
+    "message": "Esperando: $reason$. Reintento cada 5 segundos.",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "search_mode_desc": {
+    "message": "Buscar · $mode$",
+    "placeholders": {
+      "mode": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_save_failed": {
+    "message": "No se pudo guardar el cambio"
+  },
+  "coll_import_file_label": {
+    "message": "Importar archivo de colección"
+  },
+  "coll_search_placeholder": {
+    "message": "Buscar publicaciones guardadas, @usuarios, #etiquetas"
+  },
+  "coll_search_label": {
+    "message": "Buscar en colecciones"
+  },
+  "coll_import_hint": {
+    "message": "Importar un archivo JSON o CSV exportado desde Colecciones de XDeck"
+  },
+  "coll_import": {
+    "message": "Importar"
+  },
+  "coll_clear": {
+    "message": "Vaciar"
+  },
+  "coll_count": {
+    "message": "$shown$ de $total$ guardadas",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "coll_no_match": {
+    "message": "No coincide ninguna publicación guardada."
+  },
+  "coll_empty": {
+    "message": "Aún no hay nada guardado."
+  },
+  "coll_empty_hint": {
+    "message": "Usa el botón de marcador con signo más en la barra de acciones de cualquier publicación para guardarla aquí."
+  },
+  "coll_show_more": {
+    "message": "Mostrar $count$ más ($remaining$ sin mostrar)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "remaining": {
+        "content": "$2"
+      }
+    }
+  },
+  "coll_add_tag_placeholder": {
+    "message": "+ etiqueta"
+  },
+  "coll_add_tag": {
+    "message": "Añadir etiqueta"
+  },
+  "coll_max_tags": {
+    "message": "Una publicación puede tener como máximo $max$ etiquetas",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_note_placeholder": {
+    "message": "Nota"
+  },
+  "coll_from_source": {
+    "message": "de $source$",
+    "placeholders": {
+      "source": {
+        "content": "$1"
+      }
+    }
+  },
+  "media_placeholder": {
+    "message": "[multimedia]"
+  },
+  "coll_remove_tag_title": {
+    "message": "Eliminar #$tag$",
+    "placeholders": {
+      "tag": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_remove_tag_label": {
+    "message": "Eliminar la etiqueta $tag$",
+    "placeholders": {
+      "tag": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_open_reader": {
+    "message": "Abrir en el panel de lectura"
+  },
+  "coll_copy_markdown": {
+    "message": "Copiar como Markdown"
+  },
+  "coll_remove_item": {
+    "message": "Quitar de la colección"
+  },
+  "coll_nothing_export": {
+    "message": "No hay nada que exportar"
+  },
+  "coll_import_too_large": {
+    "message": "Ese archivo es demasiado grande para importarlo (máximo $max$ MB; el almacenamiento de XDeck admite 10 MB)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_empty": {
+    "message": "No se encontraron publicaciones guardadas en ese archivo"
+  },
+  "coll_import_failed": {
+    "message": "Error de importación"
+  },
+  "coll_import_new": {
+    "message": "$count$ nuevas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_merged": {
+    "message": "$count$ combinadas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_same": {
+    "message": "$count$ ya guardadas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_skipped": {
+    "message": "$count$ omitidas (sin ID de publicación)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_cut": {
+    "message": "$count$ acortadas (superan el límite de longitud)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_imported": {
+    "message": "Importado: $summary$",
+    "placeholders": {
+      "summary": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_clear_confirm": {
+    "message": "¿Eliminar las $count$ publicaciones guardadas?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_remove_all": {
+    "message": "Eliminar todo"
+  },
+  "coll_clear_failed": {
+    "message": "No se pudo vaciar"
+  },
+  "coll_cleared": {
+    "message": "Colección vaciada"
+  },
+  "err_coll_json_read": {
+    "message": "No se pudo leer ese archivo JSON."
+  },
+  "err_coll_json_list": {
+    "message": "Ese archivo JSON no contiene una lista de publicaciones guardadas."
+  },
+  "err_coll_csv_cols": {
+    "message": "Ese archivo CSV no tiene una columna id ni url."
+  },
+  "err_coll_format": {
+    "message": "Usa un archivo JSON o CSV exportado desde Colecciones de XDeck."
+  },
+  "err_coll_too_many": {
+    "message": "Ese archivo tiene más de $max$ publicaciones.",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "list_members_placeholder": {
+    "message": "URL o ID de lista (miembros)"
+  },
+  "help_title": {
+    "message": "Atajos y consejos"
+  },
+  "help_key_focus": {
+    "message": "Enfocar la columna 1 a 9. Después funcionan los atajos de X: j / k siguiente / anterior, l me gusta, r responder, t republicar, b marcador, Enter abrir"
+  },
+  "help_key_search": {
+    "message": "Buscar en X: Enter añade una columna de búsqueda (pega una URL de x.com para añadir esa página)"
+  },
+  "help_key_refresh": {
+    "message": "Actualizar todas las columnas"
+  },
+  "help_key_mark_read": {
+    "message": "Marcar todo como leído"
+  },
+  "help_key_layout": {
+    "message": "Cambiar diseño: columnas, cuadrícula, pestañas"
+  },
+  "help_key_reader": {
+    "message": "Activar o desactivar el panel de lectura"
+  },
+  "help_key_workspace": {
+    "message": "Espacio de trabajo anterior / siguiente"
+  },
+  "help_key_help": {
+    "message": "Esta ayuda"
+  },
+  "help_key_esc": {
+    "message": "Cerrar menús, paneles y diálogos"
+  },
+  "help_key_open": {
+    "message": "Abrir XDeck desde cualquier pestaña (cámbialo en chrome://extensions/shortcuts)"
+  },
+  "help_tips": {
+    "message": "Consejos"
+  },
+  "help_tip_1": {
+    "message": "Las columnas son páginas en vivo de x.com con tu sesión habitual de X. Si una columna te pide iniciar sesión, entra en x.com una vez en una pestaña normal y pulsa Actualizar."
+  },
+  "help_tip_2": {
+    "message": "Arrastra el encabezado de una columna para reordenar. Haz doble clic en un encabezado para ir al principio. La insignia de no leídos marca la columna como leída."
+  },
+  "help_tip_3": {
+    "message": "El botón de marcador con signo más de cada publicación la guarda en Colecciones de XDeck, con etiquetas, notas y exportación en Markdown/CSV/JSON."
+  },
+  "help_tip_4": {
+    "message": "Haz clic derecho en cualquier página o enlace de x.com: «Añadir como columna de XDeck». Selecciona texto en cualquier sitio: «Buscar en X con XDeck»."
+  },
+  "help_tip_5": {
+    "message": "Las columnas de búsqueda admiten operadores de X. Combínalas con filtros de columna (mínimo de «Me gusta», solo multimedia, excluir palabras) para seguir noticias con precisión."
+  },
+  "help_tip_6": {
+    "message": "Activa «Alerta de escritorio» en una columna para recibir notificaciones de nuevas publicaciones coincidentes mientras el panel esté abierto."
+  },
+  "refresh_interval_for": {
+    "message": "Intervalo para $column$",
+    "placeholders": {
+      "column": {
+        "content": "$1"
+      }
+    }
+  },
+  "refresh_method_for": {
+    "message": "Método para $column$",
+    "placeholders": {
+      "column": {
+        "content": "$1"
+      }
+    }
+  },
+  "refresh_keep": {
+    "message": "Mantener cada columna como está"
+  },
+  "refresh_interval_all": {
+    "message": "Intervalo para todas las columnas"
+  },
+  "refresh_method_all": {
+    "message": "Método para todas las columnas"
+  },
+  "refresh_dialog_hint": {
+    "message": "Cada columna se actualiza con su propio temporizador; la cuenta atrás aparece en su encabezado. La actualización espera mientras pasas el cursor, te desplazas hacia abajo o escribes en esa columna y reintenta cada 5 segundos. Los intervalos de menos de un minuto funcionan mejor con «Cargar nuevas publicaciones»; «Recargar la página» vuelve a cargar la página de X cada vez."
+  },
+  "refresh_all_in_workspace": {
+    "message": "Todas las columnas de «$workspace$»",
+    "placeholders": {
+      "workspace": {
+        "content": "$1"
+      }
+    }
+  },
+  "workspace_no_columns_short": {
+    "message": "Este espacio de trabajo aún no tiene columnas."
+  },
+  "refresh_dialog_title": {
+    "message": "Actualización automática: $workspace$",
+    "placeholders": {
+      "workspace": {
+        "content": "$1"
+      }
+    }
+  },
+  "ok": {
+    "message": "Aceptar"
+  },
+  "confirm": {
+    "message": "Confirmar"
+  },
+  "copied": {
+    "message": "Copiado"
+  },
+  "copy_failed": {
+    "message": "Error al copiar"
+  },
+  "reload": {
+    "message": "Recargar"
+  },
+  "retry": {
+    "message": "Reintentar"
+  },
+  "undo": {
+    "message": "Deshacer"
+  },
+  "discard": {
+    "message": "Descartar"
+  },
+  "name": {
+    "message": "Nombre"
+  },
+  "create": {
+    "message": "Crear"
+  },
+  "rename": {
+    "message": "Renombrar"
+  },
+  "delete": {
+    "message": "Eliminar"
+  },
+  "replace": {
+    "message": "Reemplazar"
+  },
+  "btn_show": {
+    "message": "Mostrar"
+  },
+  "unknown_error": {
+    "message": "error desconocido"
+  },
+  "err_no_response": {
+    "message": "la extensión no respondió"
+  },
+  "storage_full": {
+    "message": "El almacenamiento de XDeck está lleno (10 MB). Exporta tu colección y elimina las publicaciones que ya no necesites."
+  },
+  "save_to_collection": {
+    "message": "Guardar en la colección de XDeck"
+  },
+  "banner_invalidated": {
+    "message": "XDeck se actualizó o recargó, por lo que ya no se pueden guardar los cambios hechos en esta pestaña. Recárgala para seguir usándola."
+  },
+  "save_failed": {
+    "message": "XDeck no pudo guardar tus cambios: $detail$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "col_refused_title": {
+    "message": "X no permitió mostrar esta página en una columna"
+  },
+  "col_refused_hint": {
+    "message": "Inténtalo de nuevo o ábrela en una pestaña normal."
+  },
+  "collect_failed": {
+    "message": "No se pudo guardar la publicación: $detail$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "alert_new_post_one": {
+    "message": "$column$: $count$ publicación nueva",
+    "placeholders": {
+      "column": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "alert_new_post_many": {
+    "message": "$column$: $count$ publicaciones nuevas",
+    "placeholders": {
+      "column": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "reader_refused": {
+    "message": "X no permitió mostrar esa página aquí"
+  },
+  "composer_refused": {
+    "message": "X no permitió abrir el editor aquí"
+  },
+  "composer_discard_confirm": {
+    "message": "¿Descartar esta publicación? Todavía no se ha enviado."
+  },
+  "empty_ws_title": {
+    "message": "Este espacio de trabajo aún no tiene columnas"
+  },
+  "empty_ws_desc": {
+    "message": "Añade Inicio, Notificaciones, búsquedas, listas o perfiles. Cada columna es una vista en vivo de x.com."
+  },
+  "empty_add_home": {
+    "message": "Añadir Inicio"
+  },
+  "empty_add_notifications": {
+    "message": "Añadir Notificaciones"
+  },
+  "col_aria_label": {
+    "message": "$title$, columna $index$ de $total$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      },
+      "index": {
+        "content": "$2"
+      },
+      "total": {
+        "content": "$3"
+      }
+    }
+  },
+  "layout_toast": {
+    "message": "Diseño: $layout$",
+    "placeholders": {
+      "layout": {
+        "content": "$1"
+      }
+    }
+  },
+  "col_removed": {
+    "message": "Se eliminó «$title$»",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "col_moved": {
+    "message": "Movido a $workspace$",
+    "placeholders": {
+      "workspace": {
+        "content": "$1"
+      }
+    }
+  },
+  "workspace_default_name": {
+    "message": "Espacio de trabajo $number$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "rename_workspace": {
+    "message": "Renombrar espacio de trabajo"
+  },
+  "workspace_copy_name": {
+    "message": "Copia de $name$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "keep_one_workspace": {
+    "message": "Conserva al menos un espacio de trabajo"
+  },
+  "delete_ws_confirm": {
+    "message": "¿Eliminar el espacio de trabajo «$name$» y sus $count$ columnas?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "auto_refresh_menu": {
+    "message": "Actualización automática..."
+  },
+  "delete_workspace": {
+    "message": "Eliminar espacio de trabajo"
+  },
+  "refresh_paused_toast": {
+    "message": "Actualización automática pausada en todas las columnas"
+  },
+  "refresh_resumed_toast": {
+    "message": "Actualización automática reanudada"
+  },
+  "refresh_set_toast": {
+    "message": "Actualización automática configurada: $active$ de $total$ columnas",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "refreshing_columns": {
+    "message": "Actualizando columnas"
+  },
+  "reader_on_toast": {
+    "message": "Panel de lectura activado: las publicaciones clicadas se abren a la derecha"
+  },
+  "reader_off_toast": {
+    "message": "Panel de lectura desactivado"
+  },
+  "err_no_workspaces": {
+    "message": "No se encontraron espacios de trabajo en ese archivo."
+  },
+  "import_ws_confirm": {
+    "message": "¿Reemplazar tus $replacing$ por $workspaces$ de este archivo ($columns$)?",
+    "placeholders": {
+      "replacing": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      },
+      "columns": {
+        "content": "$3"
+      }
+    }
+  },
+  "import_ws_settings": {
+    "message": "También cambia estos ajustes: $list$.",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_dropped": {
+    "message": "Por encima del límite, no importado: $list$.",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_undo_hint": {
+    "message": "Puedes deshacer esto justo después."
+  },
+  "import_ws_done_one": {
+    "message": "Se importó $count$ espacio de trabajo",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_done_many": {
+    "message": "Se importaron $count$ espacios de trabajo",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_undone": {
+    "message": "Importación deshecha"
+  },
+  "inbox_invalid_url": {
+    "message": "Ese enlace no es una página de x.com que XDeck pueda mostrar"
+  },
+  "banner_superseded": {
+    "message": "XDeck está abierto en otra pestaña, así que esta está en pausa (dos paneles se sobrescribirían entre sí). Se reanudará sola cuando se cierre esa pestaña."
+  },
+  "use_this_tab": {
+    "message": "Usar esta pestaña"
+  },
+  "banner_register_failed": {
+    "message": "XDeck no pudo preparar esta pestaña, por lo que las columnas pueden mostrar «x.com rechazó la conexión». Recarga la pestaña; si no funciona, recarga XDeck en chrome://extensions."
+  },
+  "welcome_toast": {
+    "message": "Bienvenido a XDeck. Inicia sesión una vez en x.com en una pestaña normal si las columnas te piden acceder. Pulsa ? para ver los atajos."
+  },
+  "count_workspace_one": {
+    "message": "$count$ espacio de trabajo",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "count_workspace_many": {
+    "message": "$count$ espacios de trabajo",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "count_column_one": {
+    "message": "$count$ columna",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "count_column_many": {
+    "message": "$count$ columnas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_notify_one": {
+    "message": "$count$ columna enviará alertas de escritorio.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_notify_many": {
+    "message": "$count$ columnas enviarán alertas de escritorio.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_regex_one": {
+    "message": "$count$ filtro usa expresiones regulares.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_regex_many": {
+    "message": "$count$ filtros usan expresiones regulares.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_dropped_notify_one": {
+    "message": "alertas en $count$ columna",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_dropped_notify_many": {
+    "message": "alertas en $count$ columnas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}

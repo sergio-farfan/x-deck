@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
+  "default_locale": "en",
   "name": "XDeck",
   "short_name": "XDeck",
   "version": "0.1.7",
-  "description": "Multi-column deck for X: live columns, layouts, filters, keyword alerts, collections and a clean reading mode.",
+  "description": "__MSG_extension_description__",
   "minimum_chrome_version": "116",
   "icons": {
     "16": "icons/icon16.png",
@@ -12,7 +13,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "Open XDeck",
+    "default_title": "__MSG_open_xdeck__",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png"
@@ -56,7 +57,7 @@
   "commands": {
     "_execute_action": {
       "suggested_key": { "default": "Alt+Shift+X" },
-      "description": "Open XDeck"
+      "description": "__MSG_open_xdeck__"
     }
   }
 }

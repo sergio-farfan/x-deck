@@ -1,0 +1,1540 @@
+{
+  "ui_language": {
+    "message": "ja"
+  },
+  "extension_description": {
+    "message": "X向けマルチカラムデッキ：ライブカラム、レイアウト、フィルタ、キーワード通知、コレクション、すっきりした閲覧モード。"
+  },
+  "open_xdeck": {
+    "message": "XDeckを開く"
+  },
+  "menu_add_page": {
+    "message": "このページをXDeckのカラムに追加"
+  },
+  "menu_add_link": {
+    "message": "リンクをXDeckのカラムに追加"
+  },
+  "menu_search": {
+    "message": "XDeckで「%s」を検索"
+  },
+  "reading_pane": {
+    "message": "閲覧ペイン"
+  },
+  "new_post": {
+    "message": "新規ポスト"
+  },
+  "collections": {
+    "message": "コレクション"
+  },
+  "startup_error": {
+    "message": "XDeckを起動できませんでした：$detail$。ページまたは拡張機能を再読み込みしてください。",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "rail_new_post": {
+    "message": "新規ポスト (Alt+N)"
+  },
+  "rail_add_column": {
+    "message": "カラムを追加 (Alt+A)"
+  },
+  "rail_search": {
+    "message": "Xを検索 (Alt+S)"
+  },
+  "rail_collections": {
+    "message": "コレクション (Alt+C)"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "shortcuts_help": {
+    "message": "ショートカットとヘルプ (?)"
+  },
+  "workspaces": {
+    "message": "ワークスペース"
+  },
+  "workspace_tab_hint": {
+    "message": "クリックで切替、ダブルクリックで名前変更、右クリックでメニュー"
+  },
+  "new_workspace": {
+    "message": "新規ワークスペース"
+  },
+  "quick_search_placeholder": {
+    "message": "Xを検索（Enterでカラム追加）"
+  },
+  "quick_search_label": {
+    "message": "Xを検索してカラムを追加"
+  },
+  "layout": {
+    "message": "レイアウト"
+  },
+  "layout_columns": {
+    "message": "カラム"
+  },
+  "layout_grid": {
+    "message": "グリッド"
+  },
+  "layout_tabs": {
+    "message": "タブ"
+  },
+  "layout_hint": {
+    "message": "$layout$レイアウト (Alt+Lで切替)",
+    "placeholders": {
+      "layout": {
+        "content": "$1"
+      }
+    }
+  },
+  "grid_rows": {
+    "message": "グリッドの行数"
+  },
+  "row_one": {
+    "message": "$count$行",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "row_many": {
+    "message": "$count$行",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "auto_row_one": {
+    "message": "自動 ($count$行)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "auto_row_many": {
+    "message": "自動 ($count$行)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reading_on": {
+    "message": "閲覧ペイン：オン (Alt+P)"
+  },
+  "reading_off": {
+    "message": "閲覧ペイン：オフ (Alt+P)"
+  },
+  "auto_refresh_settings": {
+    "message": "このワークスペースの自動更新設定"
+  },
+  "resume_refresh": {
+    "message": "自動更新を再開"
+  },
+  "pause_refresh": {
+    "message": "全カラムの自動更新を一時停止"
+  },
+  "mark_all_read": {
+    "message": "すべて既読にする (Alt+M)"
+  },
+  "refresh_all": {
+    "message": "全カラムを更新 (Alt+R)"
+  },
+  "loading": {
+    "message": "読み込み中"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "close_reading_pane": {
+    "message": "閲覧ペインを閉じる"
+  },
+  "back": {
+    "message": "戻る"
+  },
+  "open_new_tab": {
+    "message": "新しいタブで開く"
+  },
+  "resize_hint": {
+    "message": "ドラッグでサイズ変更"
+  },
+  "add_column": {
+    "message": "カラムを追加"
+  },
+  "edit_column": {
+    "message": "カラムを編集"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "done": {
+    "message": "完了"
+  },
+  "remove_column": {
+    "message": "カラムを削除"
+  },
+  "appearance": {
+    "message": "外観"
+  },
+  "deck_theme": {
+    "message": "デッキのテーマ"
+  },
+  "default_column_width": {
+    "message": "既定のカラム幅"
+  },
+  "theme_dark": {
+    "message": "ダーク（黒）"
+  },
+  "theme_dim": {
+    "message": "ダークブルー"
+  },
+  "theme_light": {
+    "message": "ライト"
+  },
+  "accent_color": {
+    "message": "アクセントカラー"
+  },
+  "blue": {
+    "message": "青"
+  },
+  "violet": {
+    "message": "すみれ色"
+  },
+  "purple": {
+    "message": "紫"
+  },
+  "pink": {
+    "message": "ピンク"
+  },
+  "orange": {
+    "message": "オレンジ"
+  },
+  "green": {
+    "message": "緑"
+  },
+  "yellow": {
+    "message": "黄色"
+  },
+  "column_display_hint": {
+    "message": "カラムはXの表示設定（設定 → アクセシビリティ、表示、言語 → 表示）に従います。Cmd/Ctrl + ＋・－ でデッキ全体を拡大・縮小できます。"
+  },
+  "default_refresh": {
+    "message": "新規カラムの自動更新間隔"
+  },
+  "pause_hover": {
+    "message": "カラムにカーソルを合わせている間は自動更新を停止"
+  },
+  "open_in_reader": {
+    "message": "クリックしたポストを閲覧ペインで開く (Alt+P)"
+  },
+  "show_unread": {
+    "message": "未読件数を表示"
+  },
+  "lazy_load": {
+    "message": "表示範囲に入ったカラムのみ読み込む（メモリ節約）"
+  },
+  "keep_alive": {
+    "message": "他のワークスペースもバックグラウンドで動作（メモリ使用量増加）"
+  },
+  "hide_promoted": {
+    "message": "広告ポストを非表示"
+  },
+  "hide_suggestions": {
+    "message": "「おすすめユーザー」や候補を非表示"
+  },
+  "hide_views": {
+    "message": "表示回数を非表示"
+  },
+  "hide_composer": {
+    "message": "ホームの投稿入力欄を非表示"
+  },
+  "hide_top_tabs": {
+    "message": "ホームの「おすすめ」「フォロー中」タブを非表示"
+  },
+  "hide_trends": {
+    "message": "トレンド欄を非表示"
+  },
+  "hide_premium": {
+    "message": "Premiumへの加入案内を非表示"
+  },
+  "hide_grok": {
+    "message": "Grokボタンを非表示"
+  },
+  "show_filtered": {
+    "message": "フィルタ対象のポストを理由付きで薄く表示（調整用）"
+  },
+  "clean_regular": {
+    "message": "通常のXタブにもClean X・ミュートワード・コレクションボタンを適用"
+  },
+  "global_mute": {
+    "message": "共通ミュートワード"
+  },
+  "mute_placeholder": {
+    "message": "全カラムで非表示。カンマまたは改行で区切ります。/正規表現/も使用可。"
+  },
+  "regex_hint": {
+    "message": "/正規表現/は短く単純にしてください。繰り返しや選択を含むグループの繰り返し、後方参照は禁止。繰り返し（* + {n,}）は最大2つです。危険なパターンは拒否されます。"
+  },
+  "data": {
+    "message": "データ"
+  },
+  "export_workspaces": {
+    "message": " ワークスペースをエクスポート"
+  },
+  "import_workspaces": {
+    "message": " ワークスペースをインポート"
+  },
+  "reset_defaults": {
+    "message": "初期設定に戻す"
+  },
+  "export_hint": {
+    "message": "ワークスペース、カラム、フィルタ、設定をJSONに保存します。コレクションはコレクションパネルから出力できます。"
+  },
+  "reset_confirm": {
+    "message": "すべての設定とワークスペースを初期状態に戻しますか？コレクションは保持されます。"
+  },
+  "reset": {
+    "message": "リセット"
+  },
+  "file_too_large": {
+    "message": "ファイルが1 MBを超えています。"
+  },
+  "invalid_json": {
+    "message": "ファイルが有効なJSONではありません。"
+  },
+  "width_narrow": {
+    "message": "狭い"
+  },
+  "width_medium": {
+    "message": "標準"
+  },
+  "width_wide": {
+    "message": "広い"
+  },
+  "width_extra": {
+    "message": "特大"
+  },
+  "refresh_off": {
+    "message": "オフ"
+  },
+  "refresh_minute": {
+    "message": "1分ごと"
+  },
+  "refresh_hour": {
+    "message": "1時間ごと"
+  },
+  "refresh_soft": {
+    "message": "新着ポストを取得（軽量）"
+  },
+  "refresh_reload": {
+    "message": "ページを再読み込み（高負荷）"
+  },
+  "home": {
+    "message": "ホーム"
+  },
+  "notifications": {
+    "message": "通知"
+  },
+  "search": {
+    "message": "検索"
+  },
+  "list": {
+    "message": "リスト"
+  },
+  "profile": {
+    "message": "プロフィール"
+  },
+  "bookmarks": {
+    "message": "ブックマーク"
+  },
+  "explore": {
+    "message": "話題を検索"
+  },
+  "messages": {
+    "message": "メッセージ"
+  },
+  "community": {
+    "message": "コミュニティ"
+  },
+  "likes": {
+    "message": "いいね"
+  },
+  "custom_url": {
+    "message": "カスタムURL"
+  },
+  "home_desc": {
+    "message": "フォロー中（時系列）またはおすすめ。"
+  },
+  "notifications_desc": {
+    "message": "すべて・認証済み・メンションのみ。"
+  },
+  "search_desc": {
+    "message": "キーワード・検索演算子・ニュース監視。"
+  },
+  "list_desc": {
+    "message": "URLまたはIDでXのリストを指定。"
+  },
+  "profile_desc": {
+    "message": "アカウントのポスト、返信、メディア。"
+  },
+  "bookmarks_desc": {
+    "message": "Xでブックマークしたポスト。"
+  },
+  "explore_desc": {
+    "message": "トレンド、ニュース、スポーツ、エンタメ。"
+  },
+  "messages_desc": {
+    "message": "ダイレクトメッセージ。"
+  },
+  "community_desc": {
+    "message": "URLまたはIDでコミュニティを指定。"
+  },
+  "likes_desc": {
+    "message": "自分がいいねしたポスト。"
+  },
+  "grok_desc": {
+    "message": "AIアシスタントのGrok。"
+  },
+  "custom_desc": {
+    "message": "任意のx.comページ。"
+  },
+  "following": {
+    "message": "フォロー中"
+  },
+  "for_you": {
+    "message": "おすすめ"
+  },
+  "following_chrono": {
+    "message": "フォロー中（時系列）"
+  },
+  "for_you_algo": {
+    "message": "おすすめ（アルゴリズム）"
+  },
+  "all": {
+    "message": "すべて"
+  },
+  "verified": {
+    "message": "認証済み"
+  },
+  "mentions": {
+    "message": "メンション"
+  },
+  "latest": {
+    "message": "最新"
+  },
+  "top": {
+    "message": "話題"
+  },
+  "media": {
+    "message": "メディア"
+  },
+  "people": {
+    "message": "ユーザー"
+  },
+  "trending": {
+    "message": "トレンド"
+  },
+  "news": {
+    "message": "ニュース"
+  },
+  "sports": {
+    "message": "スポーツ"
+  },
+  "entertainment": {
+    "message": "エンタメ"
+  },
+  "posts": {
+    "message": "ポスト"
+  },
+  "posts_replies": {
+    "message": "ポストと返信"
+  },
+  "timeline": {
+    "message": "タイムライン"
+  },
+  "timeline_hint": {
+    "message": "読み込み時に選択したタブに切り替えます。"
+  },
+  "show": {
+    "message": "表示対象"
+  },
+  "query": {
+    "message": "検索クエリ"
+  },
+  "results": {
+    "message": "検索結果"
+  },
+  "presets": {
+    "message": "プリセット"
+  },
+  "list_url": {
+    "message": "リストのURLまたはID"
+  },
+  "community_url": {
+    "message": "コミュニティのURLまたはID"
+  },
+  "account": {
+    "message": "アカウント"
+  },
+  "own_likes": {
+    "message": "Xで表示できるのは自分のいいねのみです。"
+  },
+  "tab": {
+    "message": "タブ"
+  },
+  "custom_hint": {
+    "message": "会話スレッド、スペース、トピック、ハッシュタグ検索など、任意のx.comページ。"
+  },
+  "no_options": {
+    "message": "このカラムに個別設定はありません。"
+  },
+  "automatic": {
+    "message": "自動"
+  },
+  "display": {
+    "message": "表示"
+  },
+  "title": {
+    "message": "タイトル"
+  },
+  "width": {
+    "message": "幅"
+  },
+  "auto_refresh": {
+    "message": "自動更新"
+  },
+  "refresh_method": {
+    "message": "更新方法"
+  },
+  "refresh_wait_hint": {
+    "message": "カーソルを合わせている間、スクロール中、入力中は更新を待機し、5秒ごとに再試行します。"
+  },
+  "desktop_alert": {
+    "message": "このカラムの新着ポストをデスクトップ通知"
+  },
+  "alert_hint": {
+    "message": "通知と未読件数はXDeckのタブを開いている間に動作します。"
+  },
+  "filters": {
+    "message": "フィルタ"
+  },
+  "must_include": {
+    "message": "含めるワード"
+  },
+  "exclude_words": {
+    "message": "除外ワード"
+  },
+  "include_hint": {
+    "message": "いずれかのワードを含むポストのみ表示。カンマまたは改行で区切り、/正規表現/も使用可。"
+  },
+  "exclude_hint": {
+    "message": "いずれかのワードを含むポストを非表示。"
+  },
+  "exclude_accounts": {
+    "message": "除外アカウント"
+  },
+  "languages": {
+    "message": "言語"
+  },
+  "language_codes": {
+    "message": "言語コード（ja、en、esなど）"
+  },
+  "only_media": {
+    "message": "メディア付きポストのみ"
+  },
+  "only_links": {
+    "message": "リンク付きポストのみ"
+  },
+  "hide_replies": {
+    "message": "返信を非表示"
+  },
+  "hide_reposts": {
+    "message": "リポストを非表示"
+  },
+  "hide_quotes": {
+    "message": "引用ポストを非表示"
+  },
+  "only_verified": {
+    "message": "認証済みアカウントのみ"
+  },
+  "hide_verified": {
+    "message": "認証済みアカウントを非表示"
+  },
+  "dedupe": {
+    "message": "他カラムに表示済みのポストを非表示"
+  },
+  "min_likes": {
+    "message": "最小いいね数"
+  },
+  "min_reposts": {
+    "message": "最小リポスト数"
+  },
+  "min_replies": {
+    "message": "最小返信数"
+  },
+  "filters_hint": {
+    "message": "カラムに表示されるポストにフィルタが適用されます。共通ミュートワードは設定画面から変更できます。"
+  },
+  "source": {
+    "message": "表示元"
+  },
+  "column_type": {
+    "message": "カラムの種類"
+  },
+  "err_query": {
+    "message": "検索クエリを入力してください。"
+  },
+  "err_list": {
+    "message": "リストのURLまたは数字のIDを入力してください。"
+  },
+  "err_community": {
+    "message": "コミュニティのURLまたは数字のIDを入力してください。"
+  },
+  "err_handle": {
+    "message": "有効な@ユーザー名を入力してください。"
+  },
+  "err_url": {
+    "message": "https://x.com/... のURLを入力してください。"
+  },
+  "break_news": {
+    "message": "速報"
+  },
+  "news_links": {
+    "message": "ニュースリンク"
+  },
+  "viral": {
+    "message": "話題のポスト"
+  },
+  "ai_news": {
+    "message": "AIニュース"
+  },
+  "media_only": {
+    "message": "メディアのみ"
+  },
+  "questions": {
+    "message": "自分への質問"
+  },
+  "search_operators": {
+    "message": "Xの検索演算子を利用できます：from:, to:, @, lang:, min_faves:, min_retweets:, url:domain.com, filter:media, -filter:replies, since:, until:, list:"
+  },
+  "any_language": {
+    "message": "すべての言語"
+  },
+  "language": {
+    "message": "言語"
+  },
+  "advanced_search": {
+    "message": "高度な検索"
+  },
+  "all_words": {
+    "message": "すべてのワード"
+  },
+  "exact_phrase": {
+    "message": "完全一致するフレーズ"
+  },
+  "any_words": {
+    "message": "いずれかのワード"
+  },
+  "none_words": {
+    "message": "除外するワード"
+  },
+  "hashtags": {
+    "message": "ハッシュタグ"
+  },
+  "from_accounts": {
+    "message": "投稿元アカウント"
+  },
+  "to_accounts": {
+    "message": "宛先アカウント"
+  },
+  "mentioning": {
+    "message": "メンション先"
+  },
+  "from_list": {
+    "message": "リストのメンバーから"
+  },
+  "replies": {
+    "message": "返信"
+  },
+  "replies_include": {
+    "message": "返信を含める"
+  },
+  "replies_exclude": {
+    "message": "返信を除外"
+  },
+  "replies_only": {
+    "message": "返信のみ"
+  },
+  "since": {
+    "message": "開始日"
+  },
+  "until": {
+    "message": "終了日"
+  },
+  "news_sites": {
+    "message": "主要ニュースサイトへのリンク（ドメイン一覧）"
+  },
+  "news_filter": {
+    "message": "Xのニュースフィルタ（filter:news、結果なしの場合あり）"
+  },
+  "has_links": {
+    "message": "リンクあり"
+  },
+  "has_media": {
+    "message": "メディアあり"
+  },
+  "verified_accounts": {
+    "message": "認証済みアカウントから"
+  },
+  "include_reposts": {
+    "message": "リポストを含む"
+  },
+  "use_query": {
+    "message": "このクエリを使う"
+  },
+  "empty_query": {
+    "message": "（空）"
+  },
+  "mute_words": {
+    "message": "ミュートワード"
+  },
+  "timer_paused": {
+    "message": "停止中"
+  },
+  "timer_waiting": {
+    "message": "待機中"
+  },
+  "timer_offpage": {
+    "message": "ページ移動中"
+  },
+  "timer_hint": {
+    "message": "次回の自動更新までの時間。"
+  },
+  "timer_paused_hint": {
+    "message": "自動更新は一時停止中です（上部ツールバーで再開）。"
+  },
+  "timer_offpage_hint": {
+    "message": "開始ページから移動したため更新を停止中です。戻るか更新ボタンを押してください。"
+  },
+  "scroll_top": {
+    "message": "先頭へスクロール"
+  },
+  "mark_read_top": {
+    "message": "既読にして先頭へ移動"
+  },
+  "more": {
+    "message": "その他"
+  },
+  "refresh": {
+    "message": "更新"
+  },
+  "edit_column_filters": {
+    "message": "カラムとフィルタを編集"
+  },
+  "reload_column": {
+    "message": "カラムを再読み込み"
+  },
+  "back_column": {
+    "message": "カラムの開始ページに戻る"
+  },
+  "move_left": {
+    "message": "左へ移動"
+  },
+  "move_right": {
+    "message": "右へ移動"
+  },
+  "duplicate": {
+    "message": "複製"
+  },
+  "move_workspace": {
+    "message": "ワークスペースへ移動…"
+  },
+  "open_tab": {
+    "message": "新しいタブで開く"
+  },
+  "copy_link": {
+    "message": "リンクをコピー"
+  },
+  "every_seconds": {
+    "message": "$count$秒ごと",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "every_minutes": {
+    "message": "$count$分ごと",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filters_active": {
+    "message": "フィルタ（$count$件有効）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "timer_next": {
+    "message": "次回 $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "list_id": {
+    "message": "リスト $id$",
+    "placeholders": {
+      "id": {
+        "content": "$1"
+      }
+    }
+  },
+  "community_id": {
+    "message": "コミュニティ $id$",
+    "placeholders": {
+      "id": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_failed": {
+    "message": "インポート失敗：$detail$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "timer_reason_hover": {
+    "message": "カラムにカーソルがある"
+  },
+  "timer_reason_scrolled": {
+    "message": "下へスクロールしている"
+  },
+  "timer_reason_typing": {
+    "message": "入力中"
+  },
+  "timer_reason_dialog": {
+    "message": "ダイアログが開いている"
+  },
+  "timer_reason_offpage": {
+    "message": "開始ページから移動している（戻るを使用）"
+  },
+  "timer_reason_busy": {
+    "message": "カラムを操作中"
+  },
+  "timer_wait_reason": {
+    "message": "待機中：$reason$。5秒ごとに再試行します。",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "search_mode_desc": {
+    "message": "検索 · $mode$",
+    "placeholders": {
+      "mode": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_save_failed": {
+    "message": "変更を保存できませんでした"
+  },
+  "coll_import_file_label": {
+    "message": "コレクションファイルをインポート"
+  },
+  "coll_search_placeholder": {
+    "message": "保存したポスト、@ユーザー名、#タグを検索"
+  },
+  "coll_search_label": {
+    "message": "コレクションを検索"
+  },
+  "coll_import_hint": {
+    "message": "XDeckコレクションからエクスポートしたJSONまたはCSVファイルをインポート"
+  },
+  "coll_import": {
+    "message": "インポート"
+  },
+  "coll_clear": {
+    "message": "すべて削除"
+  },
+  "coll_count": {
+    "message": "$total$件中$shown$件を表示",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "coll_no_match": {
+    "message": "一致する保存済みポストはありません。"
+  },
+  "coll_empty": {
+    "message": "まだ保存されたポストはありません。"
+  },
+  "coll_empty_hint": {
+    "message": "各ポストのアクションバーにあるブックマーク追加ボタンでここに保存できます。"
+  },
+  "coll_show_more": {
+    "message": "さらに$count$件表示（残り$remaining$件）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "remaining": {
+        "content": "$2"
+      }
+    }
+  },
+  "coll_add_tag_placeholder": {
+    "message": "+ タグ"
+  },
+  "coll_add_tag": {
+    "message": "タグを追加"
+  },
+  "coll_max_tags": {
+    "message": "1つのポストに付けられるタグは最大$max$個です",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_note_placeholder": {
+    "message": "メモ"
+  },
+  "coll_from_source": {
+    "message": "$source$より",
+    "placeholders": {
+      "source": {
+        "content": "$1"
+      }
+    }
+  },
+  "media_placeholder": {
+    "message": "[メディア]"
+  },
+  "coll_remove_tag_title": {
+    "message": "#$tag$ を削除",
+    "placeholders": {
+      "tag": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_remove_tag_label": {
+    "message": "タグ $tag$ を削除",
+    "placeholders": {
+      "tag": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_open_reader": {
+    "message": "閲覧ペインで開く"
+  },
+  "coll_copy_markdown": {
+    "message": "Markdownとしてコピー"
+  },
+  "coll_remove_item": {
+    "message": "コレクションから削除"
+  },
+  "coll_nothing_export": {
+    "message": "エクスポートする項目がありません"
+  },
+  "coll_import_too_large": {
+    "message": "ファイルが大きすぎてインポートできません（上限$max$ MB。XDeckの保存容量は10 MBです）",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_empty": {
+    "message": "ファイル内に保存済みポストが見つかりませんでした"
+  },
+  "coll_import_failed": {
+    "message": "インポート失敗"
+  },
+  "coll_import_new": {
+    "message": "新規$count$件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_merged": {
+    "message": "統合$count$件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_same": {
+    "message": "保存済み$count$件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_skipped": {
+    "message": "スキップ$count$件（ポストIDなし）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_cut": {
+    "message": "短縮$count$件（文字数上限超過）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_imported": {
+    "message": "インポート完了：$summary$",
+    "placeholders": {
+      "summary": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_clear_confirm": {
+    "message": "保存済みの$count$件のポストをすべて削除しますか？",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_remove_all": {
+    "message": "すべて削除"
+  },
+  "coll_clear_failed": {
+    "message": "削除できませんでした"
+  },
+  "coll_cleared": {
+    "message": "コレクションを空にしました"
+  },
+  "err_coll_json_read": {
+    "message": "JSONファイルを読み込めませんでした。"
+  },
+  "err_coll_json_list": {
+    "message": "このJSONファイルには保存済みポストの一覧がありません。"
+  },
+  "err_coll_csv_cols": {
+    "message": "このCSVファイルにはid列またはurl列がありません。"
+  },
+  "err_coll_format": {
+    "message": "XDeckコレクションからエクスポートしたJSONまたはCSVファイルを使用してください。"
+  },
+  "err_coll_too_many": {
+    "message": "このファイルには$max$件を超えるポストが含まれています。",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "list_members_placeholder": {
+    "message": "リストのURLまたはID（メンバー対象）"
+  },
+  "help_title": {
+    "message": "ショートカットとヒント"
+  },
+  "help_key_focus": {
+    "message": "カラム1〜9にフォーカス。その後X標準キーが使えます：j / k 次・前、l いいね、r 返信、t リポスト、b ブックマーク、Enter 開く"
+  },
+  "help_key_search": {
+    "message": "Xを検索：Enterで検索カラムを追加（x.comのURLを貼り付けるとそのページを追加）"
+  },
+  "help_key_refresh": {
+    "message": "全カラムを更新"
+  },
+  "help_key_mark_read": {
+    "message": "すべて既読にする"
+  },
+  "help_key_layout": {
+    "message": "レイアウトを切替：カラム・グリッド・タブ"
+  },
+  "help_key_reader": {
+    "message": "閲覧ペインのオン／オフを切替"
+  },
+  "help_key_workspace": {
+    "message": "前／次のワークスペースへ移動"
+  },
+  "help_key_help": {
+    "message": "このヘルプを表示"
+  },
+  "help_key_esc": {
+    "message": "メニュー・パネル・ダイアログを閉じる"
+  },
+  "help_key_open": {
+    "message": "どのタブからでもXDeckを開く（chrome://extensions/shortcuts で変更可）"
+  },
+  "help_tips": {
+    "message": "使い方のヒント"
+  },
+  "help_tip_1": {
+    "message": "各カラムは通常のXログインを使ったライブのx.comページです。ログインを求められた場合は、通常のタブでx.comにログインしてから更新を押してください。"
+  },
+  "help_tip_2": {
+    "message": "カラムのヘッダーをドラッグすると並び替えできます。ヘッダーをダブルクリックすると先頭に戻ります。未読バッジをクリックすると既読になります。"
+  },
+  "help_tip_3": {
+    "message": "各ポストのブックマーク追加ボタンでXDeckコレクションに保存でき、タグ・メモ・Markdown/CSV/JSON出力が使えます。"
+  },
+  "help_tip_4": {
+    "message": "x.comのページやリンクを右クリックすると「XDeckのカラムに追加」できます。任意のサイトでテキストを選択して右クリックすると「XDeckで検索」できます。"
+  },
+  "help_tip_5": {
+    "message": "検索カラムではXの検索演算子が使えます。カラムフィルタ（最小いいね数・メディアのみ・除外ワード）と組み合わせると効率的にニュースを監視できます。"
+  },
+  "help_tip_6": {
+    "message": "カラムで「デスクトップ通知」を有効にすると、デッキを開いている間に条件に一致する新着ポストの通知を受け取れます。"
+  },
+  "refresh_interval_for": {
+    "message": "$column$の更新間隔",
+    "placeholders": {
+      "column": {
+        "content": "$1"
+      }
+    }
+  },
+  "refresh_method_for": {
+    "message": "$column$の更新方法",
+    "placeholders": {
+      "column": {
+        "content": "$1"
+      }
+    }
+  },
+  "refresh_keep": {
+    "message": "各カラムの設定を維持"
+  },
+  "refresh_interval_all": {
+    "message": "全カラムの更新間隔"
+  },
+  "refresh_method_all": {
+    "message": "全カラムの更新方法"
+  },
+  "refresh_dialog_hint": {
+    "message": "各カラムは個別のタイマーで更新され、ヘッダーにカウントダウンが表示されます。カーソルを合わせている間、スクロール中、入力中は待機し、5秒ごとに再試行します。1分未満の間隔は「新着ポストを取得」が最適です。「ページを再読み込み」は毎回Xのページを読み込み直します。"
+  },
+  "refresh_all_in_workspace": {
+    "message": "「$workspace$」内のすべてのカラム",
+    "placeholders": {
+      "workspace": {
+        "content": "$1"
+      }
+    }
+  },
+  "workspace_no_columns_short": {
+    "message": "このワークスペースにはまだカラムがありません。"
+  },
+  "refresh_dialog_title": {
+    "message": "自動更新：$workspace$",
+    "placeholders": {
+      "workspace": {
+        "content": "$1"
+      }
+    }
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "confirm": {
+    "message": "確認"
+  },
+  "copied": {
+    "message": "コピーしました"
+  },
+  "copy_failed": {
+    "message": "コピーに失敗しました"
+  },
+  "reload": {
+    "message": "再読み込み"
+  },
+  "retry": {
+    "message": "再試行"
+  },
+  "undo": {
+    "message": "元に戻す"
+  },
+  "discard": {
+    "message": "破棄"
+  },
+  "name": {
+    "message": "名前"
+  },
+  "create": {
+    "message": "作成"
+  },
+  "rename": {
+    "message": "名前を変更"
+  },
+  "delete": {
+    "message": "削除"
+  },
+  "replace": {
+    "message": "置き換える"
+  },
+  "btn_show": {
+    "message": "表示"
+  },
+  "unknown_error": {
+    "message": "不明なエラー"
+  },
+  "err_no_response": {
+    "message": "拡張機能から応答がありませんでした"
+  },
+  "storage_full": {
+    "message": "XDeckの保存容量（10 MB）がいっぱいです。コレクションをエクスポートしてから不要なポストを削除してください。"
+  },
+  "save_to_collection": {
+    "message": "XDeckコレクションに保存"
+  },
+  "banner_invalidated": {
+    "message": "XDeckが更新または再読み込みされたため、このタブでの変更を保存できません。引き続き使うにはこのタブを再読み込みしてください。"
+  },
+  "save_failed": {
+    "message": "変更を保存できませんでした：$detail$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "col_refused_title": {
+    "message": "Xがこのページをカラム内に表示できませんでした"
+  },
+  "col_refused_hint": {
+    "message": "再試行するか、通常のタブで開いてください。"
+  },
+  "collect_failed": {
+    "message": "ポストを保存できませんでした：$detail$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "alert_new_post_one": {
+    "message": "$column$：新着ポスト$count$件",
+    "placeholders": {
+      "column": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "alert_new_post_many": {
+    "message": "$column$：新着ポスト$count$件",
+    "placeholders": {
+      "column": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "reader_refused": {
+    "message": "Xがそのページをここに表示できませんでした"
+  },
+  "composer_refused": {
+    "message": "Xがここで投稿画面を開けませんでした"
+  },
+  "composer_discard_confirm": {
+    "message": "このポストを破棄しますか？まだ送信されていません。"
+  },
+  "empty_ws_title": {
+    "message": "このワークスペースにはまだカラムがありません"
+  },
+  "empty_ws_desc": {
+    "message": "ホーム、通知、検索、リスト、プロフィールなどを追加できます。各カラムはライブのx.com画面です。"
+  },
+  "empty_add_home": {
+    "message": "ホームを追加"
+  },
+  "empty_add_notifications": {
+    "message": "通知を追加"
+  },
+  "col_aria_label": {
+    "message": "$title$（$total$カラム中$index$番目）",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      },
+      "index": {
+        "content": "$2"
+      },
+      "total": {
+        "content": "$3"
+      }
+    }
+  },
+  "layout_toast": {
+    "message": "レイアウト：$layout$",
+    "placeholders": {
+      "layout": {
+        "content": "$1"
+      }
+    }
+  },
+  "col_removed": {
+    "message": "「$title$」を削除しました",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "col_moved": {
+    "message": "「$workspace$」へ移動しました",
+    "placeholders": {
+      "workspace": {
+        "content": "$1"
+      }
+    }
+  },
+  "workspace_default_name": {
+    "message": "ワークスペース $number$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "rename_workspace": {
+    "message": "ワークスペース名を変更"
+  },
+  "workspace_copy_name": {
+    "message": "$name$ のコピー",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "keep_one_workspace": {
+    "message": "ワークスペースは最低1つ残してください"
+  },
+  "delete_ws_confirm": {
+    "message": "ワークスペース「$name$」と$count$個のカラムを削除しますか？",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "auto_refresh_menu": {
+    "message": "自動更新…"
+  },
+  "delete_workspace": {
+    "message": "ワークスペースを削除"
+  },
+  "refresh_paused_toast": {
+    "message": "全カラムの自動更新を一時停止しました"
+  },
+  "refresh_resumed_toast": {
+    "message": "自動更新を再開しました"
+  },
+  "refresh_set_toast": {
+    "message": "自動更新を設定しました（$total$カラム中$active$件有効）",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "refreshing_columns": {
+    "message": "カラムを更新中"
+  },
+  "reader_on_toast": {
+    "message": "閲覧ペインをオンにしました（クリックしたポストを右側に表示）"
+  },
+  "reader_off_toast": {
+    "message": "閲覧ペインをオフにしました"
+  },
+  "err_no_workspaces": {
+    "message": "このファイルにはワークスペースが見つかりませんでした。"
+  },
+  "import_ws_confirm": {
+    "message": "現在の$replacing$を、ファイル内の$workspaces$個（計$columns$）で置き換えますか？",
+    "placeholders": {
+      "replacing": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      },
+      "columns": {
+        "content": "$3"
+      }
+    }
+  },
+  "import_ws_settings": {
+    "message": "次の設定も変更されます：$list$。",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_dropped": {
+    "message": "上限超過のためインポートされなかった項目：$list$。",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_undo_hint": {
+    "message": "この操作は直後に元に戻せます。"
+  },
+  "import_ws_done_one": {
+    "message": "$count$個のワークスペースをインポートしました",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_done_many": {
+    "message": "$count$個のワークスペースをインポートしました",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_undone": {
+    "message": "インポートを元に戻しました"
+  },
+  "inbox_invalid_url": {
+    "message": "そのリンクはXDeckで表示できるx.comページではありません"
+  },
+  "banner_superseded": {
+    "message": "XDeckが別のタブで開かれているため、このタブは一時停止しています（2つのデッキが互いに上書きするのを防ぐため）。別のタブを閉じると自動で再開します。"
+  },
+  "use_this_tab": {
+    "message": "このタブを使う"
+  },
+  "banner_register_failed": {
+    "message": "XDeckがこのタブの準備をできなかったため、カラムに「x.comで接続が拒否されました」と表示される場合があります。タブを再読み込みし、解決しない場合は chrome://extensions からXDeckを再読み込みしてください。"
+  },
+  "welcome_toast": {
+    "message": "XDeckへようこそ。カラムでログインを求められた場合は、通常のタブで一度x.comにログインしてください。? キーでショートカット一覧を開けます。"
+  },
+  "count_workspace_one": {
+    "message": "ワークスペース$count$個",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "count_workspace_many": {
+    "message": "ワークスペース$count$個",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "count_column_one": {
+    "message": "$count$カラム",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "count_column_many": {
+    "message": "$count$カラム",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_notify_one": {
+    "message": "$count$個のカラムがデスクトップ通知を送信します。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_notify_many": {
+    "message": "$count$個のカラムがデスクトップ通知を送信します。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_regex_one": {
+    "message": "$count$個のフィルタが正規表現を使用します。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_regex_many": {
+    "message": "$count$個のフィルタが正規表現を使用します。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_dropped_notify_one": {
+    "message": "$count$カラムの通知",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_dropped_notify_many": {
+    "message": "$count$カラムの通知",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}

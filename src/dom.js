@@ -117,7 +117,7 @@ export function openDialog({ title, body, actions = [], wide = false, onClose })
   dlg.setAttribute('aria-labelledby', titleId);
   const head = h('header', { class: 'dlg-head' },
     h('h2', { id: titleId }, title),
-    iconButton('close', 'Close', () => close()));
+    iconButton('close', chrome.i18n.getMessage('close'), () => close()));
   const foot = actions.length
     ? h('footer', { class: 'dlg-foot' }, actions.map((a) => h('button', {
       type: 'button',
@@ -143,14 +143,14 @@ export function openDialog({ title, body, actions = [], wide = false, onClose })
   return { dlg, close };
 }
 
-export function confirmDialog(message, { okLabel = 'OK', danger = false } = {}) {
+export function confirmDialog(message, { okLabel = chrome.i18n.getMessage('ok'), danger = false } = {}) {
   return new Promise((resolve) => {
     let result = false;
     openDialog({
-      title: 'Confirm',
+      title: chrome.i18n.getMessage('confirm'),
       body: h('p', null, message),
       actions: [
-        { label: 'Cancel' },
+        { label: chrome.i18n.getMessage('cancel') },
         { label: okLabel, primary: !danger, danger, onClick: () => { result = true; } },
       ],
       onClose: () => resolve(result),
@@ -158,7 +158,7 @@ export function confirmDialog(message, { okLabel = 'OK', danger = false } = {}) 
   });
 }
 
-export function promptDialog(title, value = '', { label = '', okLabel = 'Save' } = {}) {
+export function promptDialog(title, value = '', { label = '', okLabel = chrome.i18n.getMessage('save') } = {}) {
   return new Promise((resolve) => {
     let result = null;
     const input = h('input', { type: 'text', class: 'input', value, 'aria-label': label || title });
@@ -166,7 +166,7 @@ export function promptDialog(title, value = '', { label = '', okLabel = 'Save' }
       title,
       body: h('label', { class: 'field' }, label ? h('span', null, label) : null, input),
       actions: [
-        { label: 'Cancel' },
+        { label: chrome.i18n.getMessage('cancel') },
         { label: okLabel, primary: true, onClick: () => { result = input.value.trim(); } },
       ],
       onClose: () => resolve(result),
@@ -303,5 +303,5 @@ export function downloadText(filename, text, mime = 'text/plain') {
 }
 
 export async function copyText(text) {
-  try { await navigator.clipboard.writeText(text); toast('Copied'); } catch { toast('Copy failed'); }
+  try { await navigator.clipboard.writeText(text); toast(chrome.i18n.getMessage('copied')); } catch { toast(chrome.i18n.getMessage('copy_failed')); }
 }

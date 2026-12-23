@@ -1,0 +1,1540 @@
+{
+  "ui_language": {
+    "message": "de"
+  },
+  "extension_description": {
+    "message": "Mehrspaltiges Deck für X: Live-Spalten, Layouts, Filter, Stichwortalarme, Sammlungen und aufgeräumter Lesemodus."
+  },
+  "open_xdeck": {
+    "message": "XDeck öffnen"
+  },
+  "menu_add_page": {
+    "message": "Diese Seite als XDeck-Spalte hinzufügen"
+  },
+  "menu_add_link": {
+    "message": "Link als XDeck-Spalte hinzufügen"
+  },
+  "menu_search": {
+    "message": "In XDeck nach „%s“ auf X suchen"
+  },
+  "reading_pane": {
+    "message": "Lesebereich"
+  },
+  "new_post": {
+    "message": "Neuer Beitrag"
+  },
+  "collections": {
+    "message": "Sammlungen"
+  },
+  "startup_error": {
+    "message": "XDeck konnte nicht gestartet werden: $detail$. Lade die Seite oder die Erweiterung neu.",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "rail_new_post": {
+    "message": "Neuer Beitrag (Alt+N)"
+  },
+  "rail_add_column": {
+    "message": "Spalte hinzufügen (Alt+A)"
+  },
+  "rail_search": {
+    "message": "X durchsuchen (Alt+S)"
+  },
+  "rail_collections": {
+    "message": "Sammlungen (Alt+C)"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "shortcuts_help": {
+    "message": "Tastenkürzel und Hilfe (?)"
+  },
+  "workspaces": {
+    "message": "Arbeitsbereiche"
+  },
+  "workspace_tab_hint": {
+    "message": "Klick zum Wechseln, Doppelklick zum Umbenennen, Rechtsklick für weitere Optionen"
+  },
+  "new_workspace": {
+    "message": "Neuer Arbeitsbereich"
+  },
+  "quick_search_placeholder": {
+    "message": "X durchsuchen (Enter fügt Spalte hinzu)"
+  },
+  "quick_search_label": {
+    "message": "X durchsuchen und Spalte hinzufügen"
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "layout_columns": {
+    "message": "Spalten"
+  },
+  "layout_grid": {
+    "message": "Raster"
+  },
+  "layout_tabs": {
+    "message": "Tabs"
+  },
+  "layout_hint": {
+    "message": "Layout: $layout$ (Alt+L zum Wechseln)",
+    "placeholders": {
+      "layout": {
+        "content": "$1"
+      }
+    }
+  },
+  "grid_rows": {
+    "message": "Rasterzeilen"
+  },
+  "row_one": {
+    "message": "$count$ Zeile",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "row_many": {
+    "message": "$count$ Zeilen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "auto_row_one": {
+    "message": "Auto ($count$ Zeile)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "auto_row_many": {
+    "message": "Auto ($count$ Zeilen)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reading_on": {
+    "message": "Lesebereich: an (Alt+P)"
+  },
+  "reading_off": {
+    "message": "Lesebereich: aus (Alt+P)"
+  },
+  "auto_refresh_settings": {
+    "message": "Automatische Aktualisierung für diesen Arbeitsbereich einstellen"
+  },
+  "resume_refresh": {
+    "message": "Automatische Aktualisierung fortsetzen"
+  },
+  "pause_refresh": {
+    "message": "Automatische Aktualisierung aller Spalten pausieren"
+  },
+  "mark_all_read": {
+    "message": "Alles als gelesen markieren (Alt+M)"
+  },
+  "refresh_all": {
+    "message": "Alle Spalten aktualisieren (Alt+R)"
+  },
+  "loading": {
+    "message": "Wird geladen"
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "close_reading_pane": {
+    "message": "Lesebereich schließen"
+  },
+  "back": {
+    "message": "Zurück"
+  },
+  "open_new_tab": {
+    "message": "In neuem Tab öffnen"
+  },
+  "resize_hint": {
+    "message": "Zum Ändern der Größe ziehen"
+  },
+  "add_column": {
+    "message": "Spalte hinzufügen"
+  },
+  "edit_column": {
+    "message": "Spalte bearbeiten"
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "save": {
+    "message": "Speichern"
+  },
+  "done": {
+    "message": "Fertig"
+  },
+  "remove_column": {
+    "message": "Spalte entfernen"
+  },
+  "appearance": {
+    "message": "Darstellung"
+  },
+  "deck_theme": {
+    "message": "Deck-Design"
+  },
+  "default_column_width": {
+    "message": "Standardspaltenbreite"
+  },
+  "theme_dark": {
+    "message": "Dunkel (Schwarz)"
+  },
+  "theme_dim": {
+    "message": "Gedimmt"
+  },
+  "theme_light": {
+    "message": "Hell"
+  },
+  "accent_color": {
+    "message": "Akzentfarbe"
+  },
+  "blue": {
+    "message": "Blau"
+  },
+  "violet": {
+    "message": "Violett"
+  },
+  "purple": {
+    "message": "Lila"
+  },
+  "pink": {
+    "message": "Pink"
+  },
+  "orange": {
+    "message": "Orange"
+  },
+  "green": {
+    "message": "Grün"
+  },
+  "yellow": {
+    "message": "Gelb"
+  },
+  "column_display_hint": {
+    "message": "Spalten folgen den Anzeigeeinstellungen von X (Einstellungen > Barrierefreiheit, Anzeige und Sprachen > Anzeige). Mit Cmd/Ctrl + und - änderst du den Zoom des Decks."
+  },
+  "default_refresh": {
+    "message": "Standardintervall für neue Spalten"
+  },
+  "pause_hover": {
+    "message": "Auto-Aktualisierung beim Überfahren einer Spalte pausieren"
+  },
+  "open_in_reader": {
+    "message": "Beiträge im Lesebereich öffnen (Alt+P)"
+  },
+  "show_unread": {
+    "message": "Ungelesene Beiträge zählen"
+  },
+  "lazy_load": {
+    "message": "Spalten erst im sichtbaren Bereich laden (spart Speicher)"
+  },
+  "keep_alive": {
+    "message": "Andere Arbeitsbereiche im Hintergrund aktiv halten (mehr Speicher)"
+  },
+  "hide_promoted": {
+    "message": "Werbebeiträge ausblenden"
+  },
+  "hide_suggestions": {
+    "message": "„Wem folgen“ und Vorschläge ausblenden"
+  },
+  "hide_views": {
+    "message": "Aufrufzahlen ausblenden"
+  },
+  "hide_composer": {
+    "message": "Beitragseditor auf der Startseite ausblenden"
+  },
+  "hide_top_tabs": {
+    "message": "„Für dich“/„Folge ich“ auf der Startseite ausblenden"
+  },
+  "hide_trends": {
+    "message": "Trendmodule ausblenden"
+  },
+  "hide_premium": {
+    "message": "Premium-Werbung ausblenden"
+  },
+  "hide_grok": {
+    "message": "Grok-Schaltflächen ausblenden"
+  },
+  "show_filtered": {
+    "message": "Gefilterte Beiträge abgeblendet mit Begründung anzeigen"
+  },
+  "clean_regular": {
+    "message": "Clean X, stumme Wörter und Sammlungsschaltfläche auch auf normale x.com-Tabs anwenden"
+  },
+  "global_mute": {
+    "message": "Globale stumme Wörter"
+  },
+  "mute_placeholder": {
+    "message": "In allen Spalten ausgeblendet. Kommas oder Zeilenumbrüche; /Regex/ erlaubt."
+  },
+  "regex_hint": {
+    "message": "/Regex/ muss kurz und einfach sein: keine wiederholten Gruppen mit Wiederholung oder Alternation, keine Rückreferenzen, höchstens zwei Wiederholungen (* + {n,}). Unsichere Muster werden abgelehnt."
+  },
+  "data": {
+    "message": "Daten"
+  },
+  "export_workspaces": {
+    "message": " Arbeitsbereiche exportieren"
+  },
+  "import_workspaces": {
+    "message": " Arbeitsbereiche importieren"
+  },
+  "reset_defaults": {
+    "message": "Standards wiederherstellen"
+  },
+  "export_hint": {
+    "message": "Export speichert Arbeitsbereiche, Spalten, Filter und Einstellungen als JSON. Sammlungen werden im Sammlungsbereich exportiert."
+  },
+  "reset_confirm": {
+    "message": "Alle Einstellungen und Arbeitsbereiche zurücksetzen? Sammlungen bleiben erhalten."
+  },
+  "reset": {
+    "message": "Zurücksetzen"
+  },
+  "file_too_large": {
+    "message": "die Datei ist größer als 1 MB."
+  },
+  "invalid_json": {
+    "message": "die Datei ist kein gültiges JSON."
+  },
+  "width_narrow": {
+    "message": "Schmal"
+  },
+  "width_medium": {
+    "message": "Mittel"
+  },
+  "width_wide": {
+    "message": "Breit"
+  },
+  "width_extra": {
+    "message": "Extra breit"
+  },
+  "refresh_off": {
+    "message": "Aus"
+  },
+  "refresh_minute": {
+    "message": "Jede Minute"
+  },
+  "refresh_hour": {
+    "message": "Jede Stunde"
+  },
+  "refresh_soft": {
+    "message": "Neue Beiträge laden (leicht)"
+  },
+  "refresh_reload": {
+    "message": "Seite neu laden (aufwendiger)"
+  },
+  "home": {
+    "message": "Startseite"
+  },
+  "notifications": {
+    "message": "Mitteilungen"
+  },
+  "search": {
+    "message": "Suche"
+  },
+  "list": {
+    "message": "Liste"
+  },
+  "profile": {
+    "message": "Profil"
+  },
+  "bookmarks": {
+    "message": "Lesezeichen"
+  },
+  "explore": {
+    "message": "Entdecken"
+  },
+  "messages": {
+    "message": "Nachrichten"
+  },
+  "community": {
+    "message": "Community"
+  },
+  "likes": {
+    "message": "Gefällt mir"
+  },
+  "custom_url": {
+    "message": "Benutzerdefinierte URL"
+  },
+  "home_desc": {
+    "message": "Folge ich (chronologisch) oder Für dich."
+  },
+  "notifications_desc": {
+    "message": "Alle, verifiziert oder nur Erwähnungen."
+  },
+  "search_desc": {
+    "message": "Stichwörter, Suchoperatoren und Nachrichtenbeobachtung."
+  },
+  "list_desc": {
+    "message": "Beliebige X-Liste per URL oder ID."
+  },
+  "profile_desc": {
+    "message": "Beiträge, Antworten oder Medien eines Kontos."
+  },
+  "bookmarks_desc": {
+    "message": "Auf X gespeicherte Beiträge."
+  },
+  "explore_desc": {
+    "message": "Trends, Nachrichten, Sport, Unterhaltung."
+  },
+  "messages_desc": {
+    "message": "Direktnachrichten."
+  },
+  "community_desc": {
+    "message": "Eine Community per URL oder ID."
+  },
+  "likes_desc": {
+    "message": "Beiträge, die dir gefallen."
+  },
+  "grok_desc": {
+    "message": "Der Grok-Assistent."
+  },
+  "custom_desc": {
+    "message": "Beliebige x.com-Seite."
+  },
+  "following": {
+    "message": "Folge ich"
+  },
+  "for_you": {
+    "message": "Für dich"
+  },
+  "following_chrono": {
+    "message": "Folge ich (chronologisch)"
+  },
+  "for_you_algo": {
+    "message": "Für dich (algorithmisch)"
+  },
+  "all": {
+    "message": "Alle"
+  },
+  "verified": {
+    "message": "Verifiziert"
+  },
+  "mentions": {
+    "message": "Erwähnungen"
+  },
+  "latest": {
+    "message": "Neueste"
+  },
+  "top": {
+    "message": "Top"
+  },
+  "media": {
+    "message": "Medien"
+  },
+  "people": {
+    "message": "Personen"
+  },
+  "trending": {
+    "message": "Trends"
+  },
+  "news": {
+    "message": "Nachrichten"
+  },
+  "sports": {
+    "message": "Sport"
+  },
+  "entertainment": {
+    "message": "Unterhaltung"
+  },
+  "posts": {
+    "message": "Beiträge"
+  },
+  "posts_replies": {
+    "message": "Beiträge und Antworten"
+  },
+  "timeline": {
+    "message": "Timeline"
+  },
+  "timeline_hint": {
+    "message": "XDeck wechselt beim Laden zu diesem Tab."
+  },
+  "show": {
+    "message": "Anzeigen"
+  },
+  "query": {
+    "message": "Suchanfrage"
+  },
+  "results": {
+    "message": "Ergebnisse"
+  },
+  "presets": {
+    "message": "Vorlagen"
+  },
+  "list_url": {
+    "message": "Listen-URL oder ID"
+  },
+  "community_url": {
+    "message": "Community-URL oder ID"
+  },
+  "account": {
+    "message": "Konto"
+  },
+  "own_likes": {
+    "message": "X zeigt nur die eigenen Likes."
+  },
+  "tab": {
+    "message": "Tab"
+  },
+  "custom_hint": {
+    "message": "Beliebige x.com-Seite: Thread, Space, Thema, Hashtag-Suche …"
+  },
+  "no_options": {
+    "message": "Für diese Spalte sind keine Optionen nötig."
+  },
+  "automatic": {
+    "message": "Automatisch"
+  },
+  "display": {
+    "message": "Anzeige"
+  },
+  "title": {
+    "message": "Titel"
+  },
+  "width": {
+    "message": "Breite"
+  },
+  "auto_refresh": {
+    "message": "Auto-Aktualisierung"
+  },
+  "refresh_method": {
+    "message": "Aktualisierungsmethode"
+  },
+  "refresh_wait_hint": {
+    "message": "Wartet beim Überfahren, Scrollen oder Tippen; versucht es alle 5 Sekunden erneut."
+  },
+  "desktop_alert": {
+    "message": "Desktop-Benachrichtigung für neue Beiträge in dieser Spalte"
+  },
+  "alert_hint": {
+    "message": "Hinweise und Ungelesen-Zähler funktionieren bei geöffnetem XDeck-Tab."
+  },
+  "filters": {
+    "message": "Filter"
+  },
+  "must_include": {
+    "message": "Muss enthalten"
+  },
+  "exclude_words": {
+    "message": "Wörter ausschließen"
+  },
+  "include_hint": {
+    "message": "Nur Beiträge mit einem dieser Begriffe anzeigen. Kommas oder Zeilenumbrüche; /Regex/ erlaubt."
+  },
+  "exclude_hint": {
+    "message": "Beiträge mit einem dieser Begriffe ausblenden."
+  },
+  "exclude_accounts": {
+    "message": "Konten ausschließen"
+  },
+  "languages": {
+    "message": "Sprachen"
+  },
+  "language_codes": {
+    "message": "Codes wie en, es, pt"
+  },
+  "only_media": {
+    "message": "Nur Beiträge mit Medien"
+  },
+  "only_links": {
+    "message": "Nur Beiträge mit Links"
+  },
+  "hide_replies": {
+    "message": "Antworten ausblenden"
+  },
+  "hide_reposts": {
+    "message": "Reposts ausblenden"
+  },
+  "hide_quotes": {
+    "message": "Zitierte Beiträge ausblenden"
+  },
+  "only_verified": {
+    "message": "Nur verifizierte Konten"
+  },
+  "hide_verified": {
+    "message": "Verifizierte Konten ausblenden"
+  },
+  "dedupe": {
+    "message": "Beiträge ausblenden, die schon in anderer Spalte stehen"
+  },
+  "min_likes": {
+    "message": "Min. Likes"
+  },
+  "min_reposts": {
+    "message": "Min. Reposts"
+  },
+  "min_replies": {
+    "message": "Min. Antworten"
+  },
+  "filters_hint": {
+    "message": "Filter wirken beim Erscheinen von Beiträgen. Globale stumme Wörter stehen in den Einstellungen."
+  },
+  "source": {
+    "message": "Quelle"
+  },
+  "column_type": {
+    "message": "Spaltentyp"
+  },
+  "err_query": {
+    "message": "Gib eine Suchanfrage ein."
+  },
+  "err_list": {
+    "message": "Gib eine Listen-URL oder numerische ID ein."
+  },
+  "err_community": {
+    "message": "Gib eine Community-URL oder numerische ID ein."
+  },
+  "err_handle": {
+    "message": "Gib einen gültigen @Benutzernamen ein."
+  },
+  "err_url": {
+    "message": "Gib eine https://x.com/...-URL ein."
+  },
+  "break_news": {
+    "message": "Eilmeldungen"
+  },
+  "news_links": {
+    "message": "Nachrichtenlinks"
+  },
+  "viral": {
+    "message": "Aktuell viral"
+  },
+  "ai_news": {
+    "message": "KI-Nachrichten"
+  },
+  "media_only": {
+    "message": "Nur Medien"
+  },
+  "questions": {
+    "message": "Fragen an mich"
+  },
+  "search_operators": {
+    "message": "X-Suchoperatoren: from:, to:, @, lang:, min_faves:, min_retweets:, url:domain.com, filter:media, -filter:replies, since:, until:, list:"
+  },
+  "any_language": {
+    "message": "Alle Sprachen"
+  },
+  "language": {
+    "message": "Sprache"
+  },
+  "advanced_search": {
+    "message": "Erweiterte Suche"
+  },
+  "all_words": {
+    "message": "Alle diese Wörter"
+  },
+  "exact_phrase": {
+    "message": "Genau dieser Ausdruck"
+  },
+  "any_words": {
+    "message": "Eines dieser Wörter"
+  },
+  "none_words": {
+    "message": "Keines dieser Wörter"
+  },
+  "hashtags": {
+    "message": "Hashtags"
+  },
+  "from_accounts": {
+    "message": "Von Konten"
+  },
+  "to_accounts": {
+    "message": "An Konten"
+  },
+  "mentioning": {
+    "message": "Erwähnungen"
+  },
+  "from_list": {
+    "message": "Von Listenmitgliedern"
+  },
+  "replies": {
+    "message": "Antworten"
+  },
+  "replies_include": {
+    "message": "Antworten einschließen"
+  },
+  "replies_exclude": {
+    "message": "Antworten ausschließen"
+  },
+  "replies_only": {
+    "message": "Nur Antworten"
+  },
+  "since": {
+    "message": "Seit"
+  },
+  "until": {
+    "message": "Bis"
+  },
+  "news_sites": {
+    "message": "Links zu großen Nachrichtenseiten (Domainliste)"
+  },
+  "news_filter": {
+    "message": "X-Nachrichtenfilter (filter:news, evtl. ohne Ergebnisse)"
+  },
+  "has_links": {
+    "message": "Mit Links"
+  },
+  "has_media": {
+    "message": "Mit Medien"
+  },
+  "verified_accounts": {
+    "message": "Von verifizierten Konten"
+  },
+  "include_reposts": {
+    "message": "Reposts einschließen"
+  },
+  "use_query": {
+    "message": "Diese Suche verwenden"
+  },
+  "empty_query": {
+    "message": "(leer)"
+  },
+  "mute_words": {
+    "message": "Stumme Wörter"
+  },
+  "timer_paused": {
+    "message": "pausiert"
+  },
+  "timer_waiting": {
+    "message": "wartet"
+  },
+  "timer_offpage": {
+    "message": "andere Seite"
+  },
+  "timer_hint": {
+    "message": "Zeit bis zur nächsten Aktualisierung."
+  },
+  "timer_paused_hint": {
+    "message": "Auto-Aktualisierung pausiert (Schaltfläche oben)."
+  },
+  "timer_offpage_hint": {
+    "message": "Keine Aktualisierung: Spalte nicht auf Startseite. Zurück oder Aktualisieren nutzen."
+  },
+  "scroll_top": {
+    "message": "Nach oben scrollen"
+  },
+  "mark_read_top": {
+    "message": "Als gelesen markieren und nach oben"
+  },
+  "more": {
+    "message": "Mehr"
+  },
+  "refresh": {
+    "message": "Aktualisieren"
+  },
+  "edit_column_filters": {
+    "message": "Spalte und Filter bearbeiten"
+  },
+  "reload_column": {
+    "message": "Spalte neu laden"
+  },
+  "back_column": {
+    "message": "Zurück zum Spaltenanfang"
+  },
+  "move_left": {
+    "message": "Nach links verschieben"
+  },
+  "move_right": {
+    "message": "Nach rechts verschieben"
+  },
+  "duplicate": {
+    "message": "Duplizieren"
+  },
+  "move_workspace": {
+    "message": "In Arbeitsbereich verschieben…"
+  },
+  "open_tab": {
+    "message": "In neuem Tab öffnen"
+  },
+  "copy_link": {
+    "message": "Link kopieren"
+  },
+  "every_seconds": {
+    "message": "Alle $count$ s",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "every_minutes": {
+    "message": "Alle $count$ Min.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "filters_active": {
+    "message": "Filter ($count$ aktiv)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "timer_next": {
+    "message": "nächste $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "list_id": {
+    "message": "Liste $id$",
+    "placeholders": {
+      "id": {
+        "content": "$1"
+      }
+    }
+  },
+  "community_id": {
+    "message": "Community $id$",
+    "placeholders": {
+      "id": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_failed": {
+    "message": "Import fehlgeschlagen: $detail$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "timer_reason_hover": {
+    "message": "der Mauszeiger ist über der Spalte"
+  },
+  "timer_reason_scrolled": {
+    "message": "die Spalte ist nach unten gescrollt"
+  },
+  "timer_reason_typing": {
+    "message": "du tippst gerade"
+  },
+  "timer_reason_dialog": {
+    "message": "ein Dialog ist geöffnet"
+  },
+  "timer_reason_offpage": {
+    "message": "nicht mehr auf der Startseite (Zurück nutzen)"
+  },
+  "timer_reason_busy": {
+    "message": "die Spalte ist beschäftigt"
+  },
+  "timer_wait_reason": {
+    "message": "Wartet: $reason$. Neuer Versuch alle 5 Sekunden.",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "search_mode_desc": {
+    "message": "Suche · $mode$",
+    "placeholders": {
+      "mode": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_save_failed": {
+    "message": "Änderung konnte nicht gespeichert werden"
+  },
+  "coll_import_file_label": {
+    "message": "Sammlungsdatei importieren"
+  },
+  "coll_search_placeholder": {
+    "message": "Gespeicherte Beiträge, @Handles, #Tags suchen"
+  },
+  "coll_search_label": {
+    "message": "Sammlungen durchsuchen"
+  },
+  "coll_import_hint": {
+    "message": "Eine aus XDeck-Sammlungen exportierte JSON- oder CSV-Datei importieren"
+  },
+  "coll_import": {
+    "message": "Importieren"
+  },
+  "coll_clear": {
+    "message": "Leeren"
+  },
+  "coll_count": {
+    "message": "$shown$ von $total$ gespeichert",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "coll_no_match": {
+    "message": "Keine gespeicherten Beiträge gefunden."
+  },
+  "coll_empty": {
+    "message": "Noch nichts gespeichert."
+  },
+  "coll_empty_hint": {
+    "message": "Nutze die Lesezeichen-Plus-Schaltfläche in der Aktionsleiste eines Beitrags, um ihn hier zu speichern."
+  },
+  "coll_show_more": {
+    "message": "$count$ weitere anzeigen ($remaining$ ausgeblendet)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "remaining": {
+        "content": "$2"
+      }
+    }
+  },
+  "coll_add_tag_placeholder": {
+    "message": "+ Tag"
+  },
+  "coll_add_tag": {
+    "message": "Tag hinzufügen"
+  },
+  "coll_max_tags": {
+    "message": "Ein Beitrag kann höchstens $max$ Tags haben",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_note_placeholder": {
+    "message": "Notiz"
+  },
+  "coll_from_source": {
+    "message": "aus $source$",
+    "placeholders": {
+      "source": {
+        "content": "$1"
+      }
+    }
+  },
+  "media_placeholder": {
+    "message": "[Medien]"
+  },
+  "coll_remove_tag_title": {
+    "message": "#$tag$ entfernen",
+    "placeholders": {
+      "tag": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_remove_tag_label": {
+    "message": "Tag $tag$ entfernen",
+    "placeholders": {
+      "tag": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_open_reader": {
+    "message": "Im Lesebereich öffnen"
+  },
+  "coll_copy_markdown": {
+    "message": "Als Markdown kopieren"
+  },
+  "coll_remove_item": {
+    "message": "Aus Sammlung entfernen"
+  },
+  "coll_nothing_export": {
+    "message": "Nichts zu exportieren"
+  },
+  "coll_import_too_large": {
+    "message": "Diese Datei ist zu groß zum Importieren (maximal $max$ MB; der XDeck-Speicher fasst 10 MB)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_empty": {
+    "message": "Keine gespeicherten Beiträge in dieser Datei gefunden"
+  },
+  "coll_import_failed": {
+    "message": "Import fehlgeschlagen"
+  },
+  "coll_import_new": {
+    "message": "$count$ neu",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_merged": {
+    "message": "$count$ zusammengeführt",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_same": {
+    "message": "$count$ bereits gespeichert",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_skipped": {
+    "message": "$count$ übersprungen (keine Beitrags-ID)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_cut": {
+    "message": "$count$ gekürzt (über den Längenbegrenzungen)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_imported": {
+    "message": "Importiert: $summary$",
+    "placeholders": {
+      "summary": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_clear_confirm": {
+    "message": "Alle $count$ gespeicherten Beiträge entfernen?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_remove_all": {
+    "message": "Alle entfernen"
+  },
+  "coll_clear_failed": {
+    "message": "Konnte nicht geleert werden"
+  },
+  "coll_cleared": {
+    "message": "Sammlung geleert"
+  },
+  "err_coll_json_read": {
+    "message": "Diese JSON-Datei konnte nicht gelesen werden."
+  },
+  "err_coll_json_list": {
+    "message": "Diese JSON-Datei enthält keine Liste gespeicherter Beiträge."
+  },
+  "err_coll_csv_cols": {
+    "message": "Diese CSV-Datei hat keine id- oder url-Spalte."
+  },
+  "err_coll_format": {
+    "message": "Verwende eine aus XDeck-Sammlungen exportierte JSON- oder CSV-Datei."
+  },
+  "err_coll_too_many": {
+    "message": "Diese Datei enthält mehr als $max$ Beiträge.",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "list_members_placeholder": {
+    "message": "Listen-URL oder ID (Mitglieder)"
+  },
+  "help_title": {
+    "message": "Tastenkürzel und Tipps"
+  },
+  "help_key_focus": {
+    "message": "Spalte 1 bis 9 fokussieren. Danach funktionieren die X-Tasten darin: j / k weiter / zurück, l Gefällt mir, r Antworten, t Repost, b Lesezeichen, Enter öffnen"
+  },
+  "help_key_search": {
+    "message": "X durchsuchen: Enter fügt eine Suchspalte hinzu (x.com-URL einfügen, um die Seite hinzuzufügen)"
+  },
+  "help_key_refresh": {
+    "message": "Alle Spalten aktualisieren"
+  },
+  "help_key_mark_read": {
+    "message": "Alle als gelesen markieren"
+  },
+  "help_key_layout": {
+    "message": "Layout wechseln: Spalten, Raster, Tabs"
+  },
+  "help_key_reader": {
+    "message": "Lesebereich umschalten"
+  },
+  "help_key_workspace": {
+    "message": "Vorheriger / nächster Arbeitsbereich"
+  },
+  "help_key_help": {
+    "message": "Diese Hilfe"
+  },
+  "help_key_esc": {
+    "message": "Menüs, Bereiche und Dialoge schließen"
+  },
+  "help_key_open": {
+    "message": "XDeck aus jedem Tab öffnen (änderbar unter chrome://extensions/shortcuts)"
+  },
+  "help_tips": {
+    "message": "Tipps"
+  },
+  "help_tip_1": {
+    "message": "Spalten sind Live-Seiten von x.com mit deiner normalen X-Anmeldung. Wenn eine Spalte zur Anmeldung auffordert, melde dich einmal in einem normalen Tab bei x.com an und klicke auf Aktualisieren."
+  },
+  "help_tip_2": {
+    "message": "Ziehe eine Spaltenüberschrift zum Umsortieren. Doppelklicke auf eine Überschrift, um nach oben zu scrollen. Das Ungelesen-Abzeichen markiert die Spalte als gelesen."
+  },
+  "help_tip_3": {
+    "message": "Die Lesezeichen-Plus-Schaltfläche an jedem Beitrag speichert ihn in den XDeck-Sammlungen – mit Tags, Notizen und Markdown/CSV/JSON-Export."
+  },
+  "help_tip_4": {
+    "message": "Rechtsklick auf eine x.com-Seite oder einen Link: „Als XDeck-Spalte hinzufügen“. Text auf einer beliebigen Seite markieren: „In XDeck auf X suchen“."
+  },
+  "help_tip_5": {
+    "message": "Suchspalten unterstützen X-Suchoperatoren. Kombiniere sie mit Spaltenfiltern (Mindest-Likes, nur Medien, Wörter ausschließen) für gezieltes News-Monitoring."
+  },
+  "help_tip_6": {
+    "message": "Aktiviere „Desktop-Benachrichtigung“ in einer Spalte, um Benachrichtigungen für neue passende Beiträge zu erhalten, solange das Deck geöffnet ist."
+  },
+  "refresh_interval_for": {
+    "message": "Intervall für $column$",
+    "placeholders": {
+      "column": {
+        "content": "$1"
+      }
+    }
+  },
+  "refresh_method_for": {
+    "message": "Methode für $column$",
+    "placeholders": {
+      "column": {
+        "content": "$1"
+      }
+    }
+  },
+  "refresh_keep": {
+    "message": "Jede Spalte unverändert lassen"
+  },
+  "refresh_interval_all": {
+    "message": "Intervall für alle Spalten"
+  },
+  "refresh_method_all": {
+    "message": "Methode für alle Spalten"
+  },
+  "refresh_dialog_hint": {
+    "message": "Jede Spalte wird nach ihrem eigenen Timer aktualisiert; der Countdown erscheint in der Kopfzeile. Eine Aktualisierung wartet, während du mit der Maus darüber fährst, scrollst oder tippst, und versucht es alle 5 Sekunden erneut. Intervalle unter einer Minute funktionieren am besten mit „Neue Beiträge laden“; „Seite neu laden“ lädt die X-Seite jedes Mal komplett."
+  },
+  "refresh_all_in_workspace": {
+    "message": "Alle Spalten in „$workspace$“",
+    "placeholders": {
+      "workspace": {
+        "content": "$1"
+      }
+    }
+  },
+  "workspace_no_columns_short": {
+    "message": "Dieser Arbeitsbereich hat noch keine Spalten."
+  },
+  "refresh_dialog_title": {
+    "message": "Automatische Aktualisierung: $workspace$",
+    "placeholders": {
+      "workspace": {
+        "content": "$1"
+      }
+    }
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "confirm": {
+    "message": "Bestätigen"
+  },
+  "copied": {
+    "message": "Kopiert"
+  },
+  "copy_failed": {
+    "message": "Kopieren fehlgeschlagen"
+  },
+  "reload": {
+    "message": "Neu laden"
+  },
+  "retry": {
+    "message": "Erneut versuchen"
+  },
+  "undo": {
+    "message": "Rückgängig"
+  },
+  "discard": {
+    "message": "Verwerfen"
+  },
+  "name": {
+    "message": "Name"
+  },
+  "create": {
+    "message": "Erstellen"
+  },
+  "rename": {
+    "message": "Umbenennen"
+  },
+  "delete": {
+    "message": "Löschen"
+  },
+  "replace": {
+    "message": "Ersetzen"
+  },
+  "btn_show": {
+    "message": "Anzeigen"
+  },
+  "unknown_error": {
+    "message": "unbekannter Fehler"
+  },
+  "err_no_response": {
+    "message": "die Erweiterung hat nicht geantwortet"
+  },
+  "storage_full": {
+    "message": "Der Speicher von XDeck ist voll (10 MB). Exportiere deine Sammlung und entferne nicht mehr benötigte Beiträge."
+  },
+  "save_to_collection": {
+    "message": "In XDeck-Sammlung speichern"
+  },
+  "banner_invalidated": {
+    "message": "XDeck wurde aktualisiert oder neu geladen, sodass Änderungen in diesem Tab nicht mehr gespeichert werden können. Lade diesen Tab neu, um fortzufahren."
+  },
+  "save_failed": {
+    "message": "XDeck konnte deine Änderungen nicht speichern: $detail$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "col_refused_title": {
+    "message": "X hat die Anzeige dieser Seite in einer Spalte abgelehnt"
+  },
+  "col_refused_hint": {
+    "message": "Versuche es erneut oder öffne sie in einem normalen Tab."
+  },
+  "collect_failed": {
+    "message": "Beitrag konnte nicht gespeichert werden: $detail$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "alert_new_post_one": {
+    "message": "$column$: $count$ neuer Beitrag",
+    "placeholders": {
+      "column": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "alert_new_post_many": {
+    "message": "$column$: $count$ neue Beiträge",
+    "placeholders": {
+      "column": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "reader_refused": {
+    "message": "X hat die Anzeige dieser Seite hier abgelehnt"
+  },
+  "composer_refused": {
+    "message": "X hat das Öffnen des Editors hier abgelehnt"
+  },
+  "composer_discard_confirm": {
+    "message": "Diesen Beitrag verwerfen? Er wurde noch nicht gesendet."
+  },
+  "empty_ws_title": {
+    "message": "Dieser Arbeitsbereich hat noch keine Spalten"
+  },
+  "empty_ws_desc": {
+    "message": "Füge Startseite, Mitteilungen, Suchen, Listen oder Profile hinzu. Jede Spalte ist eine Live-Ansicht von x.com."
+  },
+  "empty_add_home": {
+    "message": "Startseite hinzufügen"
+  },
+  "empty_add_notifications": {
+    "message": "Mitteilungen hinzufügen"
+  },
+  "col_aria_label": {
+    "message": "$title$, Spalte $index$ von $total$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      },
+      "index": {
+        "content": "$2"
+      },
+      "total": {
+        "content": "$3"
+      }
+    }
+  },
+  "layout_toast": {
+    "message": "Layout: $layout$",
+    "placeholders": {
+      "layout": {
+        "content": "$1"
+      }
+    }
+  },
+  "col_removed": {
+    "message": "„$title$“ entfernt",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "col_moved": {
+    "message": "Nach $workspace$ verschoben",
+    "placeholders": {
+      "workspace": {
+        "content": "$1"
+      }
+    }
+  },
+  "workspace_default_name": {
+    "message": "Arbeitsbereich $number$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "rename_workspace": {
+    "message": "Arbeitsbereich umbenennen"
+  },
+  "workspace_copy_name": {
+    "message": "$name$ (Kopie)",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "keep_one_workspace": {
+    "message": "Mindestens ein Arbeitsbereich muss bestehen bleiben"
+  },
+  "delete_ws_confirm": {
+    "message": "Arbeitsbereich „$name$“ und seine $count$ Spalten löschen?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "auto_refresh_menu": {
+    "message": "Automatische Aktualisierung..."
+  },
+  "delete_workspace": {
+    "message": "Arbeitsbereich löschen"
+  },
+  "refresh_paused_toast": {
+    "message": "Automatische Aktualisierung für alle Spalten pausiert"
+  },
+  "refresh_resumed_toast": {
+    "message": "Automatische Aktualisierung fortgesetzt"
+  },
+  "refresh_set_toast": {
+    "message": "Automatische Aktualisierung eingestellt: $active$ von $total$ Spalten",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "refreshing_columns": {
+    "message": "Spalten werden aktualisiert"
+  },
+  "reader_on_toast": {
+    "message": "Lesebereich an: angeklickte Beiträge öffnen sich rechts"
+  },
+  "reader_off_toast": {
+    "message": "Lesebereich aus"
+  },
+  "err_no_workspaces": {
+    "message": "Keine Arbeitsbereiche in dieser Datei gefunden."
+  },
+  "import_ws_confirm": {
+    "message": "Vorhandene Arbeitsbereiche ($replacing$) durch $workspaces$ aus dieser Datei ($columns$) ersetzen?",
+    "placeholders": {
+      "replacing": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      },
+      "columns": {
+        "content": "$3"
+      }
+    }
+  },
+  "import_ws_settings": {
+    "message": "Dadurch werden auch diese Einstellungen geändert: $list$.",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_dropped": {
+    "message": "Über dem Limit, nicht importiert: $list$.",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_undo_hint": {
+    "message": "Du kannst dies direkt danach rückgängig machen."
+  },
+  "import_ws_done_one": {
+    "message": "$count$ Arbeitsbereich importiert",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_done_many": {
+    "message": "$count$ Arbeitsbereiche importiert",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_undone": {
+    "message": "Import rückgängig gemacht"
+  },
+  "inbox_invalid_url": {
+    "message": "Dieser Link ist keine x.com-Seite, die XDeck anzeigen kann"
+  },
+  "banner_superseded": {
+    "message": "XDeck ist in einem anderen Tab geöffnet, daher ist dieser pausiert (zwei Decks würden sich gegenseitig überschreiben). Er wird automatisch fortgesetzt, sobald der andere Tab geschlossen wird."
+  },
+  "use_this_tab": {
+    "message": "Diesen Tab verwenden"
+  },
+  "banner_register_failed": {
+    "message": "XDeck konnte diesen Tab nicht vorbereiten, sodass Spalten möglicherweise „x.com hat die Verbindung abgelehnt“ anzeigen. Lade den Tab neu; falls das nicht hilft, lade XDeck unter chrome://extensions neu."
+  },
+  "welcome_toast": {
+    "message": "Willkommen bei XDeck. Melde dich einmal in einem normalen Tab bei x.com an, falls Spalten eine Anmeldung verlangen. Drücke ? für Tastenkürzel."
+  },
+  "count_workspace_one": {
+    "message": "$count$ Arbeitsbereich",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "count_workspace_many": {
+    "message": "$count$ Arbeitsbereiche",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "count_column_one": {
+    "message": "$count$ Spalte",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "count_column_many": {
+    "message": "$count$ Spalten",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_notify_one": {
+    "message": "$count$ Spalte sendet Desktop-Benachrichtigungen.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_notify_many": {
+    "message": "$count$ Spalten senden Desktop-Benachrichtigungen.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_regex_one": {
+    "message": "$count$ Filter verwendet reguläre Ausdrücke.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_regex_many": {
+    "message": "$count$ Filter verwenden reguläre Ausdrücke.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_dropped_notify_one": {
+    "message": "Benachrichtigungen für $count$ Spalte",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_dropped_notify_many": {
+    "message": "Benachrichtigungen für $count$ Spalten",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}
