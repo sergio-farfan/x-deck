@@ -31,4 +31,6 @@ more plural categories, extend the row-count message selection as needed.
 The foundation currently supports left-to-right layouts only.
 
 The ZIP package includes `_locales`; the package check and CI validate catalog
-presence, matching keys and placeholder parity.
+presence, matching keys and placeholder parity. Run `npm run test:i18n-browser`
+with Playwright Chromium installed to verify native locale selection, substitution,
+manifest strings and English fallback in isolated profiles.
