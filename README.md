@@ -227,8 +227,10 @@ trends modules, Premium upsells and Grok buttons. Home columns open on the chron
   by default, and other workspaces are unloaded when you switch away (unless you enable "Keep other
   workspaces running").
 - **Alerts, unread counts and auto refresh need the deck tab open.** It can be in the background.
-- **Columns use X's theme and font size** (x.com > Settings > Accessibility, display and languages >
-  Display). Use Cmd/Ctrl + and - to zoom the whole deck.
+- **Columns use X's theme and font size by default** (x.com > Settings > Accessibility, display and languages >
+  Display). Settings can override post text sizes for all columns and the reading pane independently.
+  The column editor can inherit the deck default, follow X, or pick its own size.
+  Use Cmd/Ctrl + and - to zoom the whole deck.
 - **Language coverage.** Counts such as "12 тыс.", "1.2천" or "12 Mio." are understood in many
   languages (a count that cannot be read never hides a post). "Hide replies", "Hide reposts" and ad
   detection use the words of English, several European languages, Japanese, Korean, Chinese,

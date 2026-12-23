@@ -19,13 +19,15 @@
 // readingPane, pauseOnHover, cleanRegularTabs) and reads/writes `collections`;
 // keep the key names in sync with it.
 
-import { makeColumn, normalizeColumn, uid, WIDTHS, SEARCH_PRESETS, RETIRED_DEFAULT_QUERIES } from './columns.js';
+import { makeColumn, normalizeColumn, uid, WIDTHS, FONT_SIZES, normalizeFontSize, SEARCH_PRESETS, RETIRED_DEFAULT_QUERIES } from './columns.js';
 import { splitTerms, termsError } from './terms.js';
 
 export const DEFAULT_SETTINGS = {
   theme: 'dark',            // dark | dim | light (deck chrome; X itself follows your X display setting)
   accent: '#1d9bf0',
   columnWidth: 'medium',    // default width for new columns
+  columnFontSize: 0,       // 0 = X display setting; inherited by columns with no override
+  readingPaneFontSize: 0,  // 0 = X display setting
   autoRefreshSec: 60,       // default auto-refresh for new columns (0 = off)
   pauseOnHover: true,
   readingPane: false,       // open clicked posts in the right-hand reading pane
@@ -108,6 +110,8 @@ export function normalizeWorkspace(ws) {
 export function mergeSettings(stored) {
   const s = { ...DEFAULT_SETTINGS, ...(stored || {}) };
   s.clean = { ...DEFAULT_SETTINGS.clean, ...((stored && stored.clean) || {}) };
+  s.columnFontSize = normalizeFontSize(s.columnFontSize);
+  s.readingPaneFontSize = normalizeFontSize(s.readingPaneFontSize);
   const rw = Number(s.readingPaneWidth);
   s.readingPaneWidth = Number.isFinite(rw) ? Math.min(2000, Math.max(360, Math.round(rw))) : DEFAULT_SETTINGS.readingPaneWidth;
   return s;
@@ -164,6 +168,7 @@ function importSettings(raw, current) {
     if (key === 'theme') ok = THEMES.includes(v);
     else if (key === 'accent') ok = typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
     else if (key === 'columnWidth') ok = typeof v === 'string' && Object.prototype.hasOwnProperty.call(WIDTHS, v);
+    else if (key === 'columnFontSize' || key === 'readingPaneFontSize') ok = FONT_SIZES.includes(v);
     else if (key === 'autoRefreshSec') ok = Number.isFinite(v) && (v === 0 || (v >= IMPORT_LIMITS.minRefresh && v <= 3600));
     else if (key === 'readingPaneWidth') ok = Number.isFinite(v) && v >= 360 && v <= 2000;
     else if (key === 'muteWords') ok = typeof v === 'string' && v.length <= 5000 && !termsError('Mute words', v);

@@ -16,7 +16,7 @@ import { h, icon, openDialog, clear, toast } from './dom.js';
 import { termsError } from './terms.js';
 import { IMPORT_LIMITS } from './store.js';
 import {
-  COLUMN_TYPES, TYPE_BY_ID, SEARCH_MODES, EXPLORE_TABS, SEARCH_PRESETS, DEFAULT_FILTERS,
+  COLUMN_TYPES, TYPE_BY_ID, SEARCH_MODES, EXPLORE_TABS, SEARCH_PRESETS, DEFAULT_FILTERS, FONT_SIZES,
   makeColumn, normalizeColumn, buildSearchQuery, cleanHandle, isValidHandle, safeXUrl,
 } from './columns.js';
 
@@ -30,6 +30,8 @@ export const REFRESH_METHODS = [
   ['reload', 'Reload the page (heavier)'],
 ];
 
+const FONT_CHOICES = FONT_SIZES.map((n) => [n, n === 0 ? 'Use X settings' : `${n} px`]);
+const COLUMN_FONT_CHOICES = [[-1, 'Use XDeck default'], ...FONT_CHOICES];
 const WIDTH_CHOICES = [['narrow', 'Narrow'], ['medium', 'Medium'], ['wide', 'Wide'], ['xwide', 'Extra wide']];
 
 const LANGS = [
@@ -263,6 +265,7 @@ export function openColumnEditor({ column, isNew, settings, onSave, onDelete }) 
   // Display options.
   const title = text(draft.title, { placeholder: 'Automatic' });
   const width = select(WIDTH_CHOICES, draft.width);
+  const fontSize = select(COLUMN_FONT_CHOICES, draft.fontSize, { 'data-font-size': 'column' });
   const refresh = select(REFRESH_CHOICES, draft.refreshSec, {}, everySeconds);
   const refreshMode = select(REFRESH_METHODS, draft.refreshMode);
   const notify = check('Desktop alert for new posts in this column', draft.notify);
@@ -290,6 +293,7 @@ export function openColumnEditor({ column, isNew, settings, onSave, onDelete }) 
 
   const display = section('Display',
     h('div', { class: 'row' }, field('Title', title), field('Width', width)),
+    field('Post font size', fontSize, 'Adjust post text and metadata independently of the column width. Some X controls retain their original sizes.'),
     h('div', { class: 'row' }, field('Auto refresh', refresh, 'Waits while you hover, scroll down or type in the column, then retries every 5 seconds.'), field('Refresh method', refreshMode)),
     notify.el,
     h('small', { class: 'hint' }, 'Alerts and unread counts work while the XDeck tab is open.'));
@@ -350,6 +354,7 @@ export function openColumnEditor({ column, isNew, settings, onSave, onDelete }) 
             params,
             title: title.value.trim().slice(0, 60),
             width: width.value,
+            fontSize: +fontSize.value,
             refreshSec: +refresh.value,
             refreshMode: refreshMode.value,
             notify: notify.input.checked,
@@ -388,6 +393,8 @@ export function openSettings({ settings, onChange, onExport, onImport, onReset }
     },
   })));
   const width = bind(select(WIDTH_CHOICES, s.columnWidth), 'columnWidth', (el) => el.value);
+  const defaultFont = bind(select(FONT_CHOICES, s.columnFontSize, { 'data-font-size': 'default' }), 'columnFontSize', (el) => +el.value);
+  const readerFont = bind(select(FONT_CHOICES, s.readingPaneFontSize, { 'data-font-size': 'reader' }), 'readingPaneFontSize', (el) => +el.value);
   const refresh = bind(select(REFRESH_CHOICES, s.autoRefreshSec, {}, everySeconds), 'autoRefreshSec', (el) => +el.value);
   const mute = area(s.muteWords, { rows: 3, placeholder: 'Hidden in every column. Comma or newline separated; /regex/ allowed.' });
   const muteError = h('small', { class: 'form-error', role: 'alert', hidden: true });
@@ -418,8 +425,9 @@ export function openSettings({ settings, onChange, onExport, onImport, onReset }
   const body = h('div', { class: 'settings' },
     section('Appearance',
       h('div', { class: 'row' }, field('Deck theme', theme), field('Default column width', width)),
+      h('div', { class: 'row' }, field('Default column font size', defaultFont, 'Applies to columns using the XDeck default, including existing columns. Set an individual size in the column editor.'), field('Reading pane font size', readerFont)),
       h('div', { class: 'field' }, h('span', null, 'Accent color'), h('div', { class: 'accent-row' }, accent, swatches)),
-      h('small', { class: 'hint' }, 'Columns follow your X display settings (x.com > Settings > Accessibility, display and languages > Display). Use Cmd/Ctrl + and - to zoom the whole deck.')),
+      h('small', { class: 'hint' }, 'Columns follow your X display settings unless you override the post font size. Use Cmd/Ctrl + and - to zoom the whole deck.')),
     section('Columns',
       field('Default auto refresh for new columns', refresh),
       bindCheck('Pause auto refresh while the pointer is over a column', s, 'pauseOnHover'),

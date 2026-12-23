@@ -14,8 +14,8 @@
 // Run: npm run test:columns
 
 import { luminance, contrast, onAccent, readableOn, THEME_BACKGROUNDS } from '../src/color.js';
-import { SEARCH_PRESETS, columnFromUrl, safeXUrl, NEWS_SITES, RETIRED_DEFAULT_QUERIES, buildSearchQuery, buildUrl, makeColumn } from '../src/columns.js';
-import { migrateWorkspaces, migrateGridAuto, autoGridRows, gridRowsFor, normalizeWorkspace, defaultWorkspaces, planImport, IMPORT_LIMITS, DEFAULT_SETTINGS, saveSettings, saveWorkspaces, flushWorkspaces, onSaveFailure } from '../src/store.js';
+import { SEARCH_PRESETS, columnFromUrl, safeXUrl, NEWS_SITES, RETIRED_DEFAULT_QUERIES, buildSearchQuery, buildUrl, makeColumn, normalizeColumn, normalizeFontSize } from '../src/columns.js';
+import { migrateWorkspaces, migrateGridAuto, autoGridRows, gridRowsFor, normalizeWorkspace, mergeSettings, defaultWorkspaces, planImport, IMPORT_LIMITS, DEFAULT_SETTINGS, saveSettings, saveWorkspaces, flushWorkspaces, onSaveFailure } from '../src/store.js';
 
 let failed = 0;
 let total = 0;
@@ -90,6 +90,14 @@ eq('import: prototype pollution has no effect', ({}).polluted, undefined);
 const okSet = planImport({ workspaces: [{ columns: [col()] }], settings: { theme: 'light', accent: '#A100FF', columnWidth: 'wide', autoRefreshSec: 120, muteWords: 'spoiler, /a{1,3}/', readingPaneWidth: 640 } }, DEFAULT_SETTINGS);
 const sortKeys = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
 eq('import: good settings pass through', sortKeys(okSet.settings), sortKeys({ theme: 'light', accent: '#A100FF', columnWidth: 'wide', autoRefreshSec: 120, muteWords: 'spoiler, /a{1,3}/', readingPaneWidth: 640 }));
+eq('font: legacy column inherits', normalizeColumn(col()).fontSize, -1);
+eq('font: explicit X and valid overrides survive', [0, 11, 19].map((fontSize) => normalizeColumn(col({ fontSize })).fontSize), [0, 11, 19]);
+eq('font: invalid sizes cannot be injected', ['12', 500, null, -2].map((v) => normalizeFontSize(v, true)), [-1, -1, -1, -1]);
+eq('font: legacy defaults follow X', [mergeSettings({}).columnFontSize, mergeSettings({}).readingPaneFontSize], [0, 0]);
+eq('font: invalid stored defaults follow X', [mergeSettings({ columnFontSize: 100 }).columnFontSize, mergeSettings({ readingPaneFontSize: -1 }).readingPaneFontSize], [0, 0]);
+const fontImport = planImport({ workspaces: [{ columns: [col({ fontSize: 12 }), col({ fontSize: 0 }), col({ fontSize: 'bad' })] }], settings: { columnFontSize: 13, readingPaneFontSize: 17 } }, DEFAULT_SETTINGS);
+eq('font: import keeps all valid sizes', [fontImport.workspaces[0].columns.map((c) => c.fontSize), fontImport.settings], [[12, 0, -1], { columnFontSize: 13, readingPaneFontSize: 17 }]);
+eq('font: invalid imported settings ignored', planImport({ workspaces: [{ columns: [col()] }], settings: { columnFontSize: -1, readingPaneFontSize: '19' } }, DEFAULT_SETTINGS).settings, {});
 const rx = planImport({ workspaces: [{ columns: [col({ filters: { include: '/foo/, bar', exclude: '/x{1,2}/i' } })] }] });
 eq('import: regex filters are counted for the confirmation', rx.summary.regexTerms, 2);
 eq('import: limits constants', [IMPORT_LIMITS.workspaces, IMPORT_LIMITS.columns, IMPORT_LIMITS.notify, IMPORT_LIMITS.bytes], [20, 50, 5, 1048576]);
