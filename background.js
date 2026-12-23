@@ -191,8 +191,8 @@ function runCollectionOp(op) {
 
 function friendlyStorageError(err) {
   const msg = String((err && err.message) || err || '');
-  if (/quota/i.test(msg)) return "XDeck's storage is full (10 MB). Export your collection, then remove posts you no longer need.";
-  return msg.slice(0, 200) || 'unknown error';
+  if (/quota/i.test(msg)) return chrome.i18n.getMessage('storage_full');
+  return msg.slice(0, 200) || chrome.i18n.getMessage('unknown_error');
 }
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {

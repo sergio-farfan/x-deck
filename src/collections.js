@@ -75,7 +75,7 @@ export class CollectionsDrawer {
   }
 
   // Run a write through the service worker; shows the reason when it fails.
-  async write(op, failure = 'Could not save the change') {
+  async write(op, failure = chrome.i18n.getMessage('coll_save_failed')) {
     try {
       const result = await collectionOp(op);
       // Show the new state now: the storage event can be held back while a box in the list has focus.
@@ -90,14 +90,14 @@ export class CollectionsDrawer {
 
   render() {
     clear(this.el);
-    const file = h('input', { type: 'file', accept: '.json,.csv,application/json,text/csv', hidden: true, class: 'coll-import', 'aria-label': 'Import collection file' });
+    const file = h('input', { type: 'file', accept: '.json,.csv,application/json,text/csv', hidden: true, class: 'coll-import', 'aria-label': chrome.i18n.getMessage('coll_import_file_label') });
     file.addEventListener('change', () => {
       const f = file.files && file.files[0];
       file.value = '';
       if (f) this.importFile(f);
     });
     this.countEl = h('span', { class: 'muted' });
-    const search = h('input', { class: 'input', type: 'search', placeholder: 'Search saved posts, @handles, #tags', value: this.query, 'aria-label': 'Search collections' });
+    const search = h('input', { class: 'input', type: 'search', placeholder: chrome.i18n.getMessage('coll_search_placeholder'), value: this.query, 'aria-label': chrome.i18n.getMessage('coll_search_label') });
     let searchTimer = 0;
     search.addEventListener('input', () => {
       clearTimeout(searchTimer);
@@ -111,16 +111,16 @@ export class CollectionsDrawer {
     }, 0));
     this.el.append(
       h('header', { class: 'drawer-head' },
-        h('div', null, h('h2', null, 'Collections'), this.countEl),
-        iconButton('close', 'Close', () => this.close())),
+        h('div', null, h('h2', null, chrome.i18n.getMessage('collections')), this.countEl),
+        iconButton('close', chrome.i18n.getMessage('close'), () => this.close())),
       h('div', { class: 'drawer-tools' },
         search,
         h('div', { class: 'btn-row' },
           h('button', { type: 'button', class: 'btn btn-sm', onclick: () => this.export('md') }, icon('download', 14), ' Markdown'),
           h('button', { type: 'button', class: 'btn btn-sm', onclick: () => this.export('csv') }, icon('download', 14), ' CSV'),
           h('button', { type: 'button', class: 'btn btn-sm', onclick: () => this.export('json') }, icon('download', 14), ' JSON'),
-          h('button', { type: 'button', class: 'btn btn-sm', title: 'Import a JSON or CSV file exported from XDeck Collections', onclick: () => file.click() }, icon('upload', 14), ' Import'),
-          h('button', { type: 'button', class: 'btn btn-sm btn-danger', onclick: () => this.clearAll() }, 'Clear'),
+          h('button', { type: 'button', class: 'btn btn-sm', title: chrome.i18n.getMessage('coll_import_hint'), onclick: () => file.click() }, icon('upload', 14), ' ', chrome.i18n.getMessage('coll_import')),
+          h('button', { type: 'button', class: 'btn btn-sm btn-danger', onclick: () => this.clearAll() }, chrome.i18n.getMessage('coll_clear')),
           file),
         this.tagsEl),
       this.listEl);
@@ -150,10 +150,10 @@ export class CollectionsDrawer {
     const tags = [...new Set(this.items.flatMap((it) => it.tags || []))].sort();
     if (this.tag && !tags.includes(this.tag)) this.tag = ''; // the tag was removed: do not leave an invisible filter on
     const items = this.filtered();
-    this.countEl.textContent = `${items.length} of ${this.items.length} saved`;
+    this.countEl.textContent = chrome.i18n.getMessage('coll_count', [String(items.length), String(this.items.length)]);
     clear(this.tagsEl);
     if (tags.length) {
-      this.tagsEl.append(h('button', { type: 'button', class: `chip${this.tag ? '' : ' on'}`, onclick: () => { this.tag = ''; this.limit = PAGE; this.renderList(); } }, 'All'));
+      this.tagsEl.append(h('button', { type: 'button', class: `chip${this.tag ? '' : ' on'}`, onclick: () => { this.tag = ''; this.limit = PAGE; this.renderList(); } }, chrome.i18n.getMessage('all')));
       for (const t of tags) {
         this.tagsEl.append(h('button', { type: 'button', class: `chip${this.tag === t ? ' on' : ''}`, onclick: () => { this.tag = this.tag === t ? '' : t; this.limit = PAGE; this.renderList(); } }, `#${t}`));
       }
@@ -161,13 +161,13 @@ export class CollectionsDrawer {
     clear(this.listEl);
     if (!items.length) {
       this.listEl.append(h('div', { class: 'coll-empty' },
-        h('p', null, this.items.length ? 'No saved posts match.' : 'Nothing saved yet.'),
-        h('p', { class: 'muted' }, 'Use the bookmark-plus button in any post\'s action bar to save it here.')));
+        h('p', null, chrome.i18n.getMessage(this.items.length ? 'coll_no_match' : 'coll_empty')),
+        h('p', { class: 'muted' }, chrome.i18n.getMessage('coll_empty_hint'))));
     } else {
       for (const it of items.slice(0, this.limit)) this.listEl.append(this.itemEl(it));
       if (items.length > this.limit) {
         this.listEl.append(h('div', { class: 'coll-more' },
-          h('button', { type: 'button', class: 'btn btn-sm', onclick: () => { this.limit += PAGE; this.renderList(); } }, `Show ${Math.min(PAGE, items.length - this.limit)} more (${items.length - this.limit} not shown)`)));
+          h('button', { type: 'button', class: 'btn btn-sm', onclick: () => { this.limit += PAGE; this.renderList(); } }, chrome.i18n.getMessage('coll_show_more', [String(Math.min(PAGE, items.length - this.limit)), String(items.length - this.limit)]))));
       }
     }
     this.applyRefocus();
@@ -192,69 +192,69 @@ export class CollectionsDrawer {
       this.refocus = refocus || null;
       await this.write({ kind: 'patch', id: it.id, ...fields });
     };
-    const tagInput = h('input', { class: 'tag-input', type: 'text', placeholder: '+ tag', 'aria-label': 'Add tag' });
+    const tagInput = h('input', { class: 'tag-input', type: 'text', placeholder: chrome.i18n.getMessage('coll_add_tag_placeholder'), 'aria-label': chrome.i18n.getMessage('coll_add_tag') });
     tagInput.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
       const t = normalizeTag(tagInput.value);
       if (!t) return;
-      if ((it.tags || []).length >= TAGS_PER_POST) { toast(`A post can have ${TAGS_PER_POST} tags at most`); return; }
+      if ((it.tags || []).length >= TAGS_PER_POST) { toast(chrome.i18n.getMessage('coll_max_tags', [String(TAGS_PER_POST)])); return; }
       patch({ tags: [...new Set([...(it.tags || []), t])] }, { kind: 'tag', id: it.id });
     });
-    const note = h('textarea', { class: 'input note', rows: 2, placeholder: 'Note', maxlength: String(NOTE_MAX) });
+    const note = h('textarea', { class: 'input note', rows: 2, placeholder: chrome.i18n.getMessage('coll_note_placeholder'), maxlength: String(NOTE_MAX) });
     note.value = it.note || '';
     note.addEventListener('change', () => patch({ note: note.value.trim() }));
     return h('article', { class: 'coll-item', dataset: { id: it.id } },
       h('div', { class: 'coll-meta' },
         h('strong', null, it.name || it.handle),
         h('span', { class: 'muted' }, ` @${it.handle} · ${relTime(it.time)}`),
-        it.source ? h('span', { class: 'muted coll-source' }, ` · from ${it.source}`) : null),
-      h('div', { class: 'coll-text' }, it.text || (it.hasMedia ? '[media]' : '')),
+        it.source ? h('span', { class: 'muted coll-source' }, ` · ${chrome.i18n.getMessage('coll_from_source', [it.source])}`) : null),
+      h('div', { class: 'coll-text' }, it.text || (it.hasMedia ? chrome.i18n.getMessage('media_placeholder') : '')),
       it.quoteText ? h('div', { class: 'coll-quote' }, it.quoteText) : null,
       h('div', { class: 'coll-tags' },
         (it.tags || []).map((t) => h('span', { class: 'tag' }, `#${t}`,
-          h('button', { type: 'button', class: 'tag-x', title: `Remove #${t}`, 'aria-label': `Remove tag ${t}`, onclick: () => patch({ tags: (it.tags || []).filter((y) => y !== t) }, { kind: 'tag', id: it.id }) }, '×'))),
+          h('button', { type: 'button', class: 'tag-x', title: chrome.i18n.getMessage('coll_remove_tag_title', [t]), 'aria-label': chrome.i18n.getMessage('coll_remove_tag_label', [t]), onclick: () => patch({ tags: (it.tags || []).filter((y) => y !== t) }, { kind: 'tag', id: it.id }) }, '×'))),
         tagInput),
       note,
       h('div', { class: 'coll-actions' },
-        iconButton('panel', 'Open in reading pane', () => { this.close(); this.openReader(url); }, { size: 16 }),
-        h('a', { class: 'icon-btn', href: url, target: '_blank', rel: 'noopener', title: 'Open in new tab', 'aria-label': 'Open in new tab' }, icon('external', 16)),
-        iconButton('copy', 'Copy link', () => copyText(url), { size: 16 }),
-        iconButton('list', 'Copy as Markdown', () => copyText(toMarkdown([it])), { size: 16 }),
-        iconButton('trash', 'Remove from collection', () => { this.refocus = { kind: 'search' }; this.write({ kind: 'remove', id: it.id }); }, { size: 16, class: 'danger' })));
+        iconButton('panel', chrome.i18n.getMessage('coll_open_reader'), () => { this.close(); this.openReader(url); }, { size: 16 }),
+        h('a', { class: 'icon-btn', href: url, target: '_blank', rel: 'noopener', title: chrome.i18n.getMessage('open_tab'), 'aria-label': chrome.i18n.getMessage('open_tab') }, icon('external', 16)),
+        iconButton('copy', chrome.i18n.getMessage('copy_link'), () => copyText(url), { size: 16 }),
+        iconButton('list', chrome.i18n.getMessage('coll_copy_markdown'), () => copyText(toMarkdown([it])), { size: 16 }),
+        iconButton('trash', chrome.i18n.getMessage('coll_remove_item'), () => { this.refocus = { kind: 'search' }; this.write({ kind: 'remove', id: it.id }); }, { size: 16, class: 'danger' })));
   }
 
   export(kind) {
     const items = this.filtered();
-    if (!items.length) { toast('Nothing to export'); return; }
+    if (!items.length) { toast(chrome.i18n.getMessage('coll_nothing_export')); return; }
     if (kind === 'md') downloadText(`xdeck-collection-${stamp()}.md`, toMarkdown(items), 'text/markdown');
     else if (kind === 'csv') downloadText(`xdeck-collection-${stamp()}.csv`, `\ufeff${toCsv(items)}`, 'text/csv');
     else downloadText(`xdeck-collection-${stamp()}.json`, JSON.stringify(items, null, 2), 'application/json');
   }
 
   async importFile(file) {
-    if (file.size > IMPORT_MAX_BYTES) { toast(`That file is too large to import (${Math.round(IMPORT_MAX_BYTES / 1048576)} MB maximum; XDeck's storage holds 10 MB)`, 6000); return; }
+    if (file.size > IMPORT_MAX_BYTES) { toast(chrome.i18n.getMessage('coll_import_too_large', [String(Math.round(IMPORT_MAX_BYTES / 1048576))]), 6000); return; }
     let parsed;
     try {
       parsed = parseCollectionFile(file.name, await file.text());
     } catch (err) {
-      toast(`Import failed: ${err.message}`, 6000);
+      toast(chrome.i18n.getMessage('import_failed', [err.message]), 6000);
       return;
     }
-    if (!parsed.items.length) { toast('No saved posts found in that file', 5000); return; }
-    const result = await this.write({ kind: 'merge', items: parsed.items }, 'Import failed');
+    if (!parsed.items.length) { toast(chrome.i18n.getMessage('coll_import_empty'), 5000); return; }
+    const result = await this.write({ kind: 'merge', items: parsed.items }, chrome.i18n.getMessage('coll_import_failed'));
     if (!result) return;
-    const parts = [`${result.added} new`];
-    if (result.merged) parts.push(`${result.merged} merged`);
+    const parts = [chrome.i18n.getMessage('coll_import_new', [String(result.added)])];
+    if (result.merged) parts.push(chrome.i18n.getMessage('coll_import_merged', [String(result.merged)]));
     const same = parsed.items.length - result.added - result.merged;
-    if (same > 0) parts.push(`${same} already saved`);
-    if (parsed.skipped) parts.push(`${parsed.skipped} skipped (no post id)`);
-    if (parsed.cut) parts.push(`${parsed.cut} shortened (over the length limits)`);
-    toast(`Imported: ${parts.join(', ')}`, 5000);
+    if (same > 0) parts.push(chrome.i18n.getMessage('coll_import_same', [String(same)]));
+    if (parsed.skipped) parts.push(chrome.i18n.getMessage('coll_import_skipped', [String(parsed.skipped)]));
+    if (parsed.cut) parts.push(chrome.i18n.getMessage('coll_import_cut', [String(parsed.cut)]));
+    toast(chrome.i18n.getMessage('coll_imported', [parts.join(', ')]), 5000);
   }
 
   async clearAll() {
     if (!this.items.length) return;
-    if (!(await confirmDialog(`Remove all ${this.items.length} saved posts?`, { okLabel: 'Remove all', danger: true }))) return;
-    if (await this.write({ kind: 'clear' }, 'Could not clear')) toast('Collection cleared');
+    if (!(await confirmDialog(chrome.i18n.getMessage('coll_clear_confirm', [String(this.items.length)]), { okLabel: chrome.i18n.getMessage('coll_remove_all'), danger: true }))) return;
+    if (await this.write({ kind: 'clear' }, chrome.i18n.getMessage('coll_clear_failed'))) toast(chrome.i18n.getMessage('coll_cleared'));
   }
 }

@@ -850,5 +850,691 @@
         "content": "$1"
       }
     }
+  },
+  "coll_save_failed": {
+    "message": "Could not save the change"
+  },
+  "coll_import_file_label": {
+    "message": "Import collection file"
+  },
+  "coll_search_placeholder": {
+    "message": "Search saved posts, @handles, #tags"
+  },
+  "coll_search_label": {
+    "message": "Search collections"
+  },
+  "coll_import_hint": {
+    "message": "Import a JSON or CSV file exported from XDeck Collections"
+  },
+  "coll_import": {
+    "message": "Import"
+  },
+  "coll_clear": {
+    "message": "Clear"
+  },
+  "coll_count": {
+    "message": "$shown$ of $total$ saved",
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "coll_no_match": {
+    "message": "No saved posts match."
+  },
+  "coll_empty": {
+    "message": "Nothing saved yet."
+  },
+  "coll_empty_hint": {
+    "message": "Use the bookmark-plus button in any post's action bar to save it here."
+  },
+  "coll_show_more": {
+    "message": "Show $count$ more ($remaining$ not shown)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "remaining": {
+        "content": "$2"
+      }
+    }
+  },
+  "coll_add_tag_placeholder": {
+    "message": "+ tag"
+  },
+  "coll_add_tag": {
+    "message": "Add tag"
+  },
+  "coll_max_tags": {
+    "message": "A post can have $max$ tags at most",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_note_placeholder": {
+    "message": "Note"
+  },
+  "coll_from_source": {
+    "message": "from $source$",
+    "placeholders": {
+      "source": {
+        "content": "$1"
+      }
+    }
+  },
+  "media_placeholder": {
+    "message": "[media]"
+  },
+  "coll_remove_tag_title": {
+    "message": "Remove #$tag$",
+    "placeholders": {
+      "tag": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_remove_tag_label": {
+    "message": "Remove tag $tag$",
+    "placeholders": {
+      "tag": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_open_reader": {
+    "message": "Open in reading pane"
+  },
+  "coll_copy_markdown": {
+    "message": "Copy as Markdown"
+  },
+  "coll_remove_item": {
+    "message": "Remove from collection"
+  },
+  "coll_nothing_export": {
+    "message": "Nothing to export"
+  },
+  "coll_import_too_large": {
+    "message": "That file is too large to import ($max$ MB maximum; XDeck's storage holds 10 MB)",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_empty": {
+    "message": "No saved posts found in that file"
+  },
+  "coll_import_failed": {
+    "message": "Import failed"
+  },
+  "coll_import_new": {
+    "message": "$count$ new",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_merged": {
+    "message": "$count$ merged",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_same": {
+    "message": "$count$ already saved",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_skipped": {
+    "message": "$count$ skipped (no post id)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_import_cut": {
+    "message": "$count$ shortened (over the length limits)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_imported": {
+    "message": "Imported: $summary$",
+    "placeholders": {
+      "summary": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_clear_confirm": {
+    "message": "Remove all $count$ saved posts?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "coll_remove_all": {
+    "message": "Remove all"
+  },
+  "coll_clear_failed": {
+    "message": "Could not clear"
+  },
+  "coll_cleared": {
+    "message": "Collection cleared"
+  },
+  "err_coll_json_read": {
+    "message": "That JSON file could not be read."
+  },
+  "err_coll_json_list": {
+    "message": "That JSON file has no list of saved posts."
+  },
+  "err_coll_csv_cols": {
+    "message": "That CSV file has no id or url column."
+  },
+  "err_coll_format": {
+    "message": "Use a JSON or CSV file exported from XDeck Collections."
+  },
+  "err_coll_too_many": {
+    "message": "That file has more than $max$ posts.",
+    "placeholders": {
+      "max": {
+        "content": "$1"
+      }
+    }
+  },
+  "list_members_placeholder": {
+    "message": "List URL or ID (members of)"
+  },
+  "help_title": {
+    "message": "Shortcuts and tips"
+  },
+  "help_key_focus": {
+    "message": "Focus column 1 to 9. Then X's own keys work inside it: j / k next / previous, l like, r reply, t repost, b bookmark, Enter open"
+  },
+  "help_key_search": {
+    "message": "Search X: Enter adds a search column (paste an x.com URL to add that page)"
+  },
+  "help_key_refresh": {
+    "message": "Refresh all columns"
+  },
+  "help_key_mark_read": {
+    "message": "Mark all as read"
+  },
+  "help_key_layout": {
+    "message": "Cycle layout: columns, grid, tabs"
+  },
+  "help_key_reader": {
+    "message": "Toggle the reading pane"
+  },
+  "help_key_workspace": {
+    "message": "Previous / next workspace"
+  },
+  "help_key_help": {
+    "message": "This help"
+  },
+  "help_key_esc": {
+    "message": "Close menus, panels and dialogs"
+  },
+  "help_key_open": {
+    "message": "Open XDeck from any tab (change at chrome://extensions/shortcuts)"
+  },
+  "help_tips": {
+    "message": "Tips"
+  },
+  "help_tip_1": {
+    "message": "Columns are live x.com pages using your normal X login. If a column asks you to sign in, log in to x.com once in a regular tab and press Refresh."
+  },
+  "help_tip_2": {
+    "message": "Drag a column header to reorder. Double-click a header to scroll to the top. The unread badge marks the column read."
+  },
+  "help_tip_3": {
+    "message": "The bookmark-plus button on every post saves it to XDeck Collections, with tags, notes and Markdown/CSV/JSON export."
+  },
+  "help_tip_4": {
+    "message": "Right-click any x.com page or link: \"Add as an XDeck column\". Select text on any site: \"Search X in XDeck\"."
+  },
+  "help_tip_5": {
+    "message": "Search columns accept X operators. Combine with column filters (min likes, media only, exclude words) for focused news monitoring."
+  },
+  "help_tip_6": {
+    "message": "Turn on \"Desktop alert\" in a column to get notifications for new matching posts while the deck is open."
+  },
+  "refresh_interval_for": {
+    "message": "Interval for $column$",
+    "placeholders": {
+      "column": {
+        "content": "$1"
+      }
+    }
+  },
+  "refresh_method_for": {
+    "message": "Method for $column$",
+    "placeholders": {
+      "column": {
+        "content": "$1"
+      }
+    }
+  },
+  "refresh_keep": {
+    "message": "Keep each column as it is"
+  },
+  "refresh_interval_all": {
+    "message": "Interval for all columns"
+  },
+  "refresh_method_all": {
+    "message": "Method for all columns"
+  },
+  "refresh_dialog_hint": {
+    "message": "Each column refreshes on its own timer; the countdown shows in its header. A refresh waits while you hover, scroll down or type in that column, then retries every 5 seconds. Intervals under a minute work best with \"Load new posts\"; \"Reload the page\" loads X's page each time."
+  },
+  "refresh_all_in_workspace": {
+    "message": "All columns in \"$workspace$\"",
+    "placeholders": {
+      "workspace": {
+        "content": "$1"
+      }
+    }
+  },
+  "workspace_no_columns_short": {
+    "message": "This workspace has no columns yet."
+  },
+  "refresh_dialog_title": {
+    "message": "Auto refresh: $workspace$",
+    "placeholders": {
+      "workspace": {
+        "content": "$1"
+      }
+    }
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "confirm": {
+    "message": "Confirm"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "copy_failed": {
+    "message": "Copy failed"
+  },
+  "reload": {
+    "message": "Reload"
+  },
+  "retry": {
+    "message": "Retry"
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "discard": {
+    "message": "Discard"
+  },
+  "name": {
+    "message": "Name"
+  },
+  "create": {
+    "message": "Create"
+  },
+  "rename": {
+    "message": "Rename"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "replace": {
+    "message": "Replace"
+  },
+  "btn_show": {
+    "message": "Show"
+  },
+  "unknown_error": {
+    "message": "unknown error"
+  },
+  "err_no_response": {
+    "message": "the extension did not answer"
+  },
+  "storage_full": {
+    "message": "XDeck's storage is full (10 MB). Export your collection, then remove posts you no longer need."
+  },
+  "save_to_collection": {
+    "message": "Save to XDeck collection"
+  },
+  "banner_invalidated": {
+    "message": "XDeck was updated or reloaded, so changes made in this tab can no longer be saved. Reload this tab to keep using it."
+  },
+  "save_failed": {
+    "message": "XDeck could not save your changes: $detail$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "col_refused_title": {
+    "message": "X would not show this page in a column"
+  },
+  "col_refused_hint": {
+    "message": "Try again, or open it in a normal tab."
+  },
+  "collect_failed": {
+    "message": "Could not save the post: $detail$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "alert_new_post_one": {
+    "message": "$column$: $count$ new post",
+    "placeholders": {
+      "column": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "alert_new_post_many": {
+    "message": "$column$: $count$ new posts",
+    "placeholders": {
+      "column": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "reader_refused": {
+    "message": "X would not show that page here"
+  },
+  "composer_refused": {
+    "message": "X would not open the composer here"
+  },
+  "composer_discard_confirm": {
+    "message": "Discard this post? It has not been sent."
+  },
+  "empty_ws_title": {
+    "message": "This workspace has no columns yet"
+  },
+  "empty_ws_desc": {
+    "message": "Add Home, Notifications, searches, lists or profiles. Each column is a live x.com view."
+  },
+  "empty_add_home": {
+    "message": "Add Home"
+  },
+  "empty_add_notifications": {
+    "message": "Add Notifications"
+  },
+  "col_aria_label": {
+    "message": "$title$, column $index$ of $total$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      },
+      "index": {
+        "content": "$2"
+      },
+      "total": {
+        "content": "$3"
+      }
+    }
+  },
+  "layout_toast": {
+    "message": "Layout: $layout$",
+    "placeholders": {
+      "layout": {
+        "content": "$1"
+      }
+    }
+  },
+  "col_removed": {
+    "message": "Removed \"$title$\"",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "col_moved": {
+    "message": "Moved to $workspace$",
+    "placeholders": {
+      "workspace": {
+        "content": "$1"
+      }
+    }
+  },
+  "workspace_default_name": {
+    "message": "Workspace $number$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "rename_workspace": {
+    "message": "Rename workspace"
+  },
+  "workspace_copy_name": {
+    "message": "$name$ copy",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "keep_one_workspace": {
+    "message": "Keep at least one workspace"
+  },
+  "delete_ws_confirm": {
+    "message": "Delete workspace \"$name$\" and its $count$ columns?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "auto_refresh_menu": {
+    "message": "Auto refresh..."
+  },
+  "delete_workspace": {
+    "message": "Delete workspace"
+  },
+  "refresh_paused_toast": {
+    "message": "Auto refresh paused for every column"
+  },
+  "refresh_resumed_toast": {
+    "message": "Auto refresh resumed"
+  },
+  "refresh_set_toast": {
+    "message": "Auto refresh set: $active$ of $total$ columns",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "refreshing_columns": {
+    "message": "Refreshing columns"
+  },
+  "reader_on_toast": {
+    "message": "Reading pane on: clicked posts open on the right"
+  },
+  "reader_off_toast": {
+    "message": "Reading pane off"
+  },
+  "err_no_workspaces": {
+    "message": "No workspaces found in that file."
+  },
+  "import_ws_confirm": {
+    "message": "Replace your $replacing$ with $workspaces$ from this file ($columns$)?",
+    "placeholders": {
+      "replacing": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      },
+      "columns": {
+        "content": "$3"
+      }
+    }
+  },
+  "import_ws_settings": {
+    "message": "It also changes these settings: $list$.",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_dropped": {
+    "message": "Over the limits, not imported: $list$.",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_undo_hint": {
+    "message": "You can undo this right afterwards."
+  },
+  "import_ws_done_one": {
+    "message": "Imported $count$ workspace",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_done_many": {
+    "message": "Imported $count$ workspaces",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_undone": {
+    "message": "Import undone"
+  },
+  "inbox_invalid_url": {
+    "message": "That link is not an x.com page XDeck can show"
+  },
+  "banner_superseded": {
+    "message": "XDeck is open in another tab, so this one is paused (two decks would overwrite each other). It resumes by itself when that tab closes."
+  },
+  "use_this_tab": {
+    "message": "Use this tab"
+  },
+  "banner_register_failed": {
+    "message": "XDeck could not prepare this tab, so columns may show \"x.com refused to connect\". Reload the tab; if that does not help, reload XDeck at chrome://extensions."
+  },
+  "welcome_toast": {
+    "message": "Welcome to XDeck. Sign in to x.com once in a normal tab if columns ask you to log in. Press ? for shortcuts."
+  },
+  "count_workspace_one": {
+    "message": "$count$ workspace",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "count_workspace_many": {
+    "message": "$count$ workspaces",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "count_column_one": {
+    "message": "$count$ column",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "count_column_many": {
+    "message": "$count$ columns",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_notify_one": {
+    "message": "$count$ column will send desktop alerts.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_notify_many": {
+    "message": "$count$ columns will send desktop alerts.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_regex_one": {
+    "message": "$count$ filter uses regular expressions.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_regex_many": {
+    "message": "$count$ filters use regular expressions.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_dropped_notify_one": {
+    "message": "alerts on $count$ column",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "import_ws_dropped_notify_many": {
+    "message": "alerts on $count$ columns",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

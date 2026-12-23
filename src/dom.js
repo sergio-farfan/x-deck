@@ -143,11 +143,11 @@ export function openDialog({ title, body, actions = [], wide = false, onClose })
   return { dlg, close };
 }
 
-export function confirmDialog(message, { okLabel = 'OK', danger = false } = {}) {
+export function confirmDialog(message, { okLabel = chrome.i18n.getMessage('ok'), danger = false } = {}) {
   return new Promise((resolve) => {
     let result = false;
     openDialog({
-      title: 'Confirm',
+      title: chrome.i18n.getMessage('confirm'),
       body: h('p', null, message),
       actions: [
         { label: chrome.i18n.getMessage('cancel') },
@@ -303,5 +303,5 @@ export function downloadText(filename, text, mime = 'text/plain') {
 }
 
 export async function copyText(text) {
-  try { await navigator.clipboard.writeText(text); toast('Copied'); } catch { toast('Copy failed'); }
+  try { await navigator.clipboard.writeText(text); toast(chrome.i18n.getMessage('copied')); } catch { toast(chrome.i18n.getMessage('copy_failed')); }
 }

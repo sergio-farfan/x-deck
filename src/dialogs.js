@@ -33,10 +33,15 @@ export const REFRESH_METHODS = [
 const WIDTH_CHOICES = [['narrow', chrome.i18n.getMessage('width_narrow')], ['medium', chrome.i18n.getMessage('width_medium')], ['wide', chrome.i18n.getMessage('width_wide')], ['xwide', chrome.i18n.getMessage('width_extra')]];
 
 const languageNames = new Intl.DisplayNames([chrome.i18n.getMessage('ui_language')], { type: 'language' });
+const langLabel = (code, fallback) => {
+  try { return languageNames.of(code) || fallback; } catch { return fallback; }
+};
 const LANGS = [
-  ['', chrome.i18n.getMessage('any_language')], ['en', 'English'], ['es', 'Spanish'], ['pt', 'Portuguese'], ['fr', 'French'],
-  ['de', 'German'], ['it', 'Italian'], ['nl', 'Dutch'], ['ja', 'Japanese'], ['ko', 'Korean'],
-  ['zh', 'Chinese'], ['ar', 'Arabic'], ['hi', 'Hindi'], ['ru', 'Russian'], ['tr', 'Turkish'],
+  ['', chrome.i18n.getMessage('any_language')],
+  ...[['en', 'English'], ['es', 'Spanish'], ['pt', 'Portuguese'], ['fr', 'French'],
+    ['de', 'German'], ['it', 'Italian'], ['nl', 'Dutch'], ['ja', 'Japanese'], ['ko', 'Korean'],
+    ['zh', 'Chinese'], ['ar', 'Arabic'], ['hi', 'Hindi'], ['ru', 'Russian'], ['tr', 'Turkish']]
+    .map(([code, fallback]) => [code, langLabel(code, fallback)]),
 ];
 
 const ACCENTS = [
@@ -94,7 +99,7 @@ function searchBuilder(onApply) {
   const from = text('', { placeholder: '@reuters @AP' });
   const to = text('', { placeholder: '@handle' });
   const mentions = text('', { placeholder: '@handle' });
-  const list = text('', { placeholder: 'List URL or ID (members of)' });
+  const list = text('', { placeholder: chrome.i18n.getMessage('list_members_placeholder') });
   const lang = select(LANGS, '');
   const minFaves = number(0);
   const minRetweets = number(0);
@@ -457,33 +462,33 @@ export function openSettings({ settings, onChange, onExport, onImport, onReset }
 
 export function openHelp() {
   const keys = [
-    ['Alt + 1...9', 'Focus column 1 to 9. Then X\'s own keys work inside it: j / k next / previous, l like, r reply, t repost, b bookmark, Enter open'],
+    ['Alt + 1...9', chrome.i18n.getMessage('help_key_focus')],
     ['Alt + N', chrome.i18n.getMessage('new_post')],
     ['Alt + A', chrome.i18n.getMessage('add_column')],
-    ['Alt + S  or  /', 'Search X: Enter adds a search column (paste an x.com URL to add that page)'],
-    ['Alt + R', 'Refresh all columns'],
-    ['Alt + M', 'Mark all as read'],
+    ['Alt + S  or  /', chrome.i18n.getMessage('help_key_search')],
+    ['Alt + R', chrome.i18n.getMessage('help_key_refresh')],
+    ['Alt + M', chrome.i18n.getMessage('help_key_mark_read')],
     ['Alt + C', chrome.i18n.getMessage('collections')],
-    ['Alt + L', 'Cycle layout: columns, grid, tabs'],
-    ['Alt + P', 'Toggle the reading pane'],
-    ['Alt + [  /  Alt + ]', 'Previous / next workspace'],
-    ['?', 'This help'],
-    ['Esc', 'Close menus, panels and dialogs'],
-    ['Alt + Shift + X', 'Open XDeck from any tab (change at chrome://extensions/shortcuts)'],
+    ['Alt + L', chrome.i18n.getMessage('help_key_layout')],
+    ['Alt + P', chrome.i18n.getMessage('help_key_reader')],
+    ['Alt + [  /  Alt + ]', chrome.i18n.getMessage('help_key_workspace')],
+    ['?', chrome.i18n.getMessage('help_key_help')],
+    ['Esc', chrome.i18n.getMessage('help_key_esc')],
+    ['Alt + Shift + X', chrome.i18n.getMessage('help_key_open')],
   ];
   const tips = [
-    'Columns are live x.com pages using your normal X login. If a column asks you to sign in, log in to x.com once in a regular tab and press Refresh.',
-    'Drag a column header to reorder. Double-click a header to scroll to the top. The unread badge marks the column read.',
-    'The bookmark-plus button on every post saves it to XDeck Collections, with tags, notes and Markdown/CSV/JSON export.',
-    'Right-click any x.com page or link: "Add as an XDeck column". Select text on any site: "Search X in XDeck".',
-    'Search columns accept X operators. Combine with column filters (min likes, media only, exclude words) for focused news monitoring.',
-    'Turn on "Desktop alert" in a column to get notifications for new matching posts while the deck is open.',
+    chrome.i18n.getMessage('help_tip_1'),
+    chrome.i18n.getMessage('help_tip_2'),
+    chrome.i18n.getMessage('help_tip_3'),
+    chrome.i18n.getMessage('help_tip_4'),
+    chrome.i18n.getMessage('help_tip_5'),
+    chrome.i18n.getMessage('help_tip_6'),
   ];
   openDialog({
-    title: 'Shortcuts and tips',
+    title: chrome.i18n.getMessage('help_title'),
     body: h('div', { class: 'help' },
       h('table', { class: 'keys' }, h('tbody', null, keys.map(([k, d]) => h('tr', null, h('td', null, h('kbd', null, k)), h('td', null, d))))),
-      h('h3', null, 'Tips'),
+      h('h3', null, chrome.i18n.getMessage('help_tips')),
       h('ul', null, tips.map((t) => h('li', null, t)))),
     actions: [{ label: chrome.i18n.getMessage('close'), primary: true }],
   });
@@ -495,24 +500,24 @@ export function openRefreshDialog({ workspace, titleOf, onApply }) {
   const rows = workspace.columns.map((col) => ({
     id: col.id,
     title: titleOf(col),
-    sec: select(REFRESH_CHOICES, col.refreshSec, { class: 'input input-sm', 'aria-label': `Interval for ${titleOf(col)}` }, everySeconds),
-    mode: select(REFRESH_METHODS, col.refreshMode, { class: 'input input-sm', 'aria-label': `Method for ${titleOf(col)}` }),
+    sec: select(REFRESH_CHOICES, col.refreshSec, { class: 'input input-sm', 'aria-label': chrome.i18n.getMessage('refresh_interval_for', [titleOf(col)]) }, everySeconds),
+    mode: select(REFRESH_METHODS, col.refreshMode, { class: 'input input-sm', 'aria-label': chrome.i18n.getMessage('refresh_method_for', [titleOf(col)]) }),
   }));
-  const keep = ['', 'Keep each column as it is'];
-  const allSec = select([keep, ...REFRESH_CHOICES], '', { class: 'input input-sm', 'aria-label': 'Interval for all columns' });
-  const allMode = select([keep, ...REFRESH_METHODS], '', { class: 'input input-sm', 'aria-label': 'Method for all columns' });
+  const keep = ['', chrome.i18n.getMessage('refresh_keep')];
+  const allSec = select([keep, ...REFRESH_CHOICES], '', { class: 'input input-sm', 'aria-label': chrome.i18n.getMessage('refresh_interval_all') });
+  const allMode = select([keep, ...REFRESH_METHODS], '', { class: 'input input-sm', 'aria-label': chrome.i18n.getMessage('refresh_method_all') });
   allSec.addEventListener('change', () => { if (allSec.value !== '') for (const r of rows) r.sec.value = allSec.value; });
   allMode.addEventListener('change', () => { if (allMode.value !== '') for (const r of rows) r.mode.value = allMode.value; });
 
   const body = rows.length
     ? h('div', { class: 'refresh-table' },
-      h('p', { class: 'hint' }, `Each column refreshes on its own timer; the countdown shows in its header. A refresh waits while you hover, scroll down or type in that column, then retries every 5 seconds. Intervals under a minute work best with "Load new posts"; "Reload the page" loads X's page each time.`),
-      h('div', { class: 'refresh-row refresh-all' }, h('strong', null, `All columns in "${workspace.name}"`), allSec, allMode),
+      h('p', { class: 'hint' }, chrome.i18n.getMessage('refresh_dialog_hint')),
+      h('div', { class: 'refresh-row refresh-all' }, h('strong', null, chrome.i18n.getMessage('refresh_all_in_workspace', [workspace.name])), allSec, allMode),
       rows.map((r) => h('div', { class: 'refresh-row' }, h('span', { class: 'refresh-name', title: r.title }, r.title), r.sec, r.mode)))
-    : h('p', { class: 'muted' }, 'This workspace has no columns yet.');
+    : h('p', { class: 'muted' }, chrome.i18n.getMessage('workspace_no_columns_short'));
 
   openDialog({
-    title: `Auto refresh: ${workspace.name}`,
+    title: chrome.i18n.getMessage('refresh_dialog_title', [workspace.name]),
     wide: true,
     body,
     actions: [

@@ -94,7 +94,7 @@ function markInvalidated() {
   if (app.invalidated) return;
   app.invalidated = true;
   cancelPendingSave();
-  showBanner('XDeck was updated or reloaded, so changes made in this tab can no longer be saved. Reload this tab to keep using it.', { label: 'Reload', onClick: () => location.reload() });
+  showBanner(chrome.i18n.getMessage('banner_invalidated'), { label: chrome.i18n.getMessage('reload'), onClick: () => location.reload() });
 }
 
 let lastSaveToast = 0;
@@ -103,7 +103,7 @@ function reportSaveFailure(err) {
   if (/context invalidated|Extension context/i.test(msg)) { markInvalidated(); return; }
   if (Date.now() - lastSaveToast < 10000) return;
   lastSaveToast = Date.now();
-  toast(`XDeck could not save your changes: ${msg || 'unknown error'}`, 8000);
+  toast(chrome.i18n.getMessage('save_failed', [msg || chrome.i18n.getMessage('unknown_error')]), 8000);
 }
 
 // Replace a frame's document without adding an entry to the tab's joint
@@ -470,10 +470,10 @@ class ColumnView {
   showRefused(url) {
     this.placeholder.classList.add('col-error');
     this.placeholder.replaceChildren(
-      h('strong', null, 'X would not show this page in a column'),
-      h('span', null, 'Try again, or open it in a normal tab.'),
+      h('strong', null, chrome.i18n.getMessage('col_refused_title')),
+      h('span', null, chrome.i18n.getMessage('col_refused_hint')),
       h('div', { class: 'btn-row' },
-        h('button', { type: 'button', class: 'btn btn-sm', onclick: () => { this.resetPlaceholder(); this.loader.go(this.url); } }, 'Retry'),
+        h('button', { type: 'button', class: 'btn btn-sm', onclick: () => { this.resetPlaceholder(); this.loader.go(this.url); } }, chrome.i18n.getMessage('retry')),
         h('a', { class: 'btn btn-sm', href: safeXUrl(url) || this.url, target: '_blank', rel: 'noopener' }, chrome.i18n.getMessage('open_tab'))));
     this.placeholder.hidden = false;
   }
@@ -591,7 +591,7 @@ class ColumnView {
       case 'reloadRequest': this.reloadQuietly(); break;
       case 'refreshResult': this.onRefreshResult(!!m.done, m.reason); break;
       case 'bootFailed': this.showRefused(this.url); break;
-      case 'collectFailed': toast(`Could not save the post: ${String(m.error || '').slice(0, 200)}`, 7000); break;
+      case 'collectFailed': toast(chrome.i18n.getMessage('collect_failed', [String(m.error || '').slice(0, 200)]), 7000); break;
       case 'posts': onPosts(this, m); break;
       case 'read': this.setUnread(0); break;
       case 'focus': setActiveColumn(this.col.id, false); break;
@@ -650,8 +650,8 @@ function alertFresh(view, fresh) {
   const label = describe(view.col).title;
   const focused = document.visibilityState === 'visible' && document.hasFocus();
   if (focused) {
-    toast(`${label}: ${fresh.length} new post${fresh.length > 1 ? 's' : ''}`, 3500, {
-      label: 'Show', onClick: () => setActiveColumn(view.col.id, true),
+    toast(chrome.i18n.getMessage(fresh.length === 1 ? 'alert_new_post_one' : 'alert_new_post_many', [label, String(fresh.length)]), 3500, {
+      label: chrome.i18n.getMessage('btn_show'), onClick: () => setActiveColumn(view.col.id, true),
     });
     return;
   }
@@ -661,14 +661,14 @@ function alertFresh(view, fresh) {
       const handle = String(p.handle || '');
       send({
         title: `${p.name || `@${handle}`} (@${handle})`,
-        message: String(p.text || (p.hasMedia ? '[media]' : '')),
+        message: String(p.text || (p.hasMedia ? chrome.i18n.getMessage('media_placeholder') : '')),
         contextMessage: `XDeck · ${label}`,
         url: safeXUrl(p.url),
       });
     }
   } else {
     send({
-      title: `${label}: ${fresh.length} new posts`,
+      title: chrome.i18n.getMessage('alert_new_post_many', [label, String(fresh.length)]),
       message: fresh.slice(0, 3).map((p) => `@${p.handle}: ${String(p.text || '').slice(0, 90)}`).join('\n'),
       contextMessage: 'XDeck',
       url: null,
@@ -734,7 +734,7 @@ const reader = {
       // A refused load never says hello; reset so the next open() loads again.
       onRefused: (url) => {
         this.loaded = false; this.ready = false; this.pending = null;
-        toast('X would not show that page here', 4000, { label: chrome.i18n.getMessage('open_tab'), onClick: () => window.open(url, '_blank', 'noopener') });
+        toast(chrome.i18n.getMessage('reader_refused'), 4000, { label: chrome.i18n.getMessage('open_tab'), onClick: () => window.open(url, '_blank', 'noopener') });
       },
     });
     this.openTab = h('a', { class: 'icon-btn', target: '_blank', rel: 'noopener', title: chrome.i18n.getMessage('open_new_tab'), 'aria-label': chrome.i18n.getMessage('open_new_tab'), href: 'https://x.com/' }, icon('external', 18));
@@ -824,7 +824,7 @@ const composer = {
   build() {
     this.iframe = h('iframe', { title: chrome.i18n.getMessage('new_post'), allow: IFRAME_ALLOW });
     this.loader = new FrameLoader(this.iframe, {
-      onRefused: () => toast('X would not open the composer here', 4000, { label: chrome.i18n.getMessage('open_tab'), onClick: () => window.open('https://x.com/compose/post', '_blank', 'noopener') }),
+      onRefused: () => toast(chrome.i18n.getMessage('composer_refused'), 4000, { label: chrome.i18n.getMessage('open_tab'), onClick: () => window.open('https://x.com/compose/post', '_blank', 'noopener') }),
     });
     append($composer, [
       h('header', { class: 'pane-head' },
@@ -851,7 +851,7 @@ const composer = {
   // Closing blanks the frame, which throws an unposted draft away: ask first (force = after posting).
   async close(force = false) {
     if ($composer.hidden) return;
-    if (!force && this.hasDraft() && !(await confirmDialog('Discard this post? It has not been sent.', { okLabel: 'Discard', danger: true }))) return;
+    if (!force && this.hasDraft() && !(await confirmDialog(chrome.i18n.getMessage('composer_discard_confirm'), { okLabel: chrome.i18n.getMessage('discard'), danger: true }))) return;
     $composer.hidden = true;
     if (this.iframe) setFrameSrc(this.iframe, 'about:blank');
   },
@@ -897,12 +897,12 @@ function ensureWsEl(ws) {
   const tabs = h('div', { class: 'ws-tabs', role: 'tablist', hidden: true });
   const cols = h('div', { class: 'ws-cols' });
   const empty = h('div', { class: 'empty', hidden: true },
-    h('h2', null, 'This workspace has no columns yet'),
-    h('p', null, 'Add Home, Notifications, searches, lists or profiles. Each column is a live x.com view.'),
+    h('h2', null, chrome.i18n.getMessage('empty_ws_title')),
+    h('p', null, chrome.i18n.getMessage('empty_ws_desc')),
     h('div', { class: 'empty-actions' },
-      h('button', { type: 'button', class: 'btn btn-primary', onclick: () => addColumnDialog() }, 'Add column'),
-      h('button', { type: 'button', class: 'btn', onclick: () => addColumn(withDefaults(makeColumn('home', { homeTab: 'following' }))) }, 'Add Home'),
-      h('button', { type: 'button', class: 'btn', onclick: () => addColumn(withDefaults(makeColumn('notifications', { scope: 'all' }))) }, 'Add Notifications')));
+      h('button', { type: 'button', class: 'btn btn-primary', onclick: () => addColumnDialog() }, chrome.i18n.getMessage('add_column')),
+      h('button', { type: 'button', class: 'btn', onclick: () => addColumn(withDefaults(makeColumn('home', { homeTab: 'following' }))) }, chrome.i18n.getMessage('empty_add_home')),
+      h('button', { type: 'button', class: 'btn', onclick: () => addColumn(withDefaults(makeColumn('notifications', { scope: 'all' }))) }, chrome.i18n.getMessage('empty_add_notifications'))));
   const el = h('div', { class: 'ws', dataset: { id: ws.id } }, tabs, cols, empty);
   $workspaces.appendChild(el);
   const io = new IntersectionObserver((entries) => {
@@ -938,7 +938,7 @@ function renderWorkspace(ws) {
     v.el.style.order = String(i);
     v.el.classList.toggle('active', ws.layout === 'tabs' && ws.activeColumnId === col.id);
     v.el.classList.toggle('focused', ws.activeColumnId === col.id);
-    v.el.setAttribute('aria-label', `${describe(col).title}, column ${i + 1} of ${ws.columns.length}`);
+    v.el.setAttribute('aria-label', chrome.i18n.getMessage('col_aria_label', [describe(col).title, String(i + 1), String(ws.columns.length)]));
     if (!app.settings.lazyLoad || col.notify) v.load();
   });
   rec.cols.className = `ws-cols l-${ws.layout}`;
@@ -1023,8 +1023,14 @@ function setLayout(layout) {
 
 function cycleLayout() {
   const ws = activeWs();
-  setLayout(LAYOUTS[(LAYOUTS.indexOf(ws.layout) + 1) % LAYOUTS.length]);
-  toast(`Layout: ${activeWs().layout}`);
+  const next = LAYOUTS[(LAYOUTS.indexOf(ws.layout) + 1) % LAYOUTS.length];
+  setLayout(next);
+  const labels = {
+    columns: chrome.i18n.getMessage('layout_columns'),
+    grid: chrome.i18n.getMessage('layout_grid'),
+    tabs: chrome.i18n.getMessage('layout_tabs'),
+  };
+  toast(chrome.i18n.getMessage('layout_toast', [labels[next]]));
 }
 
 function setActiveColumn(id, focusFrame) {
@@ -1116,8 +1122,8 @@ function removeColumn(id) {
   save();
   scheduleBadges();
   const removed = { wsId: ws.id, col, index };
-  toast(`Removed "${describe(col).title}"`, 5000, {
-    label: 'Undo',
+  toast(chrome.i18n.getMessage('col_removed', [describe(col).title]), 5000, {
+    label: chrome.i18n.getMessage('undo'),
     onClick: () => {
       const w = app.workspaces.find((x) => x.id === removed.wsId);
       if (!w || findColumn(removed.col.id)) return;
@@ -1184,7 +1190,7 @@ function moveToWorkspace(id, anchor) {
       renderWorkspace(f.ws);
       if (app.wsEls.has(w.id)) renderWorkspace(w);
       save();
-      toast(`Moved to ${w.name}`);
+      toast(chrome.i18n.getMessage('col_moved', [w.name]));
     },
   })));
 }
@@ -1246,7 +1252,7 @@ function onColsDrop(e) {
 // ---------- workspace operations ----------
 
 async function addWorkspace() {
-  const name = await promptDialog(chrome.i18n.getMessage('new_workspace'), `Workspace ${app.workspaces.length + 1}`, { label: 'Name', okLabel: 'Create' });
+  const name = await promptDialog(chrome.i18n.getMessage('new_workspace'), chrome.i18n.getMessage('workspace_default_name', [String(app.workspaces.length + 1)]), { label: chrome.i18n.getMessage('name'), okLabel: chrome.i18n.getMessage('create') });
   if (!name) return;
   const ws = normalizeWorkspace({ id: uid('w'), name, layout: 'columns', columns: [] });
   app.workspaces.push(ws);
@@ -1256,7 +1262,7 @@ async function addWorkspace() {
 async function renameWorkspace(id) {
   const ws = app.workspaces.find((w) => w.id === id);
   if (!ws) return;
-  const name = await promptDialog('Rename workspace', ws.name, { label: 'Name' });
+  const name = await promptDialog(chrome.i18n.getMessage('rename_workspace'), ws.name, { label: chrome.i18n.getMessage('name') });
   if (!name) return;
   ws.name = name.slice(0, 40);
   renderTopbar();
@@ -1269,7 +1275,7 @@ function duplicateWorkspace(id) {
   const copy = normalizeWorkspace({
     ...structuredClone(ws),
     id: uid('w'),
-    name: `${ws.name} copy`.slice(0, 40),
+    name: chrome.i18n.getMessage('workspace_copy_name', [ws.name]).slice(0, 40),
     activeColumnId: null,
     columns: ws.columns.map((c) => ({ ...structuredClone(c), id: uid() })),
   });
@@ -1278,10 +1284,10 @@ function duplicateWorkspace(id) {
 }
 
 async function deleteWorkspace(id) {
-  if (app.workspaces.length < 2) { toast('Keep at least one workspace'); return; }
+  if (app.workspaces.length < 2) { toast(chrome.i18n.getMessage('keep_one_workspace')); return; }
   const ws = app.workspaces.find((w) => w.id === id);
   if (!ws) return;
-  if (!(await confirmDialog(`Delete workspace "${ws.name}" and its ${ws.columns.length} columns?`, { okLabel: 'Delete', danger: true }))) return;
+  if (!(await confirmDialog(chrome.i18n.getMessage('delete_ws_confirm', [ws.name, String(ws.columns.length)]), { okLabel: chrome.i18n.getMessage('delete'), danger: true }))) return;
   destroyWorkspaceEl(id);
   app.workspaces = app.workspaces.filter((w) => w.id !== id);
   showWorkspace(app.activeId === id ? app.workspaces[0].id : app.activeId);
@@ -1300,13 +1306,13 @@ function moveWorkspace(id, delta) {
 function workspaceMenu(ws, anchor) {
   const i = app.workspaces.indexOf(ws);
   popMenu(anchor, [
-    { label: 'Rename', icon: 'pen', onClick: () => renameWorkspace(ws.id) },
-    { label: 'Auto refresh...', icon: 'timer', onClick: () => refreshDialog(ws.id) },
+    { label: chrome.i18n.getMessage('rename'), icon: 'pen', onClick: () => renameWorkspace(ws.id) },
+    { label: chrome.i18n.getMessage('auto_refresh_menu'), icon: 'timer', onClick: () => refreshDialog(ws.id) },
     { label: chrome.i18n.getMessage('duplicate'), icon: 'duplicate', onClick: () => duplicateWorkspace(ws.id) },
     { label: chrome.i18n.getMessage('move_left'), icon: 'chevronLeft', disabled: i === 0, onClick: () => moveWorkspace(ws.id, -1) },
     { label: chrome.i18n.getMessage('move_right'), icon: 'chevronRight', disabled: i === app.workspaces.length - 1, onClick: () => moveWorkspace(ws.id, 1) },
     '-',
-    { label: 'Delete workspace', icon: 'trash', danger: true, disabled: app.workspaces.length < 2, onClick: () => deleteWorkspace(ws.id) },
+    { label: chrome.i18n.getMessage('delete_workspace'), icon: 'trash', danger: true, disabled: app.workspaces.length < 2, onClick: () => deleteWorkspace(ws.id) },
   ]);
 }
 
@@ -1342,7 +1348,7 @@ function toggleRefreshPause() {
   app.refreshPaused = !app.refreshPaused;
   renderTopbar();
   tickRefresh();
-  toast(app.refreshPaused ? 'Auto refresh paused for every column' : 'Auto refresh resumed');
+  toast(chrome.i18n.getMessage(app.refreshPaused ? 'refresh_paused_toast' : 'refresh_resumed_toast'));
 }
 
 function refreshDialog(wsId) {
@@ -1357,14 +1363,14 @@ function refreshDialog(wsId) {
       if (app.wsEls.has(ws.id)) renderWorkspace(ws); // also a kept-alive workspace that is not showing
       save();
       const active = ws.columns.filter((c) => c.refreshSec >= 15).length;
-      toast(`Auto refresh set: ${active} of ${ws.columns.length} columns`);
+      toast(chrome.i18n.getMessage('refresh_set_toast', [String(active), String(ws.columns.length)]));
     },
   });
 }
 
 function refreshAll() {
   for (const v of app.views.values()) if (v.wsId === app.activeId && v.loaded) v.refresh();
-  toast('Refreshing columns');
+  toast(chrome.i18n.getMessage('refreshing_columns'));
 }
 
 function toggleReadingPane() {
@@ -1372,7 +1378,7 @@ function toggleReadingPane() {
   persistSettings();
   if (!app.settings.readingPane) reader.close();
   renderTopbar();
-  toast(app.settings.readingPane ? 'Reading pane on: clicked posts open on the right' : 'Reading pane off');
+  toast(chrome.i18n.getMessage(app.settings.readingPane ? 'reader_on_toast' : 'reader_off_toast'));
 }
 
 function applySettings(next) {
@@ -1401,38 +1407,40 @@ function applyTheme() {
 
 function describeImport(plan, replacing) {
   const s = plan.summary;
+  const replacingLabel = chrome.i18n.getMessage(replacing === 1 ? 'count_workspace_one' : 'count_workspace_many', [String(replacing)]);
+  const columnsLabel = chrome.i18n.getMessage(s.columns === 1 ? 'count_column_one' : 'count_column_many', [String(s.columns)]);
   const parts = [
-    `Replace your ${replacing} workspace${replacing === 1 ? '' : 's'} with ${s.workspaces} from this file (${s.columns} column${s.columns === 1 ? '' : 's'})?`,
+    chrome.i18n.getMessage('import_ws_confirm', [replacingLabel, String(s.workspaces), columnsLabel]),
   ];
-  if (s.settingsChanged.length) parts.push(`It also changes these settings: ${s.settingsChanged.join(', ')}.`);
-  if (s.notify) parts.push(`${s.notify} column${s.notify === 1 ? '' : 's'} will send desktop alerts.`);
-  if (s.regexTerms) parts.push(`${s.regexTerms} filter${s.regexTerms === 1 ? '' : 's'} use regular expressions.`);
+  if (s.settingsChanged.length) parts.push(chrome.i18n.getMessage('import_ws_settings', [s.settingsChanged.join(', ')]));
+  if (s.notify) parts.push(chrome.i18n.getMessage(s.notify === 1 ? 'import_ws_notify_one' : 'import_ws_notify_many', [String(s.notify)]));
+  if (s.regexTerms) parts.push(chrome.i18n.getMessage(s.regexTerms === 1 ? 'import_ws_regex_one' : 'import_ws_regex_many', [String(s.regexTerms)]));
   const dropped = [];
-  if (s.droppedWorkspaces) dropped.push(`${s.droppedWorkspaces} workspace${s.droppedWorkspaces === 1 ? '' : 's'}`);
-  if (s.droppedColumns) dropped.push(`${s.droppedColumns} column${s.droppedColumns === 1 ? '' : 's'}`);
-  if (s.droppedNotify) dropped.push(`alerts on ${s.droppedNotify} column${s.droppedNotify === 1 ? '' : 's'}`);
-  if (dropped.length) parts.push(`Over the limits, not imported: ${dropped.join(', ')}.`);
-  parts.push('You can undo this right afterwards.');
+  if (s.droppedWorkspaces) dropped.push(chrome.i18n.getMessage(s.droppedWorkspaces === 1 ? 'count_workspace_one' : 'count_workspace_many', [String(s.droppedWorkspaces)]));
+  if (s.droppedColumns) dropped.push(chrome.i18n.getMessage(s.droppedColumns === 1 ? 'count_column_one' : 'count_column_many', [String(s.droppedColumns)]));
+  if (s.droppedNotify) dropped.push(chrome.i18n.getMessage(s.droppedNotify === 1 ? 'import_ws_dropped_notify_one' : 'import_ws_dropped_notify_many', [String(s.droppedNotify)]));
+  if (dropped.length) parts.push(chrome.i18n.getMessage('import_ws_dropped', [dropped.join(', ')]));
+  parts.push(chrome.i18n.getMessage('import_ws_undo_hint'));
   return parts.join(' ');
 }
 
 // Returns true when the import was applied (the settings dialog then closes).
 async function importWorkspaces(data) {
   const plan = planImport(data, app.settings); // throws with a message for the user
-  if (!(await confirmDialog(describeImport(plan, app.workspaces.length), { okLabel: 'Replace' }))) return false;
+  if (!(await confirmDialog(describeImport(plan, app.workspaces.length), { okLabel: chrome.i18n.getMessage('replace') }))) return false;
   const before = { workspaces: app.workspaces, settings: app.settings, activeId: app.activeId };
   for (const id of [...app.wsEls.keys()]) destroyWorkspaceEl(id);
   app.workspaces = plan.workspaces;
   applySettings({ ...app.settings, ...plan.settings, clean: { ...app.settings.clean, ...(plan.settings.clean || {}) } });
   showWorkspace(app.workspaces[0].id);
-  toast(`Imported ${app.workspaces.length} workspace${app.workspaces.length === 1 ? '' : 's'}`, 12000, {
-    label: 'Undo',
+  toast(chrome.i18n.getMessage(app.workspaces.length === 1 ? 'import_ws_done_one' : 'import_ws_done_many', [String(app.workspaces.length)]), 12000, {
+    label: chrome.i18n.getMessage('undo'),
     onClick: () => {
       for (const id of [...app.wsEls.keys()]) destroyWorkspaceEl(id);
       app.workspaces = before.workspaces;
       applySettings(before.settings);
       showWorkspace(app.workspaces.some((w) => w.id === before.activeId) ? before.activeId : app.workspaces[0].id);
-      toast('Import undone');
+      toast(chrome.i18n.getMessage('import_undone'));
     },
   });
   return true;
@@ -1625,7 +1633,7 @@ async function handleInboxItem(key, it) {
   if (it.action === 'addColumn') {
     const col = columnFromUrl(it.url);
     if (col) addColumn(withDefaults(col));
-    else toast('That link is not an x.com page XDeck can show');
+    else toast(chrome.i18n.getMessage('inbox_invalid_url'));
   } else if (it.action === 'addSearch' && it.query) {
     addSearchColumn(String(it.query));
   } else if (it.action === 'openDetail' && it.url) {
@@ -1666,8 +1674,8 @@ function supersede() {
   $composer.hidden = true;
   app.collections.close();
   document.body.classList.add('superseded'); // the rail, top bar and stage go inert (see deck.css)
-  showBanner('XDeck is open in another tab, so this one is paused (two decks would overwrite each other). It resumes by itself when that tab closes.', {
-    label: 'Use this tab', onClick: () => location.reload(),
+  showBanner(chrome.i18n.getMessage('banner_superseded'), {
+    label: chrome.i18n.getMessage('use_this_tab'), onClick: () => location.reload(),
   });
 }
 
@@ -1716,8 +1724,8 @@ async function boot() {
     console.error('XDeck: registerDeck failed', err);
   }
   if (!ready) {
-    showBanner('XDeck could not prepare this tab, so columns may show "x.com refused to connect". Reload the tab; if that does not help, reload XDeck at chrome://extensions.', {
-      label: 'Reload', onClick: () => location.reload(),
+    showBanner(chrome.i18n.getMessage('banner_register_failed'), {
+      label: chrome.i18n.getMessage('reload'), onClick: () => location.reload(),
     });
   }
 
@@ -1729,7 +1737,7 @@ async function boot() {
   setInterval(tickRefresh, 1000);
   drainInbox();
   if (state.firstRun) {
-    toast('Welcome to XDeck. Sign in to x.com once in a normal tab if columns ask you to log in. Press ? for shortcuts.', 9000);
+    toast(chrome.i18n.getMessage('welcome_toast'), 9000);
   }
 }
 
