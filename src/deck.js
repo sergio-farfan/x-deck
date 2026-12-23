@@ -140,7 +140,7 @@ function syncColumnConfigs() {
       colcfg[col.id] = {
         token: tokenFor(col.id),
         id: col.id, type: col.type, params: col.params, url: buildUrl(col), label: describe(col).title,
-        filters: col.filters, refreshMode: col.refreshMode,
+        filters: col.filters, refreshMode: col.refreshMode, fontSize: col.fontSize,
       };
     }
   }

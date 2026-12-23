@@ -396,6 +396,14 @@ try {
   await page.screenshot({ path: path.join(outDir, '2-collections.png') });
   await page.keyboard.press('Escape');
 
+  // Font defaults apply to the feed and reader independently.
+  const postFont = (frame) => frame.locator('[data-testid="tweetText"]').first().evaluate((el) => getComputedStyle(el).fontSize);
+  const nativeFont = await postFont(f1);
+  await page.locator('.rail-btn[aria-label="Settings"]').click();
+  await page.locator('[data-font-size="default"]').selectOption('12');
+  await page.locator('[data-font-size="reader"]').selectOption('17');
+  await page.locator('dialog[open] .btn-primary', { hasText: 'Done' }).click();
+  check('font: inherited global size applies live', !!await waitFor(async () => await postFont(f1) === '12px'));
   // Reading pane: clicking a post opens it on the right.
   await page.locator('.topbar .icon-btn[aria-label^="Reading pane"]').click();
   await sleep(300);
@@ -403,6 +411,12 @@ try {
   const readerSrc = await waitFor(() => page.locator('#reader iframe').getAttribute('src'), 5000);
   check('reading pane: opens the clicked post', readerSrc === 'https://x.com/bob/status/1001', String(readerSrc));
   check('reading pane: column itself did not navigate', (await f1.evaluate(() => location.pathname)) === '/home');
+  const readerFontFrame = await waitFor(async () => {
+    const handle = await page.locator('#reader iframe').elementHandle();
+    const frame = handle && await handle.contentFrame();
+    return frame && await frame.locator('[data-testid="tweetText"]').count() ? frame : null;
+  });
+  check('font: reading pane uses separate size', !!readerFontFrame && !!await waitFor(async () => await postFont(readerFontFrame) === '17px'));
   await page.screenshot({ path: path.join(outDir, '3-reading-pane.png') });
   await page.locator('#reader .icon-btn[aria-label="Close reading pane"]').click();
 
@@ -428,6 +442,7 @@ try {
   await sleep(800);
   await page.locator('.col').nth(1).locator('.icon-btn[aria-label="Edit column and filters"]').click();
   await page.waitForSelector('dialog[open]');
+  await page.locator('[data-font-size="column"]').selectOption('19');
   await page.locator('dialog[open] details.filters summary').click();
   await page.locator('dialog[open] label.check', { hasText: 'Hide reposts' }).click();
   await page.locator('dialog[open] label.check', { hasText: 'already shown in another column' }).click();
@@ -440,6 +455,16 @@ try {
   check('dedupe: posts first shown in Home are hidden in the search column', hide2 && hide2.includes('shown in another column'), JSON.stringify(hide2));
   check('filter: edited filters apply live (repost hidden)', hide2 && hide2.includes('repost'), JSON.stringify(hide2));
 
+  check('font: per-column override is independent', !!await waitFor(async () => await postFont(f2) === '19px' && await postFont(f1) === '12px'));
+  await page.locator('.col').nth(1).locator('.icon-btn[aria-label="Edit column and filters"]').click();
+  await page.locator('[data-font-size="column"]').selectOption('0');
+  await page.locator('dialog[open] .btn-primary').click();
+  check('font: explicit X size overrides global default', !!await waitFor(async () => await postFont(f2) === nativeFont && await postFont(f1) === '12px'));
+  await page.locator('.rail-btn[aria-label="Settings"]').click();
+  await page.locator('[data-font-size="default"]').selectOption('0');
+  await page.locator('[data-font-size="reader"]').selectOption('0');
+  await page.locator('dialog[open] .btn-primary', { hasText: 'Done' }).click();
+  check('font: follows X again when reset', !!await waitFor(async () => await postFont(f1) === nativeFont));
   // Layouts.
   await f1.evaluate(() => { window.__xdMarker = 42; });
   await page.locator('.seg button', { hasText: 'Grid' }).click();
@@ -835,7 +860,7 @@ try {
   // Intervals that are not in the list are shown as they are.
   await ui.locator('.col').first().locator('.icon-btn[aria-label="Edit column and filters"]').click();
   await ui.waitForSelector('dialog[open]');
-  const shown = await ui.locator('dialog[open] select').nth(1).evaluate((el) => el.options[el.selectedIndex].textContent);
+  const shown = await ui.locator('dialog[open] select').nth(2).evaluate((el) => el.options[el.selectedIndex].textContent);
   check('editor: an interval that is not in the list (45 s) is shown, not "Off"', shown === 'Every 45 s', shown);
   await ui.keyboard.press('Escape');
   // Enter in a single-line field submits the dialog.

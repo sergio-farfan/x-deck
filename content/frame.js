@@ -107,7 +107,7 @@
     state.token = String(cfg.token || '');
     state.column = state.role === 'column' ? {
       id: cfg.id, type: cfg.type, params: cfg.params || {}, url: cfg.url, label: cfg.label,
-      filters: cfg.filters || {}, refreshMode: cfg.refreshMode,
+      filters: cfg.filters || {}, refreshMode: cfg.refreshMode, fontSize: cfg.fontSize,
     } : null;
     applySettings();
     // Saving the column (title, width, filters) must not reset the page state or
@@ -210,7 +210,20 @@
     for (const cls of state.rootClasses) if (!root.classList.contains(cls)) root.classList.add(cls);
   }
 
+  // Only style the deck's columns and reader. Composer and normal X tabs retain X's UI.
+  function applyFontSize() {
+    const s = state.settings || {};
+    const override = state.column && state.column.fontSize;
+    const size = !inDeck ? 0 : state.role === 'detail' ? s.readingPaneFontSize
+      : state.role === 'column' && state.column
+        ? (override === -1 || override === undefined ? s.columnFontSize : override) : 0;
+    const sizes = [11, 12, 13, 14, 15, 17, 19];
+    setRootClass('xd-custom-font', sizes.includes(size));
+    for (const n of sizes) setRootClass(`xd-font-${n}`, size === n);
+  }
+
   function applySettings() {
+    applyFontSize();
     const s = state.settings || {};
     const c = s.clean || {};
     const active = cleanActive();

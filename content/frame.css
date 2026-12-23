@@ -58,6 +58,36 @@ html.xdeck-frame ::-webkit-scrollbar { width: 6px; height: 6px; }
 html.xdeck-frame ::-webkit-scrollbar-thumb { background: rgba(127, 127, 127, .35); border-radius: 3px; }
 html.xdeck-frame ::-webkit-scrollbar-track { background: transparent; }
 
+/* Optional feed font sizing. Keep X's original layout, media and controls; scope
+   overrides to textual content inside configured deck frames. No page zoom. */
+html.xd-font-11 { --xd-post-font-size: 11px; }
+html.xd-font-12 { --xd-post-font-size: 12px; }
+html.xd-font-13 { --xd-post-font-size: 13px; }
+html.xd-font-14 { --xd-post-font-size: 14px; }
+html.xd-font-15 { --xd-post-font-size: 15px; }
+html.xd-font-17 { --xd-post-font-size: 17px; }
+html.xd-font-19 { --xd-post-font-size: 19px; }
+
+html.xdeck-frame.xd-custom-font [data-testid="tweetText"],
+html.xdeck-frame.xd-custom-font [data-testid="notification"] [dir="auto"] {
+  font-size: var(--xd-post-font-size) !important;
+  line-height: 1.4 !important;
+}
+html.xdeck-frame.xd-custom-font [data-testid="tweetText"] :is(span, a, div, strong, b, em, i),
+html.xdeck-frame.xd-custom-font [data-testid="notification"] [dir="auto"] :is(span, a) {
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+html.xdeck-frame.xd-custom-font [data-testid="User-Name"] {
+  font-size: max(10px, calc(var(--xd-post-font-size) - 1px)) !important;
+  line-height: 1.35 !important;
+}
+html.xdeck-frame.xd-custom-font [data-testid="User-Name"] :is(span, a, div, time) {
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
 /* ---------- filtered posts and clean-mode modules ---------- */
 
 html:not(.xd-show-filtered) [data-xd-hide] > *,

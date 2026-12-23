@@ -16,6 +16,12 @@
 
 export const WIDTHS = { narrow: 310, medium: 370, wide: 470, xwide: 600 };
 
+// 0 follows X; -1 inherits the XDeck default (columns only).
+export const FONT_SIZES = [0, 11, 12, 13, 14, 15, 17, 19];
+export function normalizeFontSize(value, inherit = false) {
+  return FONT_SIZES.includes(value) || (inherit && value === -1) ? value : inherit ? -1 : 0;
+}
+
 export const DEFAULT_FILTERS = {
   include: '',        // any of these words/phrases must appear (comma or newline separated, /regex/ allowed)
   exclude: '',        // hide posts containing any of these
@@ -122,6 +128,7 @@ export function normalizeColumn(c) {
     type: TYPE_BY_ID[c.type] ? c.type : 'custom',
     title: c.title || '',
     width: WIDTHS[c.width] ? c.width : 'medium',
+    fontSize: normalizeFontSize(c.fontSize, true),
     refreshSec: Number.isFinite(+c.refreshSec) ? +c.refreshSec : 60,
     refreshMode: c.refreshMode === 'reload' ? 'reload' : 'soft',
     notify: !!c.notify,
